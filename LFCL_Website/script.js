@@ -876,3 +876,5 @@ $$('.btn:not(.quiz-next)').forEach(btn => btn.addEventListener('click', e => {
   const sec = document.getElementById('quiz'); if (!sec || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(es => es.forEach(e => sec.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '120px 0px' }).observe(sec);
 })();
+
+

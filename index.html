@@ -10,6 +10,7 @@
       content="Latur Football Champions League Season 1 — Dadaji Turf, Latur."
       name="description"
     />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.css">
     <title>LFCL — Latur Football Champions League | Season 1</title>
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
@@ -1669,5 +1670,25 @@
     <div class="toast" id="toast">GOAL! ⚽</div>
     <audio id="bgMusic" src="assets/lfcl-anthem.mp3" loop preload="none" playsinline></audio>
     <script src="script.js"></script>
+
+        <!-- Your existing website code -->
+
+    <script src="script.js"></script>
+
+    <!-- LENIS JS: ADD HERE -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js"></script>
+
+    <script>
+      const lenis = new Lenis({
+        autoRaf: true,
+        lerp: 0.1,
+        smoothWheel: true,
+        syncTouch: false,
+        anchors: true
+      });
+    </script>
+
+</body>
+</html>
   </body>
 </html>
