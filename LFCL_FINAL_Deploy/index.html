@@ -3,6 +3,8 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com https://cdn.jsdelivr.net 'sha256-EVzTuBXdEauKJrdHi0oO00UB/QFCUtmPo5b16zwdFwo='; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org; media-src 'self'; connect-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <meta content="#080b19" name="theme-color" />
     <meta content="Naren" name="author" />
@@ -10,6 +12,7 @@
       content="Latur Football Champions League Season 1 — Dadaji Turf, Latur."
       name="description"
     />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.css" referrerpolicy="no-referrer">
     <title>LFCL — Latur Football Champions League | Season 1</title>
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
@@ -17,7 +20,8 @@
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
       rel="stylesheet"
       media="print"
-      onload="this.media = 'all'"
+      data-font-swap
+      referrerpolicy="no-referrer"
     />
     <noscript
       ><link
@@ -43,28 +47,13 @@
     <link
       rel="preload"
       as="image"
-      href="assets/lfcl-logo-glow.webp"
-      media="(min-width:701px)"
-    />
-    <link
-      rel="preload"
-      as="image"
       href="assets/hero-stadium.jpg"
       media="(min-width:701px)"
     />
     <noscript
-      ><style>
-        .reveal,
-        main h2 {
-          opacity: 1 !important;
-          transform: none !important;
-        }
-        .loader {
-          display: none !important;
-        }
-      </style></noscript
+      ><style>.reveal,main h2{opacity:1!important;transform:none!important}.loader{display:none!important}</style></noscript
     >
-    <link href="style.css" rel="stylesheet" />
+    <link href="style.css?v=31" rel="stylesheet" />
   </head>
   <body>
     <div class="loader" id="loader">
@@ -79,6 +68,7 @@
         </button>
       </div>
     </div>
+    <a class="skip-link" href="#about">Skip to content</a>
     <div class="cursor-glow" id="cursorGlow"></div>
     <div class="scroll-progress" id="scrollProgress"></div>
     <nav class="nav">
@@ -156,22 +146,21 @@
         <div class="floating-ball">⚽</div>
         <div class="floating-boot">👟</div>
         <div class="floating-cup">🏆</div>
-        <aside aria-label="LFCL crest" class="hero-crest">
-          <div class="hc-glow"></div>
-          <div class="hc-ring r1"></div>
-          <div class="hc-ring r2"></div>
-          <div class="hc-orbit">
-            <i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i>
+        <aside aria-label="LFCL crest — tap to make the lion look at you" class="hero-crest" id="heroCrest" role="button" tabindex="0">
+          <div class="hc-tilt">
+            <div class="hc-ground"></div>
+            <div class="hc-glow"></div>
+            <div class="hc-rim"></div>
+            <div class="hc-ring r1"></div>
+            <div class="hc-ring r2"></div>
+            <div class="hc-orbit">
+              <i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i>
+            </div>
+            <div class="hc-float">
+              <img alt="LFCL — Latur Football Champions League crest" src="assets/lfcl-logo.webp" width="681" height="700" decoding="async" fetchpriority="high" />
+            </div>
+            <div class="hc-shine"></div>
           </div>
-          <img
-            alt="LFCL — Latur Football Champions League crest"
-            src="assets/lfcl-logo-glow.webp"
-            width="1021"
-            height="1040"
-            decoding="async"
-            fetchpriority="high"
-          />
-          <div class="hc-shine"></div>
         </aside>
         <div class="scroll-cue"><span></span> SCROLL TO EXPLORE</div>
       </section>
@@ -236,12 +225,12 @@
           </figure>
           <figure class="strip-card reveal" data-tilt="">
             <img
-              alt="Lamine Yamal celebrating"
+              alt="REAL MADRID — Pure football emotion"
               loading="lazy"
               decoding="async"
-              src="assets/yamal.jpg"
+              src="assets/european-night-real-madrid-celebration-faces.webp"
             />
-            <figcaption>NEXT GENERATION</figcaption>
+            <figcaption>PURE FOOTBALL EMOTION</figcaption>
           </figure>
           <figure class="strip-card reveal" data-tilt="">
             <img
@@ -272,12 +261,12 @@
           </figure>
           <figure class="strip-card reveal" data-tilt="">
             <img
-              alt="Three. One heartbeat."
+              alt="PARIS SAINT-GERMAIN — The champions celebrate"
               loading="lazy"
               decoding="async"
-              src="assets/msn-celebration.jpg"
+              src="assets/european-night-psg-champions.webp"
             />
-            <figcaption>THREE. ONE HEARTBEAT.</figcaption>
+            <figcaption>THE CHAMPIONS CELEBRATE</figcaption>
           </figure>
         </div>
         <div class="corner-label">FOOTBALL BEYOND LIMITS</div>
@@ -285,6 +274,22 @@
 
       <section class="schedule section-pad" id="schedule">
         <div class="schedule-glow"></div>
+        <!-- Background: the LFCL trophy, kept in view behind the whole fixtures section -->
+        <div class="sch-bg" aria-hidden="true">
+          <div class="sch-showcase" id="schShowcase">
+            <i class="sch-wash"></i>
+            <i class="sch-pitch"></i>
+            <i class="sch-rays"></i>
+            <i class="sch-halo"></i>
+            <i class="sch-floor"></i>
+            <div class="sch-trophy">
+              <span class="sch-float"><span class="sch-tilt">
+                <img src="assets/trophy.webp" width="749" height="1419" alt="" loading="lazy" decoding="async">
+                <i class="sch-shine"></i>
+              </span></span>
+            </div>
+          </div>
+        </div>
         <div class="section-inner">
           <div class="section-heading reveal">
             <p class="kicker">02 / THE ROAD TO GLORY</p>
@@ -303,6 +308,7 @@
                 Auction date: 25 November · Auction time: 6:30 PM. Be there for
                 the big picks and the start of the LFCL journey.
               </p>
+              <div class="as-btns"><button type="button" class="as-btn" id="auctionSumBtn" aria-expanded="false" aria-controls="auctionSumPanel"><span class="as-btn-ico" aria-hidden="true">🏆</span><span class="as-btn-txt">AUCTION SUMMARY</span><i aria-hidden="true">↗</i></button><button type="button" class="as-btn sv-btn" id="squadViewBtn" aria-haspopup="dialog" aria-controls="squadView"><span class="as-btn-ico" aria-hidden="true">👥</span><span class="as-btn-txt">VIEW SQUAD</span><i aria-hidden="true">↗</i></button></div>
             </div>
             <span class="auction-pulse"></span>
             <div class="auction-count" id="auctionCount" aria-live="off">
@@ -310,6 +316,12 @@
               <div><b data-u="h">00</b><i>HRS</i></div>
               <div><b data-u="m">00</b><i>MIN</i></div>
               <div><b data-u="s">00</b><i>SEC</i></div>
+            </div>
+          </div>
+          <div class="as-panel" id="auctionSumPanel" role="dialog" aria-modal="true" aria-label="Auction summary" aria-hidden="true">
+            <div class="as-dialog">
+              <button type="button" class="as-x" aria-label="Close auction summary">×</button>
+              <div class="as-clip" data-lenis-prevent><div class="as-card" id="auctionSumBody"></div></div>
             </div>
           </div>
           <div class="schedule-grid">
@@ -347,7 +359,7 @@
             <div>
               <small>32 MATCHES · 8 CLUBS · ONE CHAMPION</small>
               <h3>THE ROAD TO THE <em>FINAL</em></h3>
-              <p>Explore every group-stage round and the knockout pathway.</p>
+              <p>Explore every group-stage round, the points table and the knockout pathway.</p>
             </div>
             <button
               class="fixtures-toggle"
@@ -361,6 +373,7 @@
               ><span class="fixture-chevron" aria-hidden="true">⌄</span>
             </button>
           </div>
+          <!-- Scores are NOT edited here. Open results.html, type the scores, and upload the file it gives you (results-data.js). -->
           <div
             class="fixtures-panel"
             id="fixturesPanel"
@@ -374,6 +387,7 @@
               </div>
               <span class="fixtures-total">32 MATCHES</span>
             </div>
+            <p class="fixtures-hint">Pick a round, then tap any match to open both line-ups, their owners and full squads.</p>
             <div
               class="fixture-tabs"
               id="fixtureTabs"
@@ -387,7 +401,7 @@
             ></div>
             <div class="fixture-list" id="fixtureList"></div>
             <p class="fixture-note">
-              Kick-off times and individual match dates will be announced by the
+              Individual match dates will be announced by the
               tournament organisers.
             </p>
           </div>
@@ -396,7 +410,7 @@
             <div><small>TOURNAMENT VENUE</small><b>DADAJI TURF</b></div>
             <a
               href="https://www.google.com/maps/search/?api=1&amp;query=Dadaji+Turf+Latur"
-              rel="noopener"
+              rel="noopener noreferrer"
               target="_blank"
               >VIEW LOCATION ↗</a
             >
@@ -410,19 +424,6 @@
             <p class="kicker">03 / THE CONTENDERS</p>
             <h2>MEET THE <em>FRANCHISES</em></h2>
             <p>Eight identities. Eight ambitions. One trophy to chase.</p>
-          </div>
-          <div class="team-directory-tools reveal">
-            <label class="team-search-wrap" for="teamSearch"
-              ><span aria-hidden="true">⌕</span
-              ><input
-                id="teamSearch"
-                type="search"
-                placeholder="Search club, country or owner…"
-                autocomplete="off"
-              /><kbd>⌘ K</kbd></label
-            ><span class="team-results" id="teamResults" aria-live="polite"
-              >SHOWING 8 OF 8 TEAMS</span
-            >
           </div>
           <div class="team-grid">
             <article class="team-card milan reveal" data-country="Italy">
@@ -445,7 +446,7 @@
                     alt="Mojes Aakhade — AC MILAN owner"
                     loading="lazy"
                     decoding="async"
-                    src="assets/owner-ac-milan.jpg"
+                    src="assets/owner-mojes-aakhade-sq.webp"
                     width="400"
                     height="400"
                   /><span>Mojes Aakhade</span>
@@ -589,7 +590,7 @@
                     alt="Adv Junaid Shaikh — JUVENTUS owner"
                     loading="lazy"
                     decoding="async"
-                    src="assets/owner-juventus.jpg"
+                    src="assets/owner-junaid-shaikh-sq.webp"
                     width="400"
                     height="400"
                   /><span>Adv Junaid Shaikh</span>
@@ -872,14 +873,14 @@
               </figure>
               <figure class="moment">
                 <img
-                  alt="PARIS SAINT-GERMAIN — The champions celebrate"
+                  alt="Three. One heartbeat."
                   loading="lazy"
                   decoding="async"
-                  src="assets/european-night-psg-champions.webp"
+                  src="assets/msn-celebration.jpg"
                 />
                 <figcaption>
-                  <small>PARIS SAINT-GERMAIN</small
-                  ><b>The champions celebrate</b>
+                  <small>BARCELONA</small
+                  ><b>Three. One heartbeat.</b>
                 </figcaption>
               </figure>
               <figure class="moment">
@@ -906,13 +907,13 @@
               </figure>
               <figure class="moment moment-faces">
                 <img
-                  alt="REAL MADRID — Pure football emotion"
+                  alt="Lamine Yamal celebrating — Next generation"
                   loading="lazy"
                   decoding="async"
-                  src="assets/european-night-real-madrid-celebration-faces.webp"
+                  src="assets/yamal.jpg"
                 />
                 <figcaption>
-                  <small>REAL MADRID</small><b>Pure football emotion</b>
+                  <small>FC BARCELONA</small><b>Next generation</b>
                 </figcaption>
               </figure>
               <figure class="moment">
@@ -953,14 +954,14 @@
               </figure>
               <figure class="moment" aria-hidden="true">
                 <img
-                  alt="PARIS SAINT-GERMAIN — The champions celebrate"
+                  alt="Three. One heartbeat."
                   loading="lazy"
                   decoding="async"
-                  src="assets/european-night-psg-champions.webp"
+                  src="assets/msn-celebration.jpg"
                 />
                 <figcaption>
-                  <small>PARIS SAINT-GERMAIN</small
-                  ><b>The champions celebrate</b>
+                  <small>BARCELONA</small
+                  ><b>Three. One heartbeat.</b>
                 </figcaption>
               </figure>
               <figure class="moment" aria-hidden="true">
@@ -987,13 +988,13 @@
               </figure>
               <figure class="moment moment-faces" aria-hidden="true">
                 <img
-                  alt="REAL MADRID — Pure football emotion"
+                  alt="Lamine Yamal celebrating — Next generation"
                   loading="lazy"
                   decoding="async"
-                  src="assets/european-night-real-madrid-celebration-faces.webp"
+                  src="assets/yamal.jpg"
                 />
                 <figcaption>
-                  <small>REAL MADRID</small><b>Pure football emotion</b>
+                  <small>FC BARCELONA</small><b>Next generation</b>
                 </figcaption>
               </figure>
               <figure class="moment" aria-hidden="true">
@@ -1256,24 +1257,41 @@
       <section class="venue section-pad" id="venue">
         <canvas aria-hidden="true" class="fx"></canvas>
         <div class="venue-bg"></div>
-        <svg
-          aria-hidden="true"
-          class="pitch"
-          preserveaspectratio="xMidYMid slice"
-          viewbox="0 0 800 500"
-        >
-          <g fill="none" opacity=".5" stroke="#fff" stroke-width="3">
-            <rect height="440" width="720" x="40" y="30"></rect>
-            <line x1="400" x2="400" y1="30" y2="470"></line>
-            <circle cx="400" cy="250" r="64"></circle>
-            <rect height="200" width="110" x="40" y="150"></rect>
-            <rect height="200" width="110" x="650" y="150"></rect>
-            <rect height="100" width="44" x="40" y="200"></rect>
-            <rect height="100" width="44" x="716" y="200"></rect>
-          </g>
-        </svg>
-        <div class="venue-shape"></div>
-        <div class="rolling-ball">⚽</div>
+        <div class="vp" aria-hidden="true">
+          <div class="vp-beam b1"></div><div class="vp-beam b2"></div>
+          <div class="vp-scene">
+            <div class="vp-field">
+              <i class="vp-sheen"></i>
+              <svg class="vp-lines" viewBox="0 0 1000 620" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <defs>
+                  <radialGradient id="vpBall" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfd6ea"/></radialGradient>
+                  <filter id="vpGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+                </defs>
+                <g class="vp-markings" stroke="#ffe08a" stroke-width="3">
+                  <rect x="30" y="30" width="940" height="560" rx="6"/>
+                  <path d="M500 30V590"/>
+                  <circle cx="500" cy="310" r="82"/><circle cx="500" cy="310" r="5" fill="#ffe08a"/>
+                  <rect x="30" y="170" width="160" height="280"/><rect x="30" y="245" width="62" height="130"/>
+                  <rect x="810" y="170" width="160" height="280"/><rect x="908" y="245" width="62" height="130"/>
+                  <path d="M190 262a74 74 0 0 1 0 96"/><path d="M810 262a74 74 0 0 0 0 96"/>
+                </g>
+                <g class="vp-goals" stroke="#fff" stroke-width="3"><rect x="8" y="272" width="22" height="76"/><rect x="970" y="272" width="22" height="76"/></g>
+                <path id="vpRoute" class="vp-pass" d="M150 470 C 250 430, 300 330, 390 360 S 560 470, 640 380 S 800 250, 905 310"/>
+                <g class="vp-players">
+                  <circle cx="150" cy="470" r="11"/><circle cx="390" cy="360" r="11"/><circle cx="640" cy="380" r="11"/><circle cx="800" cy="262" r="11"/>
+                  <circle class="foe" cx="470" cy="270" r="10"/><circle class="foe" cx="720" cy="470" r="10"/><circle class="foe" cx="300" cy="200" r="10"/>
+                </g>
+                <g class="vp-ball">
+                  <ellipse cx="0" cy="16" rx="12" ry="4" fill="#000" opacity=".35"/>
+                  <circle r="13" fill="url(#vpBall)" stroke="#10173f" stroke-width="1.5"/>
+                  <path d="M0-6l6 4-2 7h-8l-2-7z" fill="#10173f"/>
+                  <animateMotion dur="9s" repeatCount="indefinite" rotate="0" keyTimes="0;1" calcMode="spline" keySplines=".45 .05 .55 .95"><mpath href="#vpRoute"/></animateMotion>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <i class="vp-vig"></i>
+        </div>
         <div class="section-inner venue-content reveal">
           <div class="venue-text">
             <p class="kicker">07 / THE HOME GROUND</p>
@@ -1287,7 +1305,7 @@
             <a
               class="btn btn-gold"
               href="https://www.google.com/maps/search/?api=1&amp;query=Dadaji+Turf+Latur"
-              rel="noopener"
+              rel="noopener noreferrer"
               target="_blank"
               >FIND THE VENUE ↗</a
             >
@@ -1448,7 +1466,7 @@
                 class="organiser-photo"
                 loading="lazy"
                 decoding="async"
-                src="assets/owner-ac-milan.jpg"
+                src="assets/owner-mojes-aakhade-sq.webp"
               /><span class="contact-icon">✆</span><small>ORGANISED BY</small>
               <h3>Mojes Aakhade</h3>
               <b>7558257812</b><span class="contact-arrow">↗</span></a
@@ -1517,8 +1535,7 @@
         ><span>LFCL<small>LATUR FOOTBALL CHAMPIONS LEAGUE</small></span></a
       >
       <p>© 2026 LFCL SEASON 1 · MADE FOR THE LOVE OF FOOTBALL</p>
-      <a class="back-top" href="#home">BACK TO TOP ↑</a
-      ><small class="credit"
+      <small class="credit"
         >Designed by
         <a
           class="credit-link"
@@ -1616,6 +1633,11 @@
         <h2 id="teamModalName"></h2>
         <p class="profile-modal-subtitle">OFFICIAL FRANCHISE OWNERS</p>
         <div class="profile-people" id="teamModalPeople"></div>
+        <button class="sq-open" id="squadOpenBtn" type="button" aria-haspopup="dialog">
+          <span class="sq-open-ico" aria-hidden="true">⚽</span>
+          <span class="sq-open-txt"><b>MEET THE SQUAD</b></span>
+          <span class="sq-open-arrow" aria-hidden="true">→</span>
+        </button>
         <div class="profile-modal-foot">
           LATUR FOOTBALL CHAMPIONS LEAGUE · SEASON 01
         </div>
@@ -1665,9 +1687,20 @@
       </div>
     </div>
 
+    <nav class="m-tabs" id="mTabs" aria-label="Quick navigation">
+      <a href="#home" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>HOME</span></a>
+      <a href="#schedule" data-t="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M3 8h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span>SCHEDULE</span></a>
+      <a href="#teams" data-t="teams" class="is-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg><span>TEAMS</span></a>
+      <a href="#guests" data-t="guests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>GUESTS</span></a>
+      <a href="#contact" data-t="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>CONTACT</span></a>
+    </nav>
     <canvas aria-hidden="true" id="confetti"></canvas>
     <div class="toast" id="toast">GOAL! ⚽</div>
     <audio id="bgMusic" src="assets/lfcl-anthem.mp3" loop preload="none" playsinline></audio>
-    <script src="script.js"></script>
+    <script src="results-data.js?v=31"></script>
+    <script src="script.js?v=31"></script>
+
+    <!-- Lenis smooth scroll (CDN, version pinned; deferred so it can never block the site; the site works normally if it is unavailable) -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js" defer referrerpolicy="no-referrer"></script>
   </body>
 </html>
