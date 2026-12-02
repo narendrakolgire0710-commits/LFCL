@@ -8,7 +8,7 @@
     <title>LFCL Results Editor</title>
     <link rel="icon" type="image/webp" href="assets/lfcl-logo.webp" />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet" referrerpolicy="no-referrer" />
-    <link href="lfcl-results.css?v=26" rel="stylesheet" />
+    <link href="lfcl-results.css?v=28" rel="stylesheet" />
   </head>
   <body class="rx">
     <div class="rx-wrap">
@@ -46,11 +46,14 @@
           <div class="rx-row"><div><label for="rxMotm">Player of the Match</label><input id="rxMotm" type="text" placeholder="Start typing — e.g. Az" /></div></div>
 
           <div class="rx-actions">
-            <button type="button" class="rx-btn" id="rxSave">Save this match</button>
+            <button type="button" class="rx-btn" id="rxSave">Save changes</button>
+            <button type="button" class="rx-btn ghost" id="rxEdit">Edit changes</button>
             <button type="button" class="rx-btn danger" id="rxClear">Clear this match</button>
+            <button type="button" class="rx-btn danger ghost" id="rxClearAll">Clear all</button>
           </div>
           <div id="rxMsg" role="status" aria-live="polite"></div>
           <p class="rx-note">Own goal? Choose “Own goal” and enter the player under the team that <b>gets</b> the goal.</p>
+          <h3 class="rx-sub" id="rxDoneH" hidden>Saved results — click one to edit it</h3>
           <div id="rxDone" class="rx-done" aria-label="Matches with results"></div>
         </section>
 
@@ -66,10 +69,18 @@
             <h2 id="rxH3">3 · Put it on the website</h2>
             <div id="rxLink" class="rx-link is-off" role="status" aria-live="polite">Checking for the results helper…</div>
 
-            <div id="rxAuto" hidden>
-              <label class="rx-opt"><input type="checkbox" id="rxPub" checked /> <span><b>Publish to the live website</b> every time I press Save<small>Uploads lfcl-results.js to GitHub — the website redeploys by itself in about a minute.</small></span></label>
-              <label class="rx-opt" id="rxSiteRow" hidden><input type="checkbox" id="rxSite" /> <span><b>Also publish the other website files</b> <em id="rxSiteN"></em><small id="rxSiteL"></small></span></label>
+            <div class="rx-push" id="rxPush">
+              <b>Then push to GitHub (PowerShell, in this folder):</b>
+              <pre>git add .
+git commit -m "Match results"
+git push</pre>
+              <small>One push = one commit = one change on your GitHub graph. The live website redeploys by itself.</small>
             </div>
+
+            <div class="rx-actions" id="rxZipRow" style="margin:0 0 12px" hidden>
+              <button type="button" class="rx-btn ghost" id="rxZip">Update zip file (with saved results)</button>
+            </div>
+            <div id="rxMsg3" role="status" aria-live="polite"></div>
 
             <details class="rx-manual" id="rxManual" open>
               <summary id="rxManualT">Manual way (no helper): download the file</summary>
@@ -91,6 +102,6 @@
     </div>
     <script src="lfcl-players.js?v=25"></script>
     <script src="lfcl-results.js?v=25"></script>
-    <script src="results-editor.js?v=26"></script>
+    <script src="results-editor.js?v=31"></script>
   </body>
 </html>

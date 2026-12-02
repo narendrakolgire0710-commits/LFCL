@@ -20,8 +20,9 @@
    • Own goal: list it under the team that GETS the goal:  'Azam 30 og'
    • Playoff level after extra time? add   pens: [4, 3]
    • Easiest: double-click START-RESULTS-EDITOR.bat → results editor opens → type the
-     score ("Az" → suggestions with photo + team) → Save & publish. It rewrites this
-     block and updates the live website for you.
+     score ("Az" → suggestions with photo + team) → Save result. It rewrites this
+     block only. Then push from PowerShell:  git add .  /  git commit -m "..."  /  git push
+     (one push = one commit on your GitHub graph; the live website redeploys itself).
    • Leave a match out (or leave score off) until it has been played.
    ========================================================================== */
 (function () {
@@ -50,10 +51,10 @@
      ====================================================================== */
   /* RESULTS-START */
   var RESULTS = {
-    1: { score: [2, 1],
-         home: ['Aryan Channappa', 'Aryan Channappa pen'], away: ['Ahemadkhan'], motm: 'Aryan Channappa' },
+    1: { score: [1, 1],
+         home: ['Aryan Channappa'], away: ['Ahemadkhan'], motm: 'Aryan Channappa' },
     2: { score: [1, 1],
-         home: ['Sujit Tandle'], away: ['Ajinkya Umapure'], motm: 'Sujit Tandle' },
+         home: ['Atharva Bhumkar'], away: ['Ajinkya Umapure'], motm: 'Ajinkya Umapure' },
   };
   /* RESULTS-END */
 

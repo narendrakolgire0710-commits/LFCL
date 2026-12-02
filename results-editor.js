@@ -1,8 +1,10 @@
 /* ==========================================================================
    LFCL — Results Editor  (results-editor.js)
-   Type a score, add scorers with smart autocomplete, press Save.
-   • With the helper running (START-RESULTS-EDITOR.bat / node results-server.js) Save writes
-     lfcl-results.js for you and, if ticked, publishes it to GitHub so the live site redeploys.
+   Type a score, add scorers with smart autocomplete, press SAVE.
+   • With the helper running (START-RESULTS-EDITOR.bat / node results-server.js):
+       "Save result" rewrites the RESULTS block of lfcl-results.js on this computer.
+       "Clear this match" / "Clear all results" remove results from that same file.
+       Nothing is pushed automatically — push yourself:  git add .  /  git commit  /  git push
    • Without the helper it still builds the RESULTS block — download / copy it by hand.
    ========================================================================== */
 (function () {
@@ -89,7 +91,7 @@
     var mi = $('rxMotm'); mi.value = rec.motm || '';
     if (rec.motm) { var mp = L.findPlayer(rec.motm, { noNumber: false }); if (mp) { mi.value = mp.name; mi.dataset.playerNo = mp.no; mi.classList.add('lfcl-ac-ok'); } } else { delete mi.dataset.playerNo; mi.classList.remove('lfcl-ac-ok'); }
     msg('', '');
-    sel.value = String(n);
+    sel.value = String(n); if (typeof refresh === 'function' && $('rxDone')) refresh();
   }
   var q = function (s) { return "'" + String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"; };
   function msg(text, kind) { var m = $('rxMsg'); m.className = text ? 'rx-msg ' + kind : ''; m.textContent = text; }
@@ -114,7 +116,7 @@
     } else if (hs.length || as.length) warn.push('Add the final score so the scorers are counted.');
     return { rec: rec, warn: warn };
   }
-  var saving = false, queued = null;
+  var saving = false;
   function saveMatch() {
     if (saving) return;
     var r = collect(), n = current;
@@ -129,64 +131,39 @@
   }
 
   /* ---------------- helper (results-server.js) ---------------- */
-  var helper = null;                                          // { git: {...} } when the local helper answers
-  var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
+  var helper = null;                                          // { helper: true } when the local helper answers
   function paintHelper() {
-    var box = $('rxLink'), auto = $('rxAuto'), saveBtn = $('rxSave'), man = $('rxManual');
+    var box = $('rxLink'), man = $('rxManual'), saveBtn = $('rxSave'), push = $('rxPush');
     if (!helper) {
       box.className = 'rx-link is-warn';
-      box.innerHTML = '<b>Helper not running.</b> Save only updates this page. To make Save update lfcl-results.js and the live website by itself, start the helper: double-click <b>START-RESULTS-EDITOR.bat</b> (Mac: <b>start-results-editor.command</b>) and use the page it opens.';
-      auto.hidden = true; saveBtn.textContent = 'Save this match'; man.open = true; $('rxManualT').textContent = 'Manual way: download the file';
+      box.innerHTML = '<b>Helper not running.</b> Save only updates this page. To make Save write lfcl-results.js for you, start the helper: double-click <b>START-RESULTS-EDITOR.bat</b> (Mac: <b>start-results-editor.command</b>) and use the page it opens.';
+      saveBtn.textContent = 'Save changes'; $('rxZipRow').hidden = true; man.open = true; $('rxManualT').textContent = 'Manual way: download the file'; push.hidden = true;
       return;
     }
-    var g = helper.git || {}, pub = $('rxPub');
-    auto.hidden = false; man.open = false; $('rxManualT').textContent = 'Manual way (backup): download the file';
-    if (!g.available) {
-      pub.checked = false; pub.disabled = true;
-      box.className = 'rx-link is-warn';
-      box.innerHTML = '<b>Helper connected — saves to lfcl-results.js.</b> Live publishing is off: ' + esc(g.reason || 'Git is not available.') + ' Upload lfcl-results.js to GitHub yourself after saving.';
-    } else {
-      pub.disabled = false; pub.checked = LS.get('lfclPublish') !== '0';
-      box.className = 'rx-link is-on';
-      box.innerHTML = '<b>Helper connected.</b> Save writes lfcl-results.js on this computer' + (pub.checked ? ' and publishes to GitHub (<b>' + esc(g.branch || '') + '</b>) so the live site updates.' : '. Publishing is switched off below.');
-    }
-    var row = $('rxSiteRow'), site = $('rxSite'), n = g.pendingCount || 0;
-    if (g.available && (n > 0 || !g.resultsOnGithub)) {
-      row.hidden = false;
-      $('rxSiteN').textContent = n ? '(' + n + ' file' + (n === 1 ? '' : 's') + ' not on GitHub yet)' : '';
-      $('rxSiteL').textContent = !g.resultsOnGithub
-        ? 'The live website does not have the results system yet (lfcl-results.js is new). Keep this ticked for your first Save so everything goes online together.'
-        : (g.pending || []).slice(0, 6).join(', ') + (n > 6 ? ' …' : '');
-      if (site.dataset.touched !== '1') site.checked = !g.resultsOnGithub;
-    } else { row.hidden = true; site.checked = false; }
-    saveBtn.textContent = pub.checked && g.available ? 'Save & publish' : 'Save this match';
+    saveBtn.textContent = 'Save changes'; man.open = false; $('rxManualT').textContent = 'Manual way (backup): download the file'; push.hidden = false; $('rxZipRow').hidden = false;
+    box.className = 'rx-link is-on';
+    box.innerHTML = '<b>Helper connected.</b> <b>Save changes</b> writes the score, scorers and Player of the Match into <b>lfcl-results.js</b>. Nothing is pushed until you run the git commands below.<br>Editing this file: <b>' + esc(helper.file || '') + '</b> — run the git commands in <b>this</b> folder.';
   }
   function checkHelper() {
     return fetch('/__api/status', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       helper = j && j.helper ? j : null; paintHelper();
     }).catch(function () { helper = null; paintHelper(); });
   }
-  /* write draft -> lfcl-results.js (+ GitHub).  cb(ok|null, text)  — ok === null means "helper not available" */
+  /* write draft -> lfcl-results.js.  cb(ok|null, text)  — ok === null means "helper not available" */
   function persist(label, cb) {
     if (!helper) { cb(null, 'Start the helper to save to the file automatically, or use “Download lfcl-results.js”.'); return; }
-    var pubOn = !$('rxPub').disabled && $('rxPub').checked, btn = $('rxSave');
-    saving = true; btn.classList.add('rx-save-busy'); msg(pubOn ? 'Saving and publishing…' : 'Saving…', 'ok');
+    var btn = $('rxSave'), c1 = $('rxClear'), c2 = $('rxClearAll');
+    saving = true; [btn, c1, c2].forEach(function (b) { b.classList.add('rx-save-busy'); }); msg('Saving…', 'ok');
     fetch('/__api/save', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
-      body: JSON.stringify({ results: draft, publish: pubOn, includeSite: pubOn && !$('rxSiteRow').hidden && $('rxSite').checked, label: label })
+      body: JSON.stringify({ results: draft, label: label })
     }).then(function (r) { return r.json().catch(function () { return { ok: false, error: 'The helper sent an unreadable answer.' }; }); }).then(function (j) {
       if (!j.ok) { cb(false, 'NOT saved: ' + (j.error || 'unknown error') + ' — your entries are still in this page.'); return; }
-      var t = j.changed ? 'Saved to lfcl-results.js ✓' : 'Already saved — lfcl-results.js is up to date ✓';
-      var ok = true;
-      if (j.publish) {
-        if (j.publish.published) t += ' · ' + (j.publish.note || 'Published.');
-        else { ok = false; t += ' · BUT not published: ' + (j.publish.reason || 'unknown reason') + (j.publish.committed ? ' (It is committed on this computer — press Save again after fixing.)' : ''); }
-      } else if (pubOn === false && helper.git && helper.git.available) t += ' · Not published (switched off) — it is only on this computer.';
-      cb(ok, t); if (j.publish && j.publish.published) checkHelper();
+      cb(true, (j.changed ? 'Saved to ' + (j.file || 'lfcl-results.js') + ' ✓' : 'Already saved — ' + (j.file || 'lfcl-results.js') + ' is up to date ✓') + ' · Now run  git add .  →  git commit  →  git push  to put it on the website.');
     }).catch(function () {
       helper = null; paintHelper();
       cb(false, 'NOT saved: lost contact with the helper. Check that its window is still open, then press Save again.');
-    }).then(function () { saving = false; btn.classList.remove('rx-save-busy'); });
+    }).then(function () { saving = false; [btn, c1, c2].forEach(function (b) { b.classList.remove('rx-save-busy'); }); });
   }
 
   /* ---------------- serialise RESULTS ---------------- */
@@ -223,7 +200,8 @@
     Array.prototype.forEach.call(document.querySelectorAll('.rx-list img'), function (im) { im.addEventListener('error', function () { var b = document.createElement('b'); b.textContent = im.dataset.ini || ''; im.replaceWith(b); }, { once: true }); });
     $('rxOut').value = serialise();
     var done = Object.keys(draft).map(Number).sort(function (a, b) { return a - b; });
-    $('rxDone').innerHTML = done.map(function (n) { return '<button type="button" data-n="' + n + '">M' + n + ' ✓</button>'; }).join('');
+    $('rxDone').innerHTML = done.map(function (n) { return '<button type="button" data-n="' + n + '"' + (n === current ? ' class="is-cur"' : '') + '>M' + n + (draft[n].score ? ' · ' + draft[n].score[0] + '–' + draft[n].score[1] : '') + ' ✓</button>'; }).join('');
+    $('rxDoneH').hidden = !done.length;
   }
 
   /* ---------------- download / copy ---------------- */
@@ -253,14 +231,41 @@
   sel.addEventListener('change', function () { loadMatch(+sel.value); });
   $('rxAddHome').addEventListener('click', function () { addRow('home').querySelector('.n').focus(); });
   $('rxAddAway').addEventListener('click', function () { addRow('away').querySelector('.n').focus(); });
-  $('rxSave').addEventListener('click', saveMatch);
+  $('rxSave').addEventListener('click', function () { saveMatch(); });
   $('rxClear').addEventListener('click', function () {
     if (saving) return;
-    var n = current; delete draft[n]; buildSelect(); loadMatch(n); refresh();
+    var n = current;
+    if (!draft[n]) { msg('Match ' + n + ' has no saved result to clear.', 'ok'); return; }
+    if (!window.confirm('Delete the saved result of match ' + n + '?\nIts goals, scorers and Player of the Match will be removed from lfcl-results.js.')) return;
+    delete draft[n]; buildSelect(); loadMatch(n); refresh();
     persist('Clear match ' + n, function (ok, text) { msg(ok === null ? 'Match ' + n + ' cleared in this page.' : (ok ? 'Match ' + n + ' cleared. ' : '') + text, ok === false ? 'bad' : 'ok'); });
   });
-  $('rxPub').addEventListener('change', function () { LS.set('lfclPublish', this.checked ? '1' : '0'); paintHelper(); });
-  $('rxSite').addEventListener('change', function () { this.dataset.touched = '1'; });
+  $('rxClearAll').addEventListener('click', function () {
+    if (saving) return;
+    var k = Object.keys(draft).length;
+    if (!k) { msg('There are no results to clear.', 'ok'); return; }
+    if (!window.confirm('Delete ALL ' + k + ' saved match result' + (k === 1 ? '' : 's') + '?\nThe table, top scorers and Player of the Match will go back to empty. (A backup is kept in .lfcl-backups.)')) return;
+    Object.keys(draft).forEach(function (key) { delete draft[key]; });
+    buildSelect(); loadMatch(current); refresh();
+    persist('Clear all results', function (ok, text) { msg(ok === null ? 'All results cleared in this page.' : (ok ? 'All results cleared. ' : '') + text, ok === false ? 'bad' : 'ok'); });
+  });
+  $('rxZip').addEventListener('click', function () {
+    var m = $('rxMsg3'), b = $('rxZip'); if (saving || b.classList.contains('rx-save-busy')) return;
+    b.classList.add('rx-save-busy'); m.className = 'rx-msg ok'; m.textContent = 'Making the zip… this can take up to a minute.';
+    fetch('/__api/zip', { method: 'POST', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      m.className = 'rx-msg ' + (j.ok ? 'ok' : 'bad');
+      m.textContent = j.ok ? 'Zip ready (' + j.mb + ' MB): ' + j.file + ' — it contains lfcl-results.js with every result saved so far.' : 'Zip not made: ' + (j.error || 'unknown error');
+    }).catch(function () { m.className = 'rx-msg bad'; m.textContent = 'Zip not made: lost contact with the helper.'; })
+      .then(function () { b.classList.remove('rx-save-busy'); });
+  });
+  $('rxEdit').addEventListener('click', function () {
+    var done = Object.keys(draft).map(Number).sort(function (a, b) { return a - b; });
+    if (!done.length) { msg('No saved results yet — enter a score and press Save changes first.', 'ok'); return; }
+    var n = draft[current] ? current : done[done.length - 1];
+    loadMatch(n); refresh();
+    msg('Editing match ' + n + '. Change the score, scorers or Player of the Match, then press Save changes — lfcl-results.js is updated. Pick another saved match below to edit it.', 'ok');
+    $('rxDone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
   $('rxDone').addEventListener('click', function (e) { var b = e.target.closest('button[data-n]'); if (b) loadMatch(+b.dataset.n); });
   L.attachAutocomplete($('rxMotm'), {
     team: function () { var f = fixture(current); return f.home && f.away ? [L.teamKey(f.home), L.teamKey(f.away)] : null; }, limit: 7

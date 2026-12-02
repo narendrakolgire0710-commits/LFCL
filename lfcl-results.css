@@ -100,4 +100,12 @@ input.lfcl-ac-ok{border-color:#3ddc97!important}
 .rx label.rx-opt small{display:block;margin-top:3px;color:var(--mut);font-size:.74rem;font-weight:600;text-transform:none;letter-spacing:0}
 .rx-manual{margin-top:12px;border-top:1px solid rgba(159,176,224,.2);padding-top:10px}
 .rx-manual>summary{cursor:pointer;color:var(--gold2);font:800 .72rem "Manrope",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:4px 0}
+.rx-btn.danger.ghost{background:transparent}
+.rx-push{margin:0 0 12px;padding:11px 13px;border-radius:12px;border:1px solid rgba(247,199,94,.35);background:rgba(4,9,32,.5);color:var(--mut);font-size:.8rem;line-height:1.45}
+.rx-push b{color:#fff}
+.rx-push pre{margin:8px 0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.45);color:#8dffc8;font:600 .82rem/1.55 ui-monospace,Consolas,monospace;overflow-x:auto;user-select:all}
+.rx-push small{display:block;font-weight:600}
+.rx-push[hidden]{display:none}
+.rx-sub{margin:14px 0 6px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.rx-done button.is-cur{border-color:var(--gold);background:rgba(247,199,94,.25);color:#fff}
 .rx-save-busy{opacity:.7;pointer-events:none}

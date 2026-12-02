@@ -175,25 +175,31 @@ This is a static HTML/CSS/JavaScript website. Upload the complete `LFCL_Presenta
 - Names ending in "…" were cut short in the source PDF; replace them in `script.js` (section `PLAYER FULL NAMES`) with the full name.
 - Phone numbers from the auction PDF are intentionally not published on the site.
 
-## Adding match results — the easy way (v26)
+## Adding match results — the easy way (v27)
 
 1. Double-click **START-RESULTS-EDITOR.bat** (Mac: **start-results-editor.command**). Node.js must be installed once (https://nodejs.org, LTS).
    A black window stays open and your browser opens the **Results Editor**.
 2. Pick the match, type the score, add scorers (type "Az" and pick the player from the list) and the Player of the Match.
-3. Press **Save & publish**. That one click:
-   - rewrites `lfcl-results.js` (the previous version is kept in `.lfcl-backups/`),
-   - uploads it to GitHub, so Cloudflare / Netlify redeploys the live website in about a minute.
-4. Match cards, Match Centre, Points Table, Playoff bracket, Top Scorers and Player of the Match all update from that one file.
-   To preview locally, open the "Open website" link in the editor (same helper, always up to date).
+3. Press **Save changes** (the only save button; **Edit changes** reopens a saved match, **Clear** removes one). It rewrites the RESULTS block of `lfcl-results.js` on your computer; nothing else in the code
+   changes and the previous version is kept in `.lfcl-backups/`.
+4. Check it with the editor's "Open website" link, then push from PowerShell, inside this folder:
 
-**First time only:** the editor shows "Also publish the other website files". Keep it ticked for your very first Save so the
-whole v25/v26 website (index.html, script.js, lfcl-results.js, ...) goes online together.
+       git add .
+       git commit -m "Match 1 result"
+       git push
 
-GitHub must already accept pushes from this computer (if GitKraken / GitHub Desktop can push, this can too).
-If publishing fails the result is still saved in `lfcl-results.js` — the editor tells you why; fix it and press Save again.
+   Each push is one normal commit made with your own Git name/e-mail, so it counts as one contribution on your GitHub graph.
+   Cloudflare / Netlify redeploys in about a minute and every section (cards, Match Centre, table, bracket, Top Scorers, Player of the Match) updates.
+
+**Zip copy with your results:** press **Update zip file** in the editor. It creates `LFCL_FINAL_Deploy_latest.zip` next to this folder, containing the current
+`lfcl-results.js` (every saved, changed or cleared result). Press it again after more changes.
+
+**Deleting results:** open the match and press **Clear this match** (asks first, then removes it from `lfcl-results.js`), or **Clear all results**
+to empty everything. Then run the same three git commands to update the live site.
+
 No helper / no Node? Use the editor's **Download lfcl-results.js** and replace the file in GitHub by hand.
 
-Safety: the helper only listens on your own computer (127.0.0.1), ignores requests from other websites, rebuilds the results block
+Safety: the helper only listens on your own computer (127.0.0.1), ignores requests from other websites, never runs git, rebuilds the results block
 from validated data (nothing typed in the editor is ever written as code) and checks the new file before it replaces the old one.
 
 ### Editing by hand (optional)
@@ -215,6 +221,19 @@ Rules: Win 3 pts, Draw 1 pt, Loss 0. Level on points -> better GD, then goals sc
 - **results-editor.html** = helper page with live player autocomplete; it writes the RESULTS block / downloads the updated lfcl-results.js.
 - No database, KV, backend or external API. `_headers` added for Cloudflare Pages.
 
-## v26
-- **Save & publish** in `results-editor.html`: with the helper running (`results-server.js`, started by the .bat / .command file) pressing Save writes `lfcl-results.js` and pushes it to GitHub, so the live site updates by itself.
+## v30
+- The editor and the black window now show the full path of the folder/file being edited, so you can run git in the right folder.
+
+## v29
+- Editor buttons are now **Save changes**, **Edit changes**, **Clear this match** and **Clear all**; saved matches are listed with their score — click one to edit it. Every action rewrites `lfcl-results.js`.
+
+## v28
+- **Update zip file** button: makes `LFCL_FINAL_Deploy_latest.zip` (outside the repo folder) with the current saved results.
+
+## v27
+- One **Save result** button (no auto-publish). Save only rewrites the RESULTS block of `lfcl-results.js`; you push with `git add .`, `git commit`, `git push`, so every push is one commit on your GitHub graph.
+- **Clear this match** and **Clear all results** (both ask first) delete results from `lfcl-results.js` correctly.
 - No change to the site's look, animations or image quality.
+
+## v26
+- (replaced in v27) the Save / Save & publish buttons.

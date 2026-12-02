@@ -5,10 +5,16 @@
 
    What it does
    1. Serves this folder at  http://localhost:8787  (website + results-editor.html).
-   2. When you press SAVE in the results editor it rewrites the RESULTS block of
-      lfcl-results.js for you (a backup of the old file is kept first).
-   3. If "Publish live" is ticked it then runs  git add / commit / push  for
-      lfcl-results.js only, so Cloudflare Pages / Netlify redeploys the website.
+   2. When you press SAVE in the results editor it rewrites ONLY the RESULTS block of
+      lfcl-results.js (a backup of the old file is kept first in .lfcl-backups/).
+   3. "Update zip" in the editor packs the current folder (with your saved results) into
+      ../LFCL_FINAL_Deploy_latest.zip.
+   4. It never runs git. You push yourself in PowerShell:
+          git add .
+          git commit -m "Match 1 result"
+          git push
+      so every push is a normal commit made with YOUR git name/e-mail and counts on
+      your GitHub contribution graph (one push = one commit = one change).
 
    Start it with  START-RESULTS-EDITOR.bat (Windows) / start-results-editor.command (Mac)
    or:  node results-server.js
@@ -18,7 +24,7 @@ var http = require('http');
 var fs = require('fs');
 var path = require('path');
 var vm = require('vm');
-var cp = require('child_process');
+var cp = require('child_process');   // only used to open your browser
 
 var ROOT = __dirname;
 var PORT = parseInt(process.env.LFCL_PORT || process.argv[2] || '8787', 10);
@@ -50,17 +56,6 @@ function originOk(req) {                     // blocks other websites from posti
   if (!o) return true;
   return o === 'http://localhost:' + PORT || o === 'http://127.0.0.1:' + PORT;
 }
-
-/* run a program (never through a shell) */
-function run(cmd, args, opts) {
-  return new Promise(function (resolve) {
-    cp.execFile(cmd, args, Object.assign({ cwd: ROOT, timeout: 90000, windowsHide: true, maxBuffer: 4 * 1024 * 1024, env: Object.assign({}, process.env, { GIT_TERMINAL_PROMPT: '0' }) }, opts || {}),
-      function (err, stdout, stderr) {
-        resolve({ ok: !err, code: err ? (err.code === undefined ? 1 : err.code) : 0, out: String(stdout || '').trim(), err: String(stderr || '').trim(), missing: !!(err && err.code === 'ENOENT') });
-      });
-  });
-}
-var git = function (args) { return run('git', args); };
 
 /* ---------------------------------------------------------------- RESULTS block */
 function q(s) { return "'" + String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/[\r\n]+/g, ' ') + "'"; }
@@ -141,53 +136,26 @@ function writeAtomic(file, text) {
   fs.renameSync(tmp, file);
 }
 
-/* ---------------------------------------------------------------- git publish */
 var busy = false;
-async function gitInfo() {
-  var v = await git(['--version']);
-  if (v.missing) return { available: false, reason: 'Git is not installed on this computer.' };
-  var inside = await git(['rev-parse', '--is-inside-work-tree']);
-  if (!inside.ok || inside.out !== 'true') return { available: false, reason: 'This folder is not a Git repository.' };
-  var branch = await git(['rev-parse', '--abbrev-ref', 'HEAD']), remote = await git(['remote']);
-  var name = remote.out.split(/\r?\n/).filter(Boolean)[0] || '';
-  if (!name) return { available: false, reason: 'No GitHub remote is set up for this folder.', branch: branch.out };
-  var url = await git(['remote', 'get-url', name]);
-  var st = await git(['status', '--porcelain', '-uall']), pending = [];
-  st.out.split(/\r?\n/).forEach(function (l) {
-    var f = l.slice(3).replace(/^"|"$/g, '').replace(/^.* -> /, '');
-    if (f && f !== 'lfcl-results.js' && f.indexOf('.lfcl-backups/') !== 0) pending.push(f);
-  });
-  var tracked = await git(['ls-files', '--error-unmatch', 'lfcl-results.js']);
-  return { available: true, branch: branch.out, remote: name, url: url.out.replace(/\/\/[^@/]+@/, '//'), pendingCount: pending.length, pending: pending.slice(0, 12), resultsOnGithub: tracked.ok };
-}
-function shortMsg(e) { return String(e || '').split(/\r?\n/).filter(Boolean).slice(-3).join(' ').slice(0, 300); }
 
-async function publish(message, includeSite) {
-  var info = await gitInfo();
-  if (!info.available) return { published: false, reason: info.reason };
-  var rel = 'lfcl-results.js';
-  var st = await git(['status', '--porcelain', '--', includeSite ? '.' : rel]);
-  if (!st.out) return { published: true, nothing: true, note: 'The live website already has these results.' };
-  var add = await git(includeSite ? ['add', '-A', '--', '.'] : ['add', '--', rel]);
-  if (!add.ok) return { published: false, reason: 'git add failed: ' + shortMsg(add.err || add.out) };
-  /* without includeSite only lfcl-results.js is committed, even if other files are staged */
-  var cargs = ['-c', 'user.name=' + (process.env.GIT_AUTHOR_NAME || 'LFCL Results'), '-c', 'user.email=' + (process.env.GIT_AUTHOR_EMAIL || 'results@lfcl.local'), 'commit', '-m', message];
-  if (!includeSite) cargs.push('--only', '--', rel);
-  var commit = await git(cargs);
-  if (!commit.ok) return { published: false, reason: 'git commit failed: ' + shortMsg(commit.err || commit.out) };
-  var push = await git(['push', info.remote, 'HEAD']);
-  if (!push.ok) {
-    /* the website repo has newer commits (for example edited on github.com) -> rebase once, then push again */
-    var pull = await git(['pull', '--rebase', '--autostash', info.remote, info.branch]);
-    if (pull.ok) push = await git(['push', info.remote, 'HEAD']);
-    else await git(['rebase', '--abort']);
-  }
-  if (!push.ok) {
-    var why = shortMsg(push.err || push.out);
-    var auth = /authentication|denied|could not read|403|401|credential|terminal prompts/i.test(why);
-    return { published: false, committed: true, reason: (auth ? 'GitHub did not accept the upload — sign in to GitHub once (open GitKraken / GitHub Desktop and push any change, or run “git push” in this folder), then press Save again. ' : 'The upload to GitHub failed. ') + why };
-  }
-  return { published: true, note: 'Pushed to GitHub (' + info.branch + '). The live website redeploys in about a minute.' };
+/* ---------------------------------------------------------------- zip copy */
+/* Builds ../LFCL_FINAL_Deploy_latest.zip (outside this folder, so git never sees it) with the CURRENT files, including your saved results. */
+function makeZip() {
+  return new Promise(function (resolve, reject) {
+    var out = path.join(path.dirname(ROOT), path.basename(ROOT) + '_latest.zip');
+    try { fs.unlinkSync(out); } catch (e) { }
+    var done = function (err, so, se) {
+      if (err) return reject(new Error(err.code === 'ENOENT' ? 'No zip tool found on this computer.' : 'Could not make the zip: ' + String(se || err.message).split(/\r?\n/).filter(Boolean).slice(-2).join(' ').slice(0, 250)));
+      var size = 0; try { size = fs.statSync(out).size; } catch (e) { }
+      if (!size) return reject(new Error('The zip file was not created.'));
+      resolve({ file: out, mb: Math.round(size / 1048576 * 10) / 10 });
+    };
+    var opts = { cwd: ROOT, timeout: 300000, windowsHide: true, maxBuffer: 4 * 1024 * 1024 };
+    if (process.platform === 'win32') {
+      var ps = "$ErrorActionPreference='Stop'; $i = Get-ChildItem -LiteralPath . -Force | Where-Object { $_.Name -ne '.lfcl-backups' }; Compress-Archive -LiteralPath $i.FullName -DestinationPath '" + out.replace(/'/g, "''") + "' -Force";
+      cp.execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', ps], opts, done);
+    } else cp.execFile('zip', ['-qr', '-9', out, '.', '-x', '.lfcl-backups/*'], opts, done);
+  });
 }
 
 /* ---------------------------------------------------------------- API */
@@ -203,8 +171,7 @@ async function api(req, res, pathname) {
   if (!hostOk(req) || !originOk(req)) return json(res, 403, { ok: false, error: 'Blocked: this helper only talks to the results editor on this computer.' });
 
   if (pathname === '/__api/status' && req.method === 'GET') {
-    var info = await gitInfo();
-    return json(res, 200, { ok: true, helper: true, git: info });
+    return json(res, 200, { ok: true, helper: true, root: ROOT, file: TARGET });
   }
   if (pathname === '/__api/save' && req.method === 'POST') {
     if (!/^application\/json/i.test(req.headers['content-type'] || '')) return json(res, 415, { ok: false, error: 'Expected JSON.' });
@@ -218,16 +185,18 @@ async function api(req, res, pathname) {
       var changed = merged !== src;
       if (changed) { backup(src); writeAtomic(TARGET, merged); }
       var count = Object.keys(results).length;
-      var out = { ok: true, saved: true, changed: changed, matches: count, file: 'lfcl-results.js' };
-      if (body.publish) {
-        var label = cleanStr(body.label) || (count + ' match result' + (count === 1 ? '' : 's'));
-        var pub = await publish('Results: ' + label, !!body.includeSite);
-        out.publish = pub;
-      }
+      var out = { ok: true, saved: true, changed: changed, matches: count, file: TARGET };
       return json(res, 200, out);
     } catch (e) {
       return json(res, 400, { ok: false, error: String(e && e.message || e) });
     } finally { busy = false; }
+  }
+  if (pathname === '/__api/zip' && req.method === 'POST') {
+    if (busy) return json(res, 409, { ok: false, error: 'Another save is still running — try again in a few seconds.' });
+    busy = true;
+    try { return json(res, 200, Object.assign({ ok: true }, await makeZip())); }
+    catch (e) { return json(res, 400, { ok: false, error: String(e && e.message || e) }); }
+    finally { busy = false; }
   }
   return json(res, 404, { ok: false, error: 'Unknown request.' });
 }
@@ -269,8 +238,13 @@ server.on('error', function (e) {
 server.listen(PORT, HOST, function () {
   var base = 'http://localhost:' + PORT;
   console.log('\n  LFCL results helper is running\n  ------------------------------------------------');
+  console.log('  Folder being edited: ' + ROOT + '\n  (run the git commands in THIS folder)');
   console.log('  Results editor : ' + base + '/results-editor.html');
   console.log('  Website preview: ' + base + '/index.html#schedule');
+  console.log('\n  After you press SAVE in the editor, push the website from PowerShell:');
+  console.log('      git add .');
+  console.log('      git commit -m \"Match results\"');
+  console.log('      git push');
   console.log('\n  Keep this window open while you work. Press Ctrl+C to stop.\n');
   if (process.env.LFCL_NO_OPEN !== '1' && process.argv.indexOf('--no-open') < 0) {
     var url = base + '/results-editor.html', c = process.platform;
