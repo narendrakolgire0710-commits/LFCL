@@ -51,10 +51,10 @@
      ====================================================================== */
   /* RESULTS-START */
   var RESULTS = {
-    1: { score: [1, 1],
-         home: ['Aryan Channappa'], away: ['Ahemadkhan'], motm: 'Aryan Channappa' },
     2: { score: [1, 1],
          home: ['Atharva Bhumkar'], away: ['Ajinkya Umapure'], motm: 'Ajinkya Umapure' },
+    3: { score: [1, 3],
+         home: ['Aadil Yakub Shaikh'], away: ['Aditya Nilkanth Rathod', 'Ajaysinh Chowhan', 'Shridhar Apsingekar'], motm: 'Aditya Nilkanth Rathod' },
   };
   /* RESULTS-END */
 
