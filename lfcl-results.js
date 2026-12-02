@@ -52,6 +52,8 @@
   var RESULTS = {
     1: { score: [2, 1],
          home: ['Aryan Channappa', 'Aryan Channappa pen'], away: ['Ahemadkhan'], motm: 'Aryan Channappa' },
+    2: { score: [1, 1],
+         home: ['Sujit Tandle'], away: ['Ajinkya Umapure'], motm: 'Sujit Tandle' },
   };
   /* RESULTS-END */
 
