@@ -1,13 +1,27 @@
 [build]
   publish = "."
 
+# ==========================================================================
+# SECURITY HEADERS — sent with every response
+# (the same Content-Security-Policy is also in index.html as a <meta> fallback)
+# ==========================================================================
 [[headers]]
   for = "/*"
   [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com https://cdn.jsdelivr.net 'sha256-EVzTuBXdEauKJrdHi0oO00UB/QFCUtmPo5b16zwdFwo='; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org; media-src 'self'; connect-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests; frame-ancestors 'none'"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Permissions-Policy = "accelerometer=(), autoplay=(self), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), xr-spatial-tracking=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+    X-Permitted-Cross-Domain-Policies = "none"
+    X-XSS-Protection = "0"
 
+# ==========================================================================
+# CACHING (unchanged)
+# ==========================================================================
 [[headers]]
   for = "/assets/*"
   [headers.values]
@@ -27,3 +41,81 @@
   for = "/*.js"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# ==========================================================================
+# PRIVATE FILES — this project publishes the whole folder ("."), so anything
+# that is not part of the website must be refused explicitly.
+# ==========================================================================
+[[redirects]]
+  from = "/.git"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.git/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.gitignore"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.env"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.env.*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/SECURITY.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/LFCL_Website"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/LFCL_Website/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# ==========================================================================
+# RATE LIMITING — whole site, per visitor IP. Generous on purpose: one page
+# load fetches ~100 files, and many phones can share one mobile-network IP.
+# Over the limit a visitor gets HTTP 429 for a short while. (Keep this rule
+# LAST: redirects are matched top to bottom.)
+# ==========================================================================
+[[redirects]]
+  from = "/*"
+  to = "/:splat"
+  [redirects.rate_limit]
+    window_limit = 600
+    window_size = 60
+    aggregate_by = ["ip", "domain"]

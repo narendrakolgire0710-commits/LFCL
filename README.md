@@ -71,7 +71,7 @@ The three supplied `pin.it` short links could not be resolved in this environmen
 The ten owner portraits and the Juventus/BVB logo images supplied in the PDF are included locally in `assets/` and displayed on the relevant team cards. Pankaj Bidve remains listed as FC Barcelona owner only and is not listed as an organiser.
 
 
-Latest polish: refined black-and-gold team directory, live team/owner search (Ctrl/⌘+K), enlarged circular owner/organiser portraits, keyboard-accessible portrait viewer, and improved responsive team cards.
+Latest polish: refined black-and-gold team directory, enlarged circular owner/organiser portraits, keyboard-accessible portrait viewer, and improved responsive team cards.
 
 
 Final portrait update: owner and organiser photos open in a large circular lightbox; organiser cards use compact circular portraits; Rajesh Bhise portrait crop is adjusted to keep his face visible. The two Ronaldo images in the About photo strip are replaced with the user-provided featured image. Juventus and BVB crest images are contained on matching neutral circular backgrounds.
@@ -167,3 +167,54 @@ This is a static HTML/CSS/JavaScript website. Upload the complete `LFCL_Presenta
 ## v5 additions
 - Guests: added Sangmesh Bembalge (Administrator, MIT World Peace School, Latur); Adv Naresh Kulkarni is now Vice President, Dayanand Law Alumni Association.
 - Background music: assets/lfcl-anthem.mp3 (original file, not re-encoded) loops from the moment the site opens. Top-bar button switches music on/off. If a browser blocks autoplay, the loader shows a one-tap ENTER WITH MUSIC button.
+
+
+## Team squads ("Meet the Squad")
+- Click a franchise card to open the owner profile, then press **MEET THE SQUAD** to see all 10 players of that team (photo, auction number, position, age, category, auction price), a position filter, team-to-team arrows and a full player spotlight.
+- Edit players in `script.js` (search for `SQUAD DATA`, one player per line). Player photos are the original PDF images in `assets/players/` (`<team>-<number>.jpg`).
+- Names ending in "…" were cut short in the source PDF; replace them in `script.js` (section `PLAYER FULL NAMES`) with the full name.
+- Phone numbers from the auction PDF are intentionally not published on the site.
+
+## Adding match results — the easy way (v26)
+
+1. Double-click **START-RESULTS-EDITOR.bat** (Mac: **start-results-editor.command**). Node.js must be installed once (https://nodejs.org, LTS).
+   A black window stays open and your browser opens the **Results Editor**.
+2. Pick the match, type the score, add scorers (type "Az" and pick the player from the list) and the Player of the Match.
+3. Press **Save & publish**. That one click:
+   - rewrites `lfcl-results.js` (the previous version is kept in `.lfcl-backups/`),
+   - uploads it to GitHub, so Cloudflare / Netlify redeploys the live website in about a minute.
+4. Match cards, Match Centre, Points Table, Playoff bracket, Top Scorers and Player of the Match all update from that one file.
+   To preview locally, open the "Open website" link in the editor (same helper, always up to date).
+
+**First time only:** the editor shows "Also publish the other website files". Keep it ticked for your very first Save so the
+whole v25/v26 website (index.html, script.js, lfcl-results.js, ...) goes online together.
+
+GitHub must already accept pushes from this computer (if GitKraken / GitHub Desktop can push, this can too).
+If publishing fails the result is still saved in `lfcl-results.js` — the editor tells you why; fix it and press Save again.
+No helper / no Node? Use the editor's **Download lfcl-results.js** and replace the file in GitHub by hand.
+
+Safety: the helper only listens on your own computer (127.0.0.1), ignores requests from other websites, rebuilds the results block
+from validated data (nothing typed in the editor is ever written as code) and checks the new file before it replaces the old one.
+
+### Editing by hand (optional)
+Open `lfcl-results.js`, scroll to `1. MATCH RESULTS`, and add lines such as
+`1: { score: [2, 1], home: ['Azam 12', 'Sujit 45 pen'], away: ['Ayan 70'], motm: 'Azam' },`
+Own goal: `'Azam 30 og'` under the team that **gets** the goal. Playoff level after extra time: `pens: [4, 3]`.
+Rules: Win 3 pts, Draw 1 pt, Loss 0. Level on points -> better GD, then goals scored, then wins.
+
+## v25
+- Tournament Fixtures: the LFCL trophy is now the background of the whole section (stays in view while scrolling),
+  on a deep midnight-teal backdrop with gold spotlight, rays and a faint pitch circle so the red trophy stands out.
+- Large headings / numbers reduced across the site (h1, section titles, venue title, big stat, squad & match titles, etc.).
+- body uses overflow-x:clip (instead of hidden) so the sticky trophy works.
+
+## v25.1 — central results
+- **lfcl-results.js** = the ONE file for match results, goal scorers and Player of the Match. Fixtures cards, Match Centre,
+  Points Table, Playoff bracket and the new **Top Scorers** tab (beside Playoffs) all read from it.
+- **lfcl-players.js** = registered players (name, number, photo, team). Short names resolve automatically ("Az" → Navid Azam Sheikh).
+- **results-editor.html** = helper page with live player autocomplete; it writes the RESULTS block / downloads the updated lfcl-results.js.
+- No database, KV, backend or external API. `_headers` added for Cloudflare Pages.
+
+## v26
+- **Save & publish** in `results-editor.html`: with the helper running (`results-server.js`, started by the .bat / .command file) pressing Save writes `lfcl-results.js` and pushes it to GitHub, so the live site updates by itself.
+- No change to the site's look, animations or image quality.

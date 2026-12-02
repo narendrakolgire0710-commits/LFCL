@@ -561,7 +561,7 @@ $$('.btn:not(.quiz-next)').forEach(btn => btn.addEventListener('click', e => {
     $('#organiserModalName').textContent = data.name;
     organiserModal.querySelector('.profile-count').textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(organiserData.length).padStart(2, '0')}`;
     setImage($('#organiserModalPhoto'), data.photo, data.name);
-    const call = $('#organiserModalCall'); call.href = data.href; call.innerHTML = `CALL ${data.phone || 'ORGANISER'} <span>↗</span>`;
+    const call = $('#organiserModalCall'); call.href = /^tel:\+?[\d\s()-]{6,20}$/.test(String(data.href || '')) ? data.href : '#'; call.textContent = `CALL ${data.phone || 'ORGANISER'} `; { const arrow = document.createElement('span'); arrow.textContent = '↗'; call.append(arrow); }
     organiserModal.querySelectorAll('.profile-arrow').forEach(b => b.hidden = organiserData.length < 2);
   }
   function open(type, index) {
@@ -619,28 +619,6 @@ $$('.btn:not(.quiz-next)').forEach(btn => btn.addEventListener('click', e => {
   });
 })();
 
-/* ---------- team directory search (Ctrl/⌘+K) ---------- */
-(function initTeamDirectory() {
-  const input = $('#teamSearch'), cards = $$('.team-card'), result = $('#teamResults'), grid = $('.team-grid');
-  if (!input || !cards.length) return;
-  const index = cards.map(card => (card.textContent + ' ' + (card.dataset.country || '')).toLocaleLowerCase());
-  let empty = null;
-  const filter = () => {
-    const term = input.value.trim().toLocaleLowerCase(); let visible = 0;
-    cards.forEach((card, i) => { const match = index[i].includes(term); card.hidden = !match; if (match) visible++; });
-    result.textContent = `SHOWING ${visible} OF ${cards.length} TEAMS`;
-    if (!visible) {
-      if (!empty) { empty = document.createElement('p'); empty.className = 'team-empty'; empty.setAttribute('role', 'status'); grid.after(empty); }
-      empty.textContent = `No team, country or owner matches “${input.value.trim()}”. Try “Italy”, “Milan” or an owner’s name.`; empty.hidden = false;
-    } else if (empty) empty.hidden = true;
-  };
-  input.addEventListener('input', filter);
-  document.addEventListener('keydown', e => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); input.focus(); input.select(); }
-    if (e.key === 'Escape' && document.activeElement === input) { input.value = ''; filter(); input.blur(); }
-  });
-})();
-
 /* ---------- full-size circular portrait lightbox ---------- */
 (function initPortraitLightbox() {
   const layer = $('#portraitLightbox'), image = $('#portraitLightboxImage'), name = $('#portraitLightboxName');
@@ -679,7 +657,18 @@ $$('.btn:not(.quiz-next)').forEach(btn => btn.addEventListener('click', e => {
     const diff = target - new Date();
     if (diff <= 0) {
       const over = new Date() - target; box.classList.add('is-live');
-      box.innerHTML = over < 6 * 3600e3 ? '<span class="live-badge">● AUCTION LIVE NOW</span>' : '<span class="live-badge done">AUCTION COMPLETED</span>';
+      if (over < 6 * 3600e3) box.innerHTML = '<span class="live-badge">● AUCTION LIVE NOW</span>';
+      else {                                                       // auction finished: switch the whole banner to a clean "completed" state
+        const bn = box.closest('.auction-banner');
+        if (bn) {
+          bn.classList.add('is-done');
+          const set = (sel, html) => { const n = bn.querySelector(sel); if (n) n.innerHTML = html; };
+          set('.auction-icon', '✅'); set('small', 'PLAYER AUCTION · SEASON 01');
+          set('h3', 'AUCTION <b>COMPLETED</b>');
+          set('p', 'The hammer fell on 25 November at 6:30 PM. All eight franchises have locked in their squads — now the football begins.');
+        }
+        box.innerHTML = '<span class="ab-chip"><i>✓</i>8 FRANCHISES</span><span class="ab-chip"><i>✓</i>SQUADS LOCKED</span><span class="ab-chip"><i>🔁</i>TRANSFER WINDOW · 21 DEC</span>';
+      }
       clearInterval(timer); return;
     }
     const s = Math.floor(diff / 1000);
@@ -735,7 +724,7 @@ $$('.btn:not(.quiz-next)').forEach(btn => btn.addEventListener('click', e => {
     else if (title.includes('paris saint-germain')) clubs['Paris Saint-Germain'] = entry;
   });
   /* Matches M1–M28 exactly as printed on the official LFCL fixture sheet (do not 'correct' without the organisers). */
-  const rounds = [
+  const rounds = (window.LFCL && window.LFCL.rounds && window.LFCL.rounds.length === 7) ? window.LFCL.rounds : [   // read from lfcl-results.js (fallback = same sheet)
     ['Borussia Dortmund|Juventus', 'Arsenal|Real Madrid', 'Man United|FC Barcelona', 'AC Milan|Paris Saint-Germain'],
     ['FC Barcelona|Juventus', 'Borussia Dortmund|Real Madrid', 'Paris Saint-Germain|Arsenal', 'AC Milan|Man United'],
     ['Borussia Dortmund|Man United', 'Arsenal|AC Milan', 'Juventus|FC Barcelona', 'Real Madrid|Paris Saint-Germain'],
@@ -751,12 +740,26 @@ $$('.btn:not(.quiz-next)').forEach(btn => btn.addEventListener('click', e => {
     { name: 'GRAND FINAL', a: 'Winner of Match 29', b: 'Winner of Match 31', note: 'The winner is crowned LFCL champion', n: 32 }
   ];
   const groups = rounds.map((matches, i) => ({ label: 'ROUND ' + (i + 1), title: 'GROUP STAGE · ROUND ' + (i + 1), matches: matches.map((pair, j) => { const [a, b] = pair.split('|'); return { a, b, n: i * 4 + j + 1 }; }) }));
+  groups.push({ label: 'POINTS TABLE', title: 'POINTS TABLE', table: true });
   groups.push({ label: 'PLAYOFFS', title: 'PLAYOFF & KNOCKOUT STAGE', matches: knockout, playoff: true });
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  groups.push({ label: 'TOP SCORERS', title: 'TOP SCORERS', scorers: true });
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* team colours (r,g,b) used to tint each side of a match card */
+  const tint = { 'Borussia Dortmund': '253,225,0', 'Juventus': '215,218,228', 'Arsenal': '239,43,45', 'Real Madrid': '120,165,255', 'Man United': '224,48,30', 'FC Barcelona': '190,30,100', 'AC Milan': '214,18,46', 'Paris Saint-Germain': '45,100,235' };
+  const tkey = n => { n = String(n).toUpperCase(); return n.includes('MILAN') ? 'milan' : n.includes('ARSENAL') ? 'arsenal' : (n.includes('PARIS') || n.includes('PSG')) ? 'psg' : (n.includes('MANCHESTER') || n.includes('UNITED')) ? 'united' : (n.includes('BARCELONA') || n.includes('BARCA')) ? 'barca' : n.includes('JUVENTUS') ? 'juve' : (n.includes('DORTMUND') || n.includes('BORUSSIA')) ? 'dortmund' : n.includes('MADRID') ? 'madrid' : ''; };
+  let ownerMap = null;
+  const ownerLine = name => {
+    if (!ownerMap) { ownerMap = {}; $$('.team-card').forEach(c => { const k = tkey((($('h3', c) || {}).textContent) || ''); const o = $$('.owner-person span', c).map(x => x.textContent.trim()).filter(Boolean); if (k && o.length) ownerMap[k] = o.join(' & '); }); }
+    const o = ownerMap[tkey(name)]; return o ? `<small class="fixture-owner">Owned by ${esc(o)}</small>` : '';
+  };
   function teamMarkup(name, side) {
     const club = clubs[name];
-    if (club) return `<div class="fixture-team ${side}"><img src="${esc(club.logo)}"${club.fallback ? ` data-fb="${esc(club.fallback)}"` : ''} alt="${esc(name)} logo" loading="lazy" decoding="async"><span>${esc(name)}</span></div>`;
-    return `<div class="fixture-team ${side}"><span class="fixture-placeholder-crest" aria-hidden="true">🏆</span><span>${esc(name)}</span></div>`;
+    if (club) return `<div class="fixture-team ${side}"><img src="${esc(club.logo)}"${club.fallback ? ` data-fb="${esc(club.fallback)}"` : ''} alt="${esc(name)} logo" loading="lazy" decoding="async"><span><b>${esc(name)}</b>${ownerLine(name)}</span></div>`;
+    return `<div class="fixture-team ${side}"><span class="fixture-placeholder-crest" aria-hidden="true">🏆</span><span><b>${esc(name)}</b></span></div>`;
+  }
+  function crestBg(name, side) {
+    const club = clubs[name]; if (!club) return '';
+    return `<i class="fm-bg ${side}" aria-hidden="true"><img src="${esc(club.logo)}"${club.fallback ? ` data-fb="${esc(club.fallback)}"` : ''} alt="" loading="lazy" decoding="async"></i>`;
   }
   let current = 0;
   /* ---------- playoff bracket (navy + gold, connectors drawn from real card positions) ---------- */
@@ -766,21 +769,57 @@ $$('.btn:not(.quiz-next)').forEach(btn => btn.addEventListener('click', e => {
     return '<i class="po-seed">•</i>';
   };
   const place = { '1st Place': 'League leaders', '2nd Place': 'Runners-up', '3rd Place': 'Third place', '4th Place': 'Fourth place' };
-  const poSlot = t => `<div class="po-slot">${seed(t)}<span><b>${esc(t)}</b>${place[t] ? `<small>${place[t]}</small>` : ''}</span></div>`;
-  const poCard = (m, cls, stage, chips, extra = '') => `<div class="po-node po-${cls}"><article class="po-card${extra}"><div class="po-head"><div><small class="po-stage">${stage}</small><h4>${esc(m.name)}</h4></div><span class="po-no">M${m.n}</span></div>${poSlot(m.a)}<div class="po-vs"><em></em>VS<em></em></div>${poSlot(m.b)}<div class="po-chips">${chips}</div></article></div>`;
+  const ordn = ['1st', '2nd', '3rd', '4th'];
+  const poCrest = (name, cls = 'po-crest') => { const c = clubs[name]; return c ? `<img class="${cls}" src="${esc(c.logo)}"${c.fallback ? ` data-fb="${esc(c.fallback)}"` : ''} alt="${esc(name)} logo" loading="lazy" decoding="async">` : ''; };
+  /* the four playoff matches resolved from the table + any playoff results in lfcl-results.js */
+  function playoffState() {
+    const t = computeTable(), top = t.played > 0 ? t.rows.slice(0, 4) : null;
+    const rec = n => { const m = window.LFCL && window.LFCL.match(n); return m && m.played ? { hg: m.hg, ag: m.ag, hp: m.hp, ap: m.ap } : {}; };   // from lfcl-results.js
+    const play = (n, A, B) => {
+      const r = rec(n), o = { n, a: A || null, b: B || null, played: false, side: null, win: null, lose: null };
+      if (!A || !B || !isGoal(r.hg) || !isGoal(r.ag)) return o;
+      o.played = true; o.ga = +r.hg; o.gb = +r.ag;
+      if (o.ga !== o.gb) o.side = o.ga > o.gb ? 'a' : 'b';
+      else if (isGoal(r.hp) && isGoal(r.ap) && +r.hp !== +r.ap) { o.pa = +r.hp; o.pb = +r.ap; o.side = o.pa > o.pb ? 'a' : 'b'; }
+      if (o.side) { o.win = o.side === 'a' ? A : B; o.lose = o.side === 'a' ? B : A; }
+      return o;
+    };
+    const m29 = play(29, top && top[0].name, top && top[1].name), m30 = play(30, top && top[2].name, top && top[3].name);
+    const m31 = play(31, m29.lose, m30.win), m32 = play(32, m29.win, m31.win);
+    return { top, played: t.played, m: { 29: m29, 30: m30, 31: m31, 32: m32 }, champion: m32.win };
+  }
+  /* one team row inside a playoff card: big crest + name + (score) — or the plain placeholder until the team is known */
+  function poSlot(label, o, side, topRows) {
+    const name = o[side], isA = side === 'a', win = o.side && (o.side === side), lose = o.side && !win;
+    if (!name) return `<div class="po-slot">${seed(label)}<span><b>${esc(label)}</b>${place[label] ? `<small>${place[label]}</small>` : ''}</span></div>`;
+    const k = place[label] ? parseInt(label, 10) - 1 : -1, row = k >= 0 && topRows ? topRows[k] : null;
+    const sub = row ? `${ordn[k]} · ${row.pts} PTS · GD ${fmtGD(row.gd)}` : esc(label);
+    const badge = k >= 0 ? `<i class="po-rk s${k + 1}">${k + 1}</i>` : `<i class="po-rk sw">${esc((label.match(/^(Winner|Loser) of Match (\d+)/) || [])[1] ? label[0] + label.match(/(\d+)$/)[1] : '•')}</i>`;
+    const goals = o.played ? `<em class="po-goal${win ? ' w' : ''}">${isA ? o.ga : o.gb}${o.pa != null ? `<sup>${isA ? o.pa : o.pb}</sup>` : ''}</em>` : '';
+    return `<div class="po-slot has-team${win ? ' is-win' : ''}${lose ? ' is-lose' : ''}"><span class="po-cw">${poCrest(name)}${badge}</span><span class="po-tx"><b>${esc(name)}</b><small>${sub}</small></span>${goals}</div>`;
+  }
+  const poCard = (m, cls, stage, chips, extra, o, labels, topRows) => `<div class="po-node po-${cls}"><article class="po-card${extra || ''}${o.played ? ' is-played' : ''}"><div class="po-head"><div><small class="po-stage">${stage}</small><h4>${esc(m.name)}</h4></div><span class="po-no">${o.played ? '<u>FT</u>' : ''}M${m.n}</span></div>${poSlot(labels[0], o, 'a', topRows)}<div class="po-vs"><em></em>VS<em></em></div>${poSlot(labels[1], o, 'b', topRows)}${o.played && o.win ? `<div class="po-adv">▲ ${esc(o.win)} ${o.pa != null ? `win ${o.pa}–${o.pb} on penalties` : 'advance'}</div>` : o.played ? '<div class="po-adv tie">Level — add penalties to decide</div>' : ''}<div class="po-chips">${chips}</div></article></div>`;
   function bracket() {
-    const [q1, el, q2, fin] = knockout;
-    const seeds = [1, 2, 3, 4].map(n => `<li class="po-seedchip"><i class="po-seed s${n}">${n}</i><span><b>${['1st', '2nd', '3rd', '4th'][n - 1]}</b><small>${place[['1st', '2nd', '3rd', '4th'][n - 1] + ' Place']}</small></span></li>`).join('');
+    const [q1, el, q2, fin] = knockout, ps = playoffState(), top = ps.top;
+    const seeds = [0, 1, 2, 3].map(k => { const t = top && top[k]; return `<li class="po-seedchip${t ? ' has-team' : ''}"><i class="po-seed s${k + 1}">${k + 1}</i>${t ? poCrest(t.name) : ''}<span><b>${t ? esc(t.name) : ordn[k]}</b><small>${t ? `${t.pts} PTS · GD ${fmtGD(t.gd)}` : place[ordn[k] + ' Place']}</small></span></li>`; }).join('');
+    const lead = !top ? 'after the 28 league matches' : ps.played < TOTAL_LEAGUE_MATCHES ? `live standings · ${ps.played}/${TOTAL_LEAGUE_MATCHES} played` : 'final league standings';
+    const champ = ps.champion, m = ps.m;
+    const sparks = '<i class="po-sp s1"></i><i class="po-sp s2"></i><i class="po-sp s3"></i><i class="po-sp s4"></i><i class="po-sp s5"></i><i class="po-sp s6"></i>';
+    const trophy = `<div class="po-trophy-wrap" role="img" aria-label="LFCL Champions League trophy"><i class="po-halo"></i><span class="po-trophy-img"><img src="assets/trophy.webp" width="749" height="1419" alt="" loading="lazy" decoding="async"><i class="po-shine"></i></span>${sparks}</div>`;
+    const confetti = Array.from({ length: 16 }, (_, i) => `<i class="po-cf c${i % 4}" style="--x:${(6 + i * 5.8) % 100}%;--d:${(i * 0.17).toFixed(2)}s"></i>`).join('');
+    const champHtml = champ
+      ? `<div class="po-node po-champ has-champ"><div class="po-champ-in"><div class="po-rays" aria-hidden="true"></div>${trophy}${poCrest(champ, 'po-champ-crest')}<b>${esc(champ)}</b><small>LFCL SEASON 01 CHAMPIONS</small><div class="po-confetti" aria-hidden="true">${confetti}</div></div></div>`
+      : `<div class="po-node po-champ"><div class="po-champ-in"><div class="po-rays" aria-hidden="true"></div>${trophy}<b>LFCL CHAMPION</b><small>SEASON 01</small></div></div>`;
     return `<div class="po">
-<div class="po-seeds"><div class="po-seeds-lead"><b>TOP 4 ADVANCE</b><small>after the 28 league matches</small></div><ol class="po-seedlist">${seeds}</ol></div>
+<div class="po-seeds"><div class="po-seeds-lead"><b>TOP 4 ADVANCE</b><small>${lead}</small></div><ol class="po-seedlist">${seeds}</ol></div>
 <div class="po-legend"><span><i class="g"></i>Winner advances</span><span><i class="l"></i>Loser gets a second chance</span><span><i class="x"></i>Eliminated</span></div>
 <div class="po-cols" aria-hidden="true"><span>STAGE 1</span><span>STAGE 2</span><span>THE FINAL</span><span>CHAMPION</span></div>
 <div class="po-body"><svg class="po-lines" aria-hidden="true"></svg>`
-      + poCard(q1, 'q1', 'STAGE 1', '<i class="up">▲ Winner → Final</i><i class="dn">▼ Loser → Qualifier 2</i>')
-      + poCard(el, 'el', 'STAGE 1', '<i class="up">▲ Winner → Qualifier 2</i><i class="out">✕ Loser eliminated</i>')
-      + poCard(q2, 'q2', 'STAGE 2', '<i class="up">▲ Winner → Final</i><i class="out">✕ Loser eliminated</i>')
-      + poCard(fin, 'fin', 'THE FINAL', '<i class="up">★ The winner lifts the trophy</i>', ' po-final')
-      + `<div class="po-node po-champ"><div class="po-champ-in"><div class="po-rays" aria-hidden="true"></div><div class="po-trophy" aria-hidden="true">🏆</div><b>LFCL CHAMPION</b><small>SEASON 01</small></div></div></div></div>`;
+      + poCard(q1, 'q1', 'STAGE 1', '<i class="up">▲ Winner → Final</i><i class="dn">▼ Loser → Qualifier 2</i>', '', m[29], [q1.a, q1.b], top)
+      + poCard(el, 'el', 'STAGE 1', '<i class="up">▲ Winner → Qualifier 2</i><i class="out">✕ Loser eliminated</i>', '', m[30], [el.a, el.b], top)
+      + poCard(q2, 'q2', 'STAGE 2', '<i class="up">▲ Winner → Final</i><i class="out">✕ Loser eliminated</i>', '', m[31], [q2.a, q2.b], top)
+      + poCard(fin, 'fin', 'THE FINAL', '<i class="up">★ The winner lifts the trophy</i>', ' po-final', m[32], [fin.a, fin.b], top)
+      + champHtml + `</div></div>`;
   }
   const rp = (pts, r = 14) => {
     let d = `M${pts[0][0]} ${pts[0][1]}`;
@@ -822,15 +861,149 @@ $$('.btn:not(.quiz-next)').forEach(btn => btn.addEventListener('click', e => {
     if ('ResizeObserver' in window) { let f = 0; pbRO = new ResizeObserver(() => { cancelAnimationFrame(f); f = requestAnimationFrame(() => drawBracket(false)); }); pbRO.observe(body); }
     if ('IntersectionObserver' in window) { const svg = body.querySelector('.po-lines'); pbIO = new IntersectionObserver(es => { try { es[0].isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations(); } catch (e) {} }); pbIO.observe(body); }
   }
+  /* ---------- RESULTS -> POINTS TABLE (fully automatic) ----------
+     Results live in lfcl-results.js (the one file you edit).
+     Win = 3 pts, Draw = 1 pt, Loss = 0.  GD = goals scored - goals conceded.
+     Ranking: points, then GD, then goals scored, then wins. */
+  const PTS_WIN = 3, PTS_DRAW = 1, PTS_LOSS = 0, TOTAL_LEAGUE_MATCHES = 28;
+  const teamNames = Object.keys(tint).sort((a, b) => a.localeCompare(b));
+  const isGoal = v => v != null && /^\d{1,2}$/.test(String(v).trim());
+  const fmtGD = n => n > 0 ? '+' + n : n < 0 ? '\u2212' + Math.abs(n) : '0';
+  const pairKey = (a, b) => [a, b].sort().join('|');
+  const splitList = v => String(v || '').split(/[;,]/).map(x => x.trim()).filter(Boolean);
+  function readResults() {                                       // every match, straight from lfcl-results.js
+    const L = window.LFCL; if (!L) return [];
+    return L.matches().map(m => ({ n: m.n, round: m.round, home: m.home || '', away: m.away || '', hg: m.played ? m.hg : 0, ag: m.played ? m.ag : 0, played: m.played,
+      hsc: m.homeGoals.map(g => g.label), asc: m.awayGoals.map(g => g.label), hso: m.homeGoals, aso: m.awayGoals, motm: m.motmName, motmP: m.motm }));
+  }
+  /* every league fixture (played or not) keyed by round + the two teams */
+  function resultMap() { const m = new Map(); readResults().forEach(r => { if (r.home && r.away) m.set(r.round + '|' + pairKey(r.home, r.away), r); }); return m; }
+  /* one fixture seen from team `a`'s side:  { played, ga, gb, sa, sb, win:'a'|'b'|'d', margin, motm } */
+  function orient(r, a) {
+    if (!r) return null;
+    const o = { played: r.played };
+    if (!r.played) return o;
+    const flip = r.home !== a, ga = flip ? r.ag : r.hg, gb = flip ? r.hg : r.ag;
+    return Object.assign(o, { ga, gb, sa: flip ? r.asc : r.hsc, sb: flip ? r.hsc : r.asc, sao: flip ? r.aso : r.hso, sbo: flip ? r.hso : r.aso, motm: r.motm, motmP: r.motmP, win: ga > gb ? 'a' : ga < gb ? 'b' : 'd', margin: Math.abs(ga - gb) });
+  }
+  function resultFor(round, a, b) { return orient(resultMap().get(round + '|' + pairKey(a, b)), a); }
+  function computeTable() {
+    const rows = teamNames.map((name, i) => ({ name, i, mp: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0 })), by = {};
+    rows.forEach(r => { by[r.name] = r; });
+    let played = 0;
+    readResults().forEach(r => {
+      const h = by[r.home], a = by[r.away]; if (!r.played || !h || !a || h === a) return;
+      played++; h.mp++; a.mp++; h.gf += r.hg; h.ga += r.ag; a.gf += r.ag; a.ga += r.hg;
+      if (r.hg > r.ag) { h.w++; a.l++; h.pts += PTS_WIN; a.pts += PTS_LOSS; }
+      else if (r.hg < r.ag) { a.w++; h.l++; a.pts += PTS_WIN; h.pts += PTS_LOSS; }
+      else { h.d++; a.d++; h.pts += PTS_DRAW; a.pts += PTS_DRAW; }
+    });
+    rows.forEach(r => { r.gd = r.gf - r.ga; });
+    rows.sort((x, y) => y.pts - x.pts || y.gd - x.gd || y.gf - x.gf || y.w - x.w || x.i - y.i);
+    return { rows, played: Math.min(played, TOTAL_LEAGUE_MATCHES) };
+  }
+  function topFour() { const t = computeTable(); return { rows: t.rows.slice(0, 4), played: t.played, started: t.played > 0 }; }
+  let lastOrder = teamNames.slice();                              // order last shown on screen (starts as the pre-match order)
+  function pointsTable() {
+    const { rows, played } = computeTable(), pct = Math.round(played / TOTAL_LEAGUE_MATCHES * 100);
+    const zone = k => k < 2 ? 'q1' : k < 4 ? 'el' : 'out';
+    const zoneTxt = { q1: 'Qualifier 1', el: 'Eliminator', out: 'Eliminated' };
+    const crest = n => { const c = clubs[n]; return c ? `<img src="${esc(c.logo)}"${c.fallback ? ` data-fb="${esc(c.fallback)}"` : ''} alt="${esc(n)} logo" loading="lazy" decoding="async">` : '<span aria-hidden="true">🏆</span>'; };
+    const num = (v, cls, label) => `<span class="pt-n ${cls}" role="cell" data-l="${label}" data-to="${v}">${v}</span>`;
+    const body = rows.map((r, k) => `<div class="pt-row z-${zone(k)}${k === 1 || k === 3 ? ' pt-cut' : ''}" role="row" data-name="${esc(r.name)}" style="--i:${k};--tc:${tint[r.name] || '247,199,94'}">`
+      + `<span class="pt-pos" role="cell"><b>${k + 1}</b></span>`
+      + `<span class="pt-team" role="cell"><i class="pt-crest">${crest(r.name)}</i><span class="pt-name"><b>${esc(r.name)}</b><small>${ownerLine(r.name).replace(/<[^>]+>/g, '') || zoneTxt[zone(k)]}</small></span></span>`
+      + num(r.mp, 'pt-mp', 'MP') + num(r.w, 'pt-w', 'W') + num(r.d, 'pt-d', 'D') + num(r.l, 'pt-l', 'L')
+      + `<span class="pt-n pt-gd ${r.gd > 0 ? 'up' : r.gd < 0 ? 'dn' : ''}" role="cell" data-l="GD">${fmtGD(r.gd)}</span>`
+      + `<span class="pt-pts" role="cell" data-l="PTS"><b data-to="${r.pts}">${r.pts}</b></span></div>`).join('');
+    return `<div class="pt">
+<div class="pt-bg" aria-hidden="true"><i class="pt-ring"></i><img src="assets/lfcl-logo.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="pt-banner"><img class="pt-logo" src="assets/lfcl-logo.webp" alt="LFCL logo" loading="lazy" decoding="async"><div class="pt-title"><small>LFCL · SEASON 01</small><b>LEAGUE <em>TABLE</em></b></div><div class="pt-prog" aria-label="${played} of ${TOTAL_LEAGUE_MATCHES} league matches played"><span>MATCHES PLAYED <strong>${played}<i>/</i>${TOTAL_LEAGUE_MATCHES}</strong></span><div class="pt-bar"><i style="--w:${pct}%"></i></div></div></div>
+<div class="pt-table" role="table" aria-label="LFCL league points table">
+<div class="pt-head" role="row"><span role="columnheader">#</span><span role="columnheader">TEAM</span><span role="columnheader" title="Matches played">MP</span><span role="columnheader" title="Wins">W</span><span role="columnheader" title="Draws">D</span><span role="columnheader" title="Losses">L</span><span role="columnheader" title="Goal difference (scored minus conceded)">GD</span><span role="columnheader" class="pt-h-pts" title="Points">PTS</span></div>
+${body}</div>
+<div class="pt-legend"><span><i class="q1"></i>1st – 2nd · Qualifier 1</span><span><i class="el"></i>3rd – 4th · Eliminator</span><span><i class="out"></i>5th – 8th · Eliminated</span></div>
+<p class="pt-note">Win ${PTS_WIN} pts · Draw ${PTS_DRAW} pt · Loss ${PTS_LOSS} · Level on points? Goal difference (GD) decides · Top 4 move into the playoffs.</p>
+</div>`;
+  }
+  function countUp() {
+    if (reduce) return;
+    $$('.pt [data-to]').forEach(el => {
+      const to = +el.dataset.to || 0; if (!to) return;
+      const t0 = performance.now(), dur = 900 + Math.min(to, 30) * 12;
+      const step = now => { const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      el.textContent = '0'; requestAnimationFrame(step);
+    });
+  }
+  /* Every time the table opens it re-reads all results, starts with the teams in their pre-match order and
+     glides each one into its true position (rank numbers update on the way, ▲▼ chips show how far it moved). */
+  function settleTable() {
+    countUp();
+    const order = computeTable().rows.map(r => r.name), els = $$('.pt-row', list);
+    if (!els.length) return;
+    const tops = els.map(e => e.offsetTop), base = teamNames.slice();
+    els.forEach((el, newIdx) => {
+      const oldIdx = base.indexOf(order[newIdx]), moved = oldIdx - newIdx;     // moved > 0 = climbed
+      if (!moved) return;
+      const delay = 900 + newIdx * 110, dur = 1100, pos = el.querySelector('.pt-pos b');
+      const chip = document.createElement('u'); chip.className = 'pt-mv ' + (moved > 0 ? 'up' : 'dn'); chip.textContent = (moved > 0 ? '▲' : '▼') + Math.abs(moved); chip.setAttribute('aria-hidden', 'true');
+      el.querySelector('.pt-pos').appendChild(chip);
+      if (reduce || !el.animate) return;
+      el.style.zIndex = moved > 0 ? 4 : 3; if (pos) pos.textContent = oldIdx + 1;
+      setTimeout(() => { if (pos) pos.textContent = newIdx + 1; }, delay + dur * 0.5);
+      const a = el.animate([{ transform: `translateY(${tops[oldIdx] - tops[newIdx]}px)` }, { transform: 'translateY(0)' }], { duration: dur, delay, easing: 'cubic-bezier(.22,.9,.25,1)', fill: 'backwards' });
+      a.onfinish = a.oncancel = () => { el.style.zIndex = ''; };
+      chip.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 420, delay: delay + dur - 150, easing: 'cubic-bezier(.2,.9,.3,1.4)', fill: 'backwards' });
+      if (moved > 0) el.animate([{ boxShadow: '0 6px 18px rgba(40,70,140,.09)' }, { boxShadow: '0 0 0 3px rgba(255,212,94,.8),0 14px 34px rgba(217,166,58,.45)', offset: .55 }, { boxShadow: '0 6px 18px rgba(40,70,140,.09)' }], { duration: 1500, delay: delay + 250, easing: 'ease-in-out', fill: 'backwards' });
+    });
+    lastOrder = order;
+  }
+  window.LFCLResults = { computeTable, resultFor, fmtGD, TOTAL: TOTAL_LEAGUE_MATCHES };      // used by the Match Centre
+  /* ---------- TOP SCORERS — computed automatically from lfcl-results.js (rankings update whenever results change) ---------- */
+  const tsIni = n => String(n || '').replace(/[^A-Za-z ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'LF';
+  const tsCrest = name => { const c = clubs[name]; return c ? `<img src="${esc(c.logo)}"${c.fallback ? ` data-fb="${esc(c.fallback)}"` : ''} alt="" loading="lazy" decoding="async">` : '<span aria-hidden="true">🏆</span>'; };
+  const tsPhoto = (r, cls) => r.photo ? `<img class="${cls}" src="${esc(r.photo)}" alt="${esc(r.name)}" loading="lazy" decoding="async" data-ini="${esc(tsIni(r.name))}">` : `<b class="ts-ini">${esc(tsIni(r.name))}</b>`;
+  const tsKey = r => r.player ? ` data-key="${esc(r.teamKey)}" data-no="${r.player.no}" role="button" tabindex="0" aria-label="${esc(r.name)}, ${esc(r.team)} — open player profile"` : '';
+  const tsRgb = r => (window.LFCL && window.LFCL.TEAM_RGB[r.teamKey]) || '247,199,94';
+  function scorersCount() { const L = window.LFCL; if (!L) return ''; const rows = L.topScorers(), g = rows.reduce((t, r) => t + r.goals, 0); return `${rows.length} ${rows.length === 1 ? 'SCORER' : 'SCORERS'} · ${g} ${g === 1 ? 'GOAL' : 'GOALS'}`; }
+  function scorersMarkup() {
+    const L = window.LFCL; if (!L) return '';
+    const rows = L.topScorers(), awards = L.motmAwards(), total = rows.reduce((t, r) => t + r.goals, 0), podium = rows.slice(0, 3), rest = rows.slice(3);
+    const banner = `<div class="pt-banner ts-banner"><img class="pt-logo" src="assets/lfcl-logo.webp" alt="LFCL logo" loading="lazy" decoding="async"><div class="pt-title"><small>LFCL · SEASON 01</small><b>TOP <em>SCORERS</em></b></div><div class="ts-tot" aria-label="${total} goals so far"><span>GOALS SO FAR</span><strong>${total}</strong></div></div>`;
+    const search = `<div class="ts-search"><label for="tsFind">FIND ANY PLAYER</label><input id="tsFind" type="text" inputmode="text" placeholder="Start typing a name — e.g. “Az”" aria-label="Find a registered player"></div>`;
+    const empty = `<div class="ts-empty"><span aria-hidden="true">⚽</span><b>THE GOLDEN BOOT RACE IS OPEN</b><p>Top scorers appear here automatically with their photo, team and goals as soon as the first match result is added.</p></div>`;
+    const pod = podium.length ? `<div class="ts-podium n${podium.length}">${podium.map((r, i) => `<div class="ts-pod r${Math.min(r.rank, 4)} p${i + 1}${r.player ? '' : ' is-x'}" style="--tc:${tsRgb(r)}"${tsKey(r)}><i class="ts-medal">${r.rank}</i><span class="ts-pph">${tsPhoto(r, 'ts-pimg')}</span><b class="ts-pname">${esc(r.name)}</b><span class="ts-pteam"><i>${tsCrest(r.team)}</i>${esc(r.team || 'Unregistered')}</span><span class="ts-pg"><em>${r.goals}</em><small>${r.goals === 1 ? 'GOAL' : 'GOALS'}</small></span></div>`).join('')}</div>` : '';
+    const list = rest.length ? `<div class="ts-rows" role="list">${rest.map((r, i) => `<div class="ts-row${r.player ? '' : ' is-x'}" role="listitem" style="--i:${i};--tc:${tsRgb(r)}"><div class="ts-rowin"${tsKey(r)}><span class="ts-rk"><b>${r.rank}</b></span><span class="ts-ph">${tsPhoto(r, 'ts-img')}</span><span class="ts-nm"><b>${esc(r.name)}</b><small><i>${tsCrest(r.team)}</i>${esc(r.team || 'Unregistered')}<u>${r.apps} ${r.apps === 1 ? 'MATCH' : 'MATCHES'}${r.pens ? ' · ' + r.pens + ' PEN' : ''}</u></small></span><span class="ts-gl"><b>${r.goals}</b><small>${r.goals === 1 ? 'GOAL' : 'GOALS'}</small></span></div></div>`).join('')}</div>` : '';
+    const aw = awards.length ? `<div class="ts-head2"><b>⭐ PLAYER OF THE MATCH</b><span>${awards.reduce((t, a) => t + a.count, 0)} AWARDED</span></div><div class="ts-awards">${awards.map(a => `<div class="ts-aw${a.player ? '' : ' is-x'}" style="--tc:${tsRgb(a)}"${tsKey(a)}><span class="ts-ph">${tsPhoto(a, 'ts-img')}</span><span class="ts-nm"><b>${esc(a.name)}</b><small><i>${tsCrest(a.team)}</i>${esc(a.team || 'Unregistered')}<u>${a.matches.map(n => 'M' + n).join(' · ')}</u></small></span><span class="ts-star"><b>${a.count}</b><small>⭐</small></span></div>`).join('')}</div>` : '';
+    return `<div class="pt ts">${banner}${search}${rows.length ? pod + list : empty}${aw}<p class="pt-note">Ranked by goals · level on goals? Fewer matches played ranks higher · own goals do not count · Updated automatically from the match results.</p></div>`;
+  }
+  function bindScorers() {
+    const L = window.LFCL, box = $('.ts', list); if (!L || !box) return;
+    const openP = (key, no) => { if (window.LFCLSquadView) window.LFCLSquadView.openPlayer(key, +no); };
+    box.addEventListener('click', e => { const t = e.target.closest('[data-no]'); if (t) openP(t.dataset.key, t.dataset.no); });
+    box.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const t = e.target.closest('[data-no]'); if (t && !e.target.matches('input')) { e.preventDefault(); openP(t.dataset.key, t.dataset.no); } });
+    box.addEventListener('error', e => { const im = e.target; if (!(im instanceof HTMLImageElement) || !im.dataset.ini) return; const f = document.createElement('b'); f.className = 'ts-ini'; f.textContent = im.dataset.ini; im.replaceWith(f); }, true);
+    const inp = $('#tsFind', box); if (inp) L.attachAutocomplete(inp, { limit: 7, onSelect: p => { inp.blur(); openP(p.teamKey, p.no); } });
+  }
   function render(index) {
     current = index; const group = groups[index];
     $$('button', tabs).forEach((b, i) => { b.setAttribute('aria-selected', String(i === index)); b.tabIndex = i === index ? 0 : -1; });
     const at = $$('button', tabs)[index]; if (at) tabs.scrollTo({ left: Math.max(0, at.offsetLeft - (tabs.clientWidth - at.offsetWidth) / 2), behavior: reduce ? 'auto' : 'smooth' });
-    panel.dataset.stage = group.playoff ? 'playoffs' : 'group';
-    heading.innerHTML = `${group.playoff ? 'PLAYOFF BRACKET · ROAD TO THE FINAL' : group.title}<span>${group.playoff ? 'MATCHES 29–32' : '4 MATCHES'}</span>`;
-    list.className = group.playoff ? 'fixture-list is-bracket' : 'fixture-list'; if (!group.playoff && pbRO) { pbRO.disconnect(); pbRO = null; }
+    panel.dataset.stage = group.playoff ? 'playoffs' : (group.table || group.scorers) ? 'points' : 'group'; panel.dataset.view = group.scorers ? 'scorers' : '';
+    heading.innerHTML = `${group.playoff ? 'PLAYOFF BRACKET · ROAD TO THE FINAL' : group.scorers ? 'GOLDEN BOOT RACE · TOP SCORERS' : group.table ? 'POINTS TABLE · LEAGUE STANDINGS' : group.title}<span>${group.playoff ? 'MATCHES 29–32' : group.scorers ? scorersCount() : group.table ? '8 TEAMS · 28 MATCHES' : '4 MATCHES'}</span>`;
+    list.className = group.playoff ? 'fixture-list is-bracket' : (group.table || group.scorers) ? 'fixture-list is-table' : 'fixture-list'; if (!group.playoff && pbRO) { pbRO.disconnect(); pbRO = null; }
+    if (group.scorers) { list.innerHTML = scorersMarkup(); bindScorers(); return; }
+    if (group.table) { list.innerHTML = pointsTable(); requestAnimationFrame(settleTable); return; }
     if (group.playoff) { list.innerHTML = bracket(); requestAnimationFrame(() => { drawBracket(true); watchBracket(); }); return; }
-    list.innerHTML = group.matches.map((m, i) => `<article class="fixture-match" style="animation-delay:${Math.min(i, 3) * 55}ms"><div class="fixture-match-no">MATCH ${m.n}${m.name ? ' · ' + m.name : ''}</div>${teamMarkup(m.a, 'home')}<span class="fixture-vs">VS</span>${teamMarkup(m.b, 'away')}</article>`).join('');
+    const res = resultMap();
+    list.innerHTML = group.matches.map((m, i) => {
+      const r = orient(res.get((index + 1) + '|' + pairKey(m.a, m.b)), m.a) || {}, sc = r.played ? r : null;
+      const side = (s, base) => sc ? `${base} ${sc.win === 'd' ? 'is-draw' : sc.win === s ? 'is-win' : 'is-lose'}` : base;
+      const vs = sc ? `<span class="fixture-vs is-score" role="text" aria-label="Full time: ${esc(m.a)} ${sc.ga}, ${esc(m.b)} ${sc.gb}"><b><em class="${sc.win === 'a' ? 'w' : ''}">${sc.ga}</em><i>–</i><em class="${sc.win === 'b' ? 'w' : ''}">${sc.gb}</em></b></span>` : '<span class="fixture-vs"><b>VS</b></span>';
+      const verdict = sc ? (sc.win === 'd' ? 'Draw' : esc(sc.win === 'a' ? m.a : m.b) + ' win') : '';
+      const foot = sc ? `<span class="fm-ft">FULL TIME · ${verdict}</span>` : '<span>Result awaited</span>';
+      return `<article class="fixture-match${sc ? ' is-played win-' + sc.win : ''}" role="button" tabindex="0" aria-label="Match ${m.n}: ${esc(m.a)} versus ${esc(m.b)}${sc ? `, full time ${sc.ga} ${sc.gb}` : ''} — open ${sc ? 'the match report' : 'both line-ups'}" data-a="${esc(m.a)}" data-b="${esc(m.b)}" data-n="${m.n}" data-round="${index + 1}" style="--i:${i};--ca:${tint[m.a] || '247,199,94'};--cb:${tint[m.b] || '247,199,94'}">${crestBg(m.a, 'home')}${crestBg(m.b, 'away')}<div class="fm-top"><span class="fm-no">MATCH ${m.n}</span><span class="fm-meta">Group stage · Round ${index + 1}</span></div>${teamMarkup(m.a, side('a', 'home'))}${vs}${teamMarkup(m.b, side('b', 'away'))}<div class="fm-foot">${foot}<span class="fm-cta">${sc ? 'Match report' : 'See line-ups'} <i>→</i></span></div></article>`;
+    }).join('');
   }
   groups.forEach((g, i) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'fixture-tab'; b.textContent = g.label;
@@ -848,6 +1021,7 @@ $$('.btn:not(.quiz-next)').forEach(btn => btn.addEventListener('click', e => {
     if (open && firstRender) { render(0); firstRender = false; }
     if (open) panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
   });
+  window.addEventListener('lfcl:results', () => { if (!panel.hidden && !firstRender) render(current); });      // lfcl-results.js refreshed -> redraw the open tab
 })();
 
 /* ---------- section height calibration for content-visibility (keeps #anchor jumps exact) ---------- */
@@ -875,4 +1049,1117 @@ $$('.btn:not(.quiz-next)').forEach(btn => btn.addEventListener('click', e => {
 (function lyricsBg() {
   const sec = document.getElementById('quiz'); if (!sec || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(es => es.forEach(e => sec.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '120px 0px' }).observe(sec);
+})();
+
+
+/* ==========================================================================
+   SQUAD DATA — player names, ages, prices, photos  (merged from squad-data.js)
+   Each part runs in its own try-block, so one problem can never stop the others.
+   ========================================================================== */
+/* player list moved to lfcl-players.js (loaded before this file) */
+
+
+/* ==========================================================================
+   SQUAD VIEW  (merged from squad.js)
+   Each part runs in its own try-block, so one problem can never stop the others.
+   ========================================================================== */
+try {
+/* ==========================================================================
+   LFCL — SQUAD VIEW
+   Adds a "MEET THE SQUAD" button to the owner/team profile modal. The button
+   opens a full-screen squad page with all 10 players of that franchise
+   (photo, number, position, age, category, auction price), a position filter,
+   team-to-team navigation and a large player spotlight.
+   Data: squad-data.js   ·   Styles: squad.css   ·   Photos: assets/players/
+   ========================================================================== */
+(function LFCLSquads() {
+  'use strict';
+  const DATA = window.LFCL_SQUADS;
+  if (!DATA) return;
+  // full names: use player-names.js when filled in; otherwise show only the complete words (never a dangling "…")
+  const FULL = window.LFCL_FULL_NAMES || {};
+  Object.keys(DATA).forEach(k => (DATA[k].players || []).forEach(p => {
+    const f = (FULL[p.no] || '').trim();
+    if (f) p.name = f;
+    else if (/(…|\.\.)\s*$/.test(p.name)) p.name = p.name.replace(/\s*(…|\.\.)\s*$/, '').replace(/\s+\S+$/, '').trim();
+  }));
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad = n => String(n).padStart(2, '0');
+  // share the page's reference-counted scroll lock when it exists
+  const lock = (typeof scrollLock !== 'undefined') ? scrollLock : {
+    n: 0,
+    add() { if (this.n++ === 0) document.body.classList.add('profile-scroll-locked'); },
+    remove() { if (this.n > 0 && --this.n === 0) document.body.classList.remove('profile-scroll-locked'); }
+  };
+
+  const POS_FULL = { GK: 'GOALKEEPER', DEF: 'DEFENDER', MID: 'MIDFIELDER', FWD: 'FORWARD' };
+  const POS_ORDER = { GK: 0, DEF: 1, MID: 2, FWD: 3 };
+  const FILTERS = [['ALL', 'ALL PLAYERS'], ['GK', 'GOALKEEPERS'], ['DEF', 'DEFENDERS'], ['MID', 'MIDFIELDERS'], ['FWD', 'FORWARDS']];
+
+  // colour maths done here (not in CSS color-mix) so every browser shows the club theme
+  const MIXES = [["a", "a", 18], ["a", "a", 20], ["a", "a", 24], ["a", "a", 30], ["a", "a", 34], ["a", "a", 45], ["a", "a", 48], ["a", "a", 55], ["b", "a", 26], ["bg2", "a", 55], ["bg2", "a", 65], ["bg2", "a", 92], ["bg3", "a", 92], ["glow", "a", 10], ["glow", "a", 26], ["glow", "a", 30], ["glow", "a", 32], ["glow", "a", 35], ["glow", "a", 45], ["glow", "a", 50], ["glow", "a", 60], ["glow", "a", 65], ["glow", "a", 70], ["glow", "w", 15], ["glow", "w", 25], ["glow", "w", 30], ["glow", "w", 40], ["glow", "w", 45], ["bg2", "a", 85], ["bg2", "a", 40], ["bg2", "a", 75], ["bg1", "a", 92], ["bg1", "a", 85], ["bg3", "a", 90], ["glow", "a", 15], ["glow", "a", 20], ["glow", "a", 55], ["glow", "a", 80]];
+  const hexRgb = h => { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; };
+  const paintTheme = (el, cols) => {
+    MIXES.forEach(([n, k, v]) => {
+      const c = cols[n]; if (!c) return; const [r, g, b] = hexRgb(c); let out;
+      if (k === 'a') out = `rgba(${r},${g},${b},${(v / 100).toFixed(2)})`;
+      else { const t = k === 'w' ? 255 : 0, f = v / 100, m = x => Math.round(x * (1 - f) + t * f); out = `rgb(${m(r)},${m(g)},${m(b)})`; }
+      el.style.setProperty(`--${n}-${k}${v}`, out);
+    });
+  };
+
+  // per-club backdrop palette: [deep, rich, shadow, glow] — matches each club's real colours
+  const THEME = {
+    milan:     ['#3a0610', '#c8102e', '#1a0307', '#ff5a6b'],
+    arsenal:   ['#3d0a10', '#d3161f', '#1c0508', '#ff7a7f'],
+    psg:       ['#071445', '#1f4fd0', '#040b2c', '#6fa3ff'],
+    united:    ['#4a0a0c', '#d3201a', '#210405', '#ff6a55'],
+    barca:     ['#0b1450', '#a50044', '#060a30', '#f2b13c'],
+    juve:      ['#111114', '#4a4c54', '#08080a', '#ffffff'],
+    dortmund:  ['#2b2400', '#b89600', '#161200', '#ffe21a'],
+    madrid:    ['#0a1a5e', '#3a64d0', '#050c33', '#d8eaff']
+  };
+  // tile / card palette per club: [start, end, text, muted text, accent, border, light chip, dark chip text, fact-box]
+  const SQT = {
+    milan:     ['#d4122e', '#7d0a1c', '#ffffff', '#ffe1e4', '#ffd0d6', 'rgba(255,255,255,.34)', '#ffd9dd', '#7d0a1c', 'rgba(255,255,255,.16)'],
+    arsenal:   ['#ef2b2d', '#a30d12', '#ffffff', '#ffe6e6', '#ffe3a3', 'rgba(255,255,255,.34)', '#ffe9c2', '#8c0b10', 'rgba(255,255,255,.16)'],
+    psg:       ['#2a63e6', '#0a2a86', '#ffffff', '#dbe6ff', '#ff9aa4', 'rgba(255,255,255,.34)', '#dbe6ff', '#0a2a86', 'rgba(255,255,255,.16)'],
+    united:    ['#e0301e', '#a31010', '#ffffff', '#ffe5e0', '#ffe08a', 'rgba(255,255,255,.34)', '#ffe7a8', '#8a0d0d', 'rgba(255,255,255,.16)'],
+    barca:     ['#b00a4e', '#0a479c', '#ffffff', '#ffe3ef', '#ffd24a', 'rgba(255,255,255,.34)', '#ffe08a', '#4a0020', 'rgba(255,255,255,.16)'],
+    juve:      ['#34353b', '#0e0e10', '#ffffff', '#d9dbe3', '#ffffff', 'rgba(255,255,255,.42)', '#ffffff', '#111111', 'rgba(255,255,255,.14)'],
+    dortmund:  ['#ffe21a', '#f2b705', '#14110a', '#4a3f08', '#3b3000', 'rgba(0,0,0,.22)', '#fff3a0', '#2a2200', 'rgba(0,0,0,.09)'],
+    madrid:    ['#3f6bd8', '#1a3a96', '#ffffff', '#e3ecff', '#f6e2a2', 'rgba(255,255,255,.34)', '#e6f0ff', '#1a3a96', 'rgba(255,255,255,.16)']
+  };
+
+
+  const keyOf = name => {
+    const n = name.toUpperCase();
+    if (n.includes('MILAN')) return 'milan';
+    if (n.includes('ARSENAL')) return 'arsenal';
+    if (n.includes('PARIS') || n.includes('PSG')) return 'psg';
+    if (n.includes('MANCHESTER') || n.includes('UNITED')) return 'united';
+    if (n.includes('BARCELONA') || n.includes('BARCA')) return 'barca';
+    if (n.includes('JUVENTUS')) return 'juve';
+    if (n.includes('DORTMUND') || n.includes('BORUSSIA')) return 'dortmund';
+    if (n.includes('MADRID')) return 'madrid';
+    return '';
+  };
+
+  // team order follows the franchise cards on the page
+  const teams = $$('.team-card').map(card => {
+    const name = card.querySelector('h3')?.textContent.trim() || '';
+    return { card, name, key: keyOf(name), imgEl: card.querySelector('.team-emblem img') };
+  }).filter(t => DATA[t.key]);
+  const teamModal = $('#teamProfileModal'), openBtn = $('#squadOpenBtn');
+  if (!teams.length || !teamModal || !openBtn) return;
+
+  /* ---------------------------------------------------------------- shell */
+  const root = document.createElement('div');
+  root.className = 'sq'; root.id = 'squadView';
+  root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-hidden', 'true'); root.setAttribute('aria-labelledby', 'sqTitle');
+  root.innerHTML = `
+    <div class="sq-bg" aria-hidden="true">
+      <i class="b1"></i><i class="b2"></i><i class="b3"></i>
+      <svg class="sq-pitch" viewBox="0 0 1200 700" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="20" y="20" width="1160" height="660" rx="6"/><path d="M600 20V680"/><circle cx="600" cy="350" r="92"/><circle cx="600" cy="350" r="4" fill="currentColor"/>
+        <rect x="20" y="190" width="190" height="320"/><rect x="20" y="280" width="72" height="140"/>
+        <rect x="990" y="190" width="190" height="320"/><rect x="1108" y="280" width="72" height="140"/>
+      </svg>
+      <div class="sq-mark"><img alt=""></div>
+    </div>
+    <div class="sq-scroll" data-lenis-prevent>
+      <header class="sq-top">
+        <div class="sq-top-in">
+          <button type="button" class="sq-btn sq-back" aria-label="Back to team owners"><span aria-hidden="true">‹</span><span class="lbl-d">BACK TO OWNERS</span><span class="lbl-m">BACK</span></button>
+          <div class="sq-topname" aria-hidden="true"></div>
+          <div class="sq-teamnav">
+            <button type="button" class="sq-btn sq-round sq-tprev" aria-label="Previous team squad">‹</button>
+            <span class="sq-tcount" aria-live="polite"></span>
+            <button type="button" class="sq-btn sq-round sq-tnext" aria-label="Next team squad">›</button>
+          </div>
+          <button type="button" class="sq-btn sq-round sq-close" aria-label="Close squad">×</button>
+        </div>
+      </header>
+      <div class="sq-wrap">
+        <div class="sq-main"></div>
+      </div>
+    </div>
+    <nav class="sq-dock" aria-label="Jump to another team squad"></nav>
+    <div class="sq-spot" data-lenis-prevent aria-hidden="true">
+      <div class="sq-spot-card" role="document">
+        <img class="sq-spot-crest" alt="" aria-hidden="true"><div class="sq-spot-big" aria-hidden="true"></div>
+        <button type="button" class="sq-btn sq-round sq-spot-x" aria-label="Close player profile">×</button>
+        <div class="sq-spot-photo"><img alt=""></div>
+        <div class="sq-spot-body">
+          <div class="sq-spot-top" style="--k:0"><span class="sq-spot-no"></span><span class="sq-tier"></span></div>
+          <h3 style="--k:1"></h3>
+          <p class="sq-spot-team" style="--k:2"><img alt=""><span></span></p>
+          <div class="sq-facts" style="--k:3">
+            <div class="sq-fact"><small>POSITION</small><b data-f="pos"></b></div>
+            <div class="sq-fact"><small>AGE</small><b data-f="age"></b></div>
+            <div class="sq-fact"><small>CATEGORY</small><b data-f="tier"></b></div>
+            <div class="sq-fact gold"><small>AUCTION PRICE</small><b data-f="price"></b></div>
+          </div>
+          <div class="sq-spot-nav" style="--k:4">
+            <button type="button" class="sq-btn sq-sp-prev" aria-label="Previous player">‹ PREV</button>
+            <span class="sq-spot-count" aria-live="polite"></span>
+            <button type="button" class="sq-btn sq-sp-next" aria-label="Next player">NEXT ›</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  document.body.appendChild(root);
+
+  const main = $('.sq-main', root), scroller = $('.sq-scroll', root), spot = $('.sq-spot', root), dock = $('.sq-dock', root);
+  const spotPhoto = $('.sq-spot-photo', spot), spotImg = $('img', spotPhoto), spotBody = $('.sq-spot-body', spot);
+
+  // let the mouse wheel scroll inside the existing profile dialogs when Lenis smooth-scroll is active
+  $$('.profile-dialog').forEach(d => d.setAttribute('data-lenis-prevent', ''));
+
+  /* ---------------------------------------------------------------- state */
+  let idx = 0, filter = 'ALL', visible = [], spotAt = 0, isOpen = false, lastFocus = null, raf = 0;
+
+  const crestSrc = t => t.imgEl?.getAttribute('src') || '';
+  const crestFb = t => t.imgEl?.dataset.fb || '';
+  const initials = name => name.replace(/[^A-Za-z ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'LF';
+  const sortedPlayers = sq => sq.players.slice().sort((a, b) => (POS_ORDER[a.pos] - POS_ORDER[b.pos]) || (a.no - b.no));
+
+  function setCrest(img, t) {
+    img.onerror = () => {
+      const fb = crestFb(t);
+      if (fb && img.getAttribute('src') !== fb) { img.src = fb; return; }
+      img.onerror = null; img.hidden = true;
+      const holder = img.parentElement;
+      if (holder && holder.classList.contains('sq-crest') && !$('.sq-initials', holder)) {
+        const f = document.createElement('span'); f.className = 'sq-initials'; f.textContent = initials(t.name); holder.append(f);
+      }
+    };
+    img.hidden = false; img.src = crestSrc(t);
+  }
+
+  function prefetch(key) {
+    const sq = DATA[key]; if (!sq || sq._warm) return; sq._warm = true;
+    const run = () => sq.players.forEach(p => { const i = new Image(); i.decoding = 'async'; i.src = p.photo; });
+    (window.requestIdleCallback || (f => setTimeout(f, 60)))(run);
+  }
+
+  /* ------------------------------------------------------------ team dock */
+  teams.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'sq-dock-btn'; b.dataset.i = i;
+    b.setAttribute('aria-label', `${DATA[t.key].name} squad`); b.title = DATA[t.key].name;
+    const im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; b.appendChild(im);
+    dock.appendChild(b); setCrest(im, t);
+  });
+
+  /* --------------------------------------------------------------- render */
+  function countUp(scope) {
+    $$('[data-to]', scope).forEach(el => {
+      const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0);
+      const fmt = v => dec ? v.toFixed(dec) : String(Math.round(v));
+      if (reduce) { el.textContent = fmt(to); return; }
+      const t0 = performance.now() + 750, dur = 1200;
+      el.textContent = fmt(0);
+      const tick = now => {
+        if (!isOpen || !el.isConnected) return;
+        const p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(to * e);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function render() {
+    const t = teams[idx], sq = DATA[t.key], players = sortedPlayers(sq);
+    root.style.setProperty('--a', sq.a); root.style.setProperty('--b', sq.b);
+    const th = THEME[t.key] || THEME.milan; { const sp = SQT[t.key] || SQT.milan; ['s1','s2','sx','sm','sa','sb','cs','cd','sf'].forEach((k, n) => root.style.setProperty('--' + k, sp[n])); root.dataset.team = t.key; }
+    root.style.setProperty('--bg1', th[0]); root.style.setProperty('--bg2', th[1]); root.style.setProperty('--bg3', th[2]); root.style.setProperty('--glow', th[3]); paintTheme(root, { a: sq.a, b: sq.b, bg1: th[0], bg2: th[1], bg3: th[2], glow: th[3] }); { const tn = $('.sq-topname', root); if (tn) tn.textContent = sq.name; } { const sc = $('.sq-spot-crest', root); if (sc) setCrest(sc, t); } { const h = sq.a.replace('#',''), L = (parseInt(h.slice(0,2),16)*299 + parseInt(h.slice(2,4),16)*587 + parseInt(h.slice(4,6),16)*114) / 1000; root.style.setProperty('--on', L > 150 ? '#10131c' : '#fff'); }
+    $('.sq-tcount', root).textContent = `${pad(idx + 1)} / ${pad(teams.length)}`;
+    $$('.sq-dock-btn', dock).forEach(b => { const on = +b.dataset.i === idx; b.classList.toggle('is-on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    setCrest($('.sq-mark img', root), t);
+
+    const total = players.reduce((s, p) => s + p.price, 0);
+    const avgAge = players.reduce((s, p) => s + p.age, 0) / players.length;
+    const top = players.reduce((m, p) => (p.price > m.price ? p : m), players[0]);
+    const ages = players.map(p => p.age);
+    const counts = { ALL: players.length };
+    players.forEach(p => { counts[p.pos] = (counts[p.pos] || 0) + 1; });
+    const words = sq.name.split(/\s+/).map((w, k) => `<span class="w" style="--k:${k}"><b>${esc(w)}</b></span>`).join('');
+
+    main.innerHTML = `
+      <section class="sq-hero">
+        <div class="sq-crest"><img alt="${esc(sq.name)} crest" decoding="async"></div>
+        <div class="sq-title">
+          <p class="sq-kicker">LFCL · SEASON 01 · OFFICIAL SQUAD</p>
+          <h2 id="sqTitle" aria-label="${esc(sq.name)} squad">${words}</h2>
+          <p class="sq-sub">MEET THE PLAYERS · <b>${players.length}</b> IN THE SQUAD</p>
+          <p class="sq-lede">${esc(nice(sq.name))} left the auction with ${players.length} players and a bill of ${total} lakh. The biggest bid of the night: ${esc(top.name)}, at ${top.price} lakh.</p>
+        </div>
+      </section>
+      <section class="sq-stats" aria-label="Squad statistics">
+        <div class="sq-stat" style="--i:0"><small>SQUAD SIZE</small><b><i data-to="${players.length}">${players.length}</i></b><span>PLAYERS</span></div>
+        <div class="sq-stat" style="--i:1"><small>TOTAL AUCTION SPEND</small><b><i data-to="${total}">${total}</i><em>LAKH</em></b><span>AVG ${(total / players.length).toFixed(1)} LAKH PER PLAYER</span></div>
+        <div class="sq-stat" style="--i:2"><small>AVERAGE AGE</small><b><i data-to="${avgAge.toFixed(1)}" data-dec="1">${avgAge.toFixed(1)}</i><em>YRS</em></b><span>YOUNGEST ${Math.min(...ages)} · OLDEST ${Math.max(...ages)}</span></div>
+        <div class="sq-stat" style="--i:3"><small>TOP BUY</small><b class="sm">${esc(top.name)}</b><span>${top.price} LAKH · #${top.no}</span></div>
+      </section>
+      <div class="sq-filters" role="tablist" aria-label="Filter players by position">
+        ${FILTERS.filter(([k]) => counts[k]).map(([k, label]) => `<button type="button" class="sq-chip" role="tab" data-f="${k}" aria-selected="${k === 'ALL'}">${label}<i>${counts[k]}</i></button>`).join('')}
+      </div>
+      <div class="sq-grid is-anim" role="list">
+        ${players.map((p, i) => card(p, i, sq)).join('')}
+      </div>
+      <p class="sq-hint">Tap any player to read their full profile</p>`;
+
+    setCrest($('.sq-crest img', main), t);
+    filter = 'ALL'; visible = players;
+    countUp(main);
+    prefetch(teams[(idx + 1) % teams.length].key);
+  }
+
+  const nice = n => String(n).toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/^Ac /, 'AC ').replace(/^Fc /, 'FC ');
+
+  function card(p, i, sq) {
+    const pos = p.role || POS_FULL[p.pos];
+    const parts = p.name.split(' '), first = parts.length > 1 ? parts[0] : '', last = parts.length > 1 ? parts.slice(1).join(' ') : p.name;
+    return `<article class="sq-card" role="listitem" tabindex="0" data-i="${i}" data-pos="${p.pos}" style="--i:${i}" aria-label="${esc(p.name)}, ${esc(pos)}, number ${p.no}. Open profile">
+      <div class="sq-photo">
+        <img src="${esc(p.photo)}" width="344" height="400" alt="${esc(p.name)} — ${esc(sq.name)}" decoding="async" data-ini="${esc(initials(p.name))}">
+        <span class="sq-no">${pad(p.no)}</span>${p.tier ? `<span class="sq-tier t-${p.tier}">${p.tier}</span>` : ''}
+      </div>
+      <div class="sq-info">
+        <h3>${first ? `<small>${esc(first)}</small>` : ''}<span>${esc(last)}</span></h3>
+        <div class="sq-meta"><span class="sq-pos">${esc(pos)}</span><span class="sq-age"><b>${p.age}</b> YRS</span></div>
+        <div class="sq-price"><small>SOLD FOR</small><b>${p.price}</b><em>LAKH</em></div>
+      </div>
+    </article>`;
+  }
+
+  // broken photo -> initials tile (error events do not bubble, so capture)
+  root.addEventListener('error', e => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.dataset.ini) return;
+    const f = document.createElement('div'); f.className = 'sq-initials'; f.textContent = img.dataset.ini; img.replaceWith(f);
+  }, true);
+
+  /* --------------------------------------------------------------- filter */
+  function applyFilter(f) {
+    filter = f;
+    const players = sortedPlayers(DATA[teams[idx].key]);
+    visible = players.filter(p => f === 'ALL' || p.pos === f);
+    $$('.sq-chip', main).forEach(c => c.setAttribute('aria-selected', String(c.dataset.f === f)));
+    const grid = $('.sq-grid', main);
+    let j = 0;
+    $$('.sq-card', grid).forEach(c => {
+      const on = f === 'ALL' || c.dataset.pos === f;
+      c.classList.toggle('is-off', !on);
+      if (on) c.style.setProperty('--j', j++);
+    });
+    grid.classList.remove('is-anim', 'is-refilter'); void grid.offsetWidth; grid.classList.add('is-anim', 'is-refilter');
+  }
+
+  /* ------------------------------------------------------------ spotlight */
+  function fillSpot(animate) {
+    const sq = DATA[teams[idx].key], p = visible[spotAt]; if (!p) return;
+    const pos = p.role || POS_FULL[p.pos];
+    spotImg.src = p.photo; spotImg.alt = `${p.name} — ${sq.name}`;
+    $('.sq-spot-big', spot).textContent = p.no;
+    $('.sq-spot-no', spot).textContent = `#${p.no}`;
+    const tier = $('.sq-tier', spot); tier.className = 'sq-tier' + (p.tier ? ' t-' + p.tier : ''); tier.textContent = p.tier || 'LFCL'; tier.hidden = !p.tier;
+    $('h3', spot).textContent = p.name;
+    const timg = $('.sq-spot-team img', spot); setCrest(timg, teams[idx]); timg.alt = ''; $('.sq-spot-team span', spot).textContent = sq.name;
+    $('[data-f="pos"]', spot).textContent = pos;
+    $('[data-f="age"]', spot).textContent = `${p.age} YEARS`;
+    $('[data-f="tier"]', spot).textContent = p.tier || '—';
+    $('[data-f="price"]', spot).innerHTML = `${p.price}<em>LAKH</em>`;
+    $('.sq-spot-count', spot).textContent = `${pad(spotAt + 1)} / ${pad(visible.length)}`;
+    $$('.sq-sp-prev,.sq-sp-next', spot).forEach(b => { b.disabled = visible.length < 2; });
+    if (animate && !reduce) {
+      [spotPhoto, spotBody].forEach(el => { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); });
+    }
+  }
+  function openSpot(i, trigger) {
+    spotAt = i; fillSpot(true);
+    spot.classList.add('is-open'); spot.setAttribute('aria-hidden', 'false'); scroller.inert = true;
+    spot.scrollTop = 0;
+    spot._from = trigger || document.activeElement;
+    requestAnimationFrame(() => $('.sq-spot-x', spot).focus());
+  }
+  function closeSpot() {
+    if (!spot.classList.contains('is-open')) return;
+    spot.classList.remove('is-open'); spot.setAttribute('aria-hidden', 'true'); scroller.inert = false;
+    const f = spot._from; if (f && f.focus && document.contains(f) && f.offsetParent !== null) f.focus({ preventScroll: true });
+  }
+  function moveSpot(d) {
+    if (visible.length < 2) return;
+    spotAt = (spotAt + d + visible.length) % visible.length; fillSpot(true);
+  }
+
+  /* --------------------------------------------------------- open / close */
+  let direct = false;                               // true when opened from the "View Squad" button (no owner profile behind it)
+  function open(i, fromModal) {
+    direct = !fromModal; root.classList.toggle('is-direct', direct);
+    idx = i; lastFocus = fromModal ? teams[i].card : document.activeElement;
+    lock.add();                                     // take our lock before the owner modal releases its own
+    render(); isOpen = true; scroller.scrollTop = 0;
+    root.classList.add('is-open'); root.setAttribute('aria-hidden', 'false');
+    if (fromModal) teamModal.querySelector('.profile-close')?.click();
+    requestAnimationFrame(() => $('.sq-close', root).focus({ preventScroll: true }));
+  }
+  function close(opts = {}) {
+    if (!isOpen) return;
+    closeSpot();
+    isOpen = false;
+    root.classList.remove('is-open'); root.setAttribute('aria-hidden', 'true');
+    const back = opts.back && !direct;
+    if (back) teams[idx].card.click();              // re-open that team's owner profile (takes its lock first)
+    lock.remove();
+    if (!back && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  // "View Squad" button beside "Auction Summary": opens the same gold squad view, starting at the first team (the dock switches between all 8)
+  const svBtn = document.getElementById('squadViewBtn');
+  if (svBtn) {
+    svBtn.addEventListener('click', () => open(0, false));
+    svBtn.addEventListener('pointerenter', () => prefetch(teams[0].key), { passive: true, once: true });
+  }
+  // lets other sections (Top Scorers) open a team's squad straight on one player's profile
+  window.LFCLSquadView = {
+    open: i => open(i || 0, false),
+    openPlayer(key, no) {
+      const i = teams.findIndex(t => t.key === key); if (i < 0) return;
+      open(i, false);
+      setTimeout(() => { const j = visible.findIndex(p => p.no === no); if (j >= 0) openSpot(j, document.activeElement); }, reduce ? 40 : 520);
+    }
+  };
+  function goTo(i) {
+    idx = (i + teams.length) % teams.length;
+    closeSpot(); render(); scroller.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function go(d) { goTo(idx + d); }
+
+  /* --------------------------------------------------------------- events */
+  openBtn.addEventListener('click', () => {
+    const name = $('#teamModalName')?.textContent.trim();
+    const i = teams.findIndex(t => t.name === name);
+    if (i >= 0) open(i, true);
+  });
+  // warm the photo cache for whichever team's owner profile is showing
+  const nameEl = $('#teamModalName');
+  if (nameEl) {
+    const warm = () => { const t = teams.find(x => x.name === nameEl.textContent.trim()); if (t) prefetch(t.key); };
+    new MutationObserver(warm).observe(nameEl, { childList: true, characterData: true, subtree: true });
+    openBtn.addEventListener('pointerenter', warm, { passive: true });
+  }
+
+  dock.addEventListener('click', e => { const b = e.target.closest('.sq-dock-btn'); if (b && +b.dataset.i !== idx) goTo(+b.dataset.i); });
+  $('.sq-back', root).addEventListener('click', () => close({ back: true }));
+  $('.sq-close', root).addEventListener('click', () => close());
+  $('.sq-tprev', root).addEventListener('click', () => go(-1));
+  $('.sq-tnext', root).addEventListener('click', () => go(1));
+  $('.sq-spot-x', spot).addEventListener('click', closeSpot);
+  $('.sq-sp-prev', spot).addEventListener('click', () => moveSpot(-1));
+  $('.sq-sp-next', spot).addEventListener('click', () => moveSpot(1));
+  spot.addEventListener('click', e => { if (e.target === spot) closeSpot(); });
+
+  main.addEventListener('click', e => {
+    const chip = e.target.closest('.sq-chip'); if (chip) { applyFilter(chip.dataset.f); return; }
+    const c = e.target.closest('.sq-card'); if (!c) return;
+    const p = sortedPlayers(DATA[teams[idx].key])[+c.dataset.i];
+    openSpot(Math.max(0, visible.indexOf(p)), c);
+  });
+  main.addEventListener('keydown', e => {
+    const c = e.target.closest?.('.sq-card');
+    if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); }
+  });
+
+  // 3-D tilt that follows the pointer (mouse only)
+  if (fine) {
+    main.addEventListener('pointermove', e => {
+      const c = e.target.closest('.sq-card'); if (!c || e.pointerType !== 'mouse') return;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        c.classList.add('is-tilting');
+        c.style.setProperty('--ry', ((px - .5) * 11).toFixed(2) + 'deg');
+        c.style.setProperty('--rx', ((.5 - py) * 11).toFixed(2) + 'deg');
+        c.style.setProperty('--mx', (px * 100).toFixed(1) + '%'); c.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      });
+    });
+    main.addEventListener('pointerout', e => {
+      const c = e.target.closest('.sq-card'); if (!c || c.contains(e.relatedTarget)) return;
+      c.classList.remove('is-tilting'); c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg');
+    });
+  }
+
+  // swipe: left/right switches player in the spotlight, or team on the squad page
+  let tx = 0, ty = 0;
+  root.addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }, { passive: true });
+  root.addEventListener('touchend', e => {
+    if (!isOpen || e.target.closest('.sq-filters')) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (spot.classList.contains('is-open')) moveSpot(dx < 0 ? 1 : -1); else go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  // keyboard: Esc closes (spotlight first), arrows switch player / team, Tab stays inside
+  document.addEventListener('keydown', e => {
+    if (!isOpen) return;
+    const lb = $('#portraitLightbox'); if (lb && lb.classList.contains('is-open')) return;
+    const spotOpen = spot.classList.contains('is-open');
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); spotOpen ? closeSpot() : close(); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      if (e.target.closest?.('.sq-filters')) return;
+      e.preventDefault(); const d = e.key === 'ArrowRight' ? 1 : -1; spotOpen ? moveSpot(d) : go(d);
+    } else if (e.key === 'Tab') {
+      const scope = spotOpen ? spot : root;
+      const f = $$('button:not([disabled]),[tabindex="0"]', scope).filter(el => el.getClientRects().length && !el.closest('.is-off'));
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!scope.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
+  }, true);
+})();
+} catch (err) { console.error("LFCL: squad.js failed", err); }
+
+
+/* ==========================================================================
+   ENHANCEMENTS  (merged from enhance.js)
+   Each part runs in its own try-block, so one problem can never stop the others.
+   ========================================================================== */
+try {
+/* ==========================================================================
+   LFCL — PREMIUM INTERACTION LAYER (companion to enhance.css)
+   Pointer-only niceties; nothing here changes content, layout or data.
+   ========================================================================== */
+(function LFCLEnhance() {
+  'use strict';
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  const SPOT = '.schedule-card,.feature,.contact-card,.sponsor-card,.guest-card,.fixture-match,.fixtures-launch,.quiz-panel,.team-directory-footer';
+  const MAG = '.btn,.fixtures-toggle,.nav-links .nav-cta,.schedule-location a';
+  const RIPPLE = '.btn,.fixtures-toggle,.fixture-tab,.nav-links .nav-cta,.quiz-next,.schedule-location a';
+
+  /* ---- click ripple (works for mouse, touch and pen) ---- */
+  if (!reduce) {
+    document.addEventListener('pointerdown', e => {
+      if (e.button > 0) return;
+      const el = e.target.closest(RIPPLE);
+      if (!el || el.disabled) return;
+      el.classList.add('px-rip');
+      const r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
+      const s = document.createElement('span');
+      s.className = 'px-ripple';
+      s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+      el.appendChild(s);
+      s.addEventListener('animationend', () => s.remove(), { once: true });
+      setTimeout(() => s.remove(), 900);
+    }, { passive: true });
+  }
+
+  if (!fine || reduce) return;
+
+  /* ---- spotlight glow that follows the cursor (element is created on first hover) ---- */
+  let raf = 0, lit = null;
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const card = e.target.closest && e.target.closest(SPOT);
+    if (lit && lit !== card) { lit.classList.remove('px-lit'); lit = null; }
+    if (!card) return;
+    if (!card.classList.contains('px-has-spot')) {
+      card.classList.add('px-has-spot');
+      const s = document.createElement('i'); s.className = 'px-spot'; s.setAttribute('aria-hidden', 'true');
+      card.appendChild(s);
+    }
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--px', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--py', (e.clientY - r.top) + 'px');
+      card.classList.add('px-lit'); lit = card;
+    });
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { if (lit) { lit.classList.remove('px-lit'); lit = null; } }, true);
+
+  /* ---- magnetic buttons ---- */
+  let mag = null, mraf = 0;
+  const reset = el => { el.classList.add('px-snap'); el.style.translate = ''; setTimeout(() => el.classList.remove('px-snap'), 480); };
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const el = e.target.closest && e.target.closest(MAG);
+    if (mag && mag !== el) { reset(mag); mag = null; }
+    if (!el) return;
+    if (!el.classList.contains('px-mag')) el.classList.add('px-mag');
+    el.classList.remove('px-snap');
+    cancelAnimationFrame(mraf);
+    mraf = requestAnimationFrame(() => {
+      const r = el.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / r.width, dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+      el.style.translate = `${(dx * 9).toFixed(1)}px ${(dy * 7).toFixed(1)}px`;
+      mag = el;
+    });
+  }, { passive: true });
+  document.addEventListener('pointerout', e => {
+    const el = e.target.closest && e.target.closest(MAG);
+    if (el && !el.contains(e.relatedTarget)) { reset(el); if (mag === el) mag = null; }
+  }, true);
+})();
+} catch (err) { console.error("LFCL: enhance.js failed", err); }
+
+
+/* ==========================================================================
+   UX POLISH + HERO LOGO  (merged from ux.js)
+   Each part runs in its own try-block, so one problem can never stop the others.
+   ========================================================================== */
+try {
+/* LFCL UX layer v12 — logo life, card depth, thumb-zone nav. Additive, no dependencies. */
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* =====================================================================
+     LOGO — 3D tilt, lighting, sparks, and the lion that watches you
+     ===================================================================== */
+  (function logo() {
+    const crest = $('#heroCrest'); if (!crest) return;
+    const tilt = $('.hc-tilt', crest); if (!tilt) return;
+    /* clean 3D tilt that follows the pointer + a soft ring flash on click — the logo image itself is never altered */
+    let q = false, cx = 0, cy = 0;
+    if (fine && !reduce) {
+      crest.addEventListener('pointermove', e => {
+        const r = crest.getBoundingClientRect();
+        cx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1.2, 1.2); cy = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1.2, 1.2);
+        if (q) return; q = true;
+        requestAnimationFrame(() => { q = false; tilt.classList.add('is-live'); tilt.style.setProperty('--ry', (cx * 8).toFixed(2) + 'deg'); tilt.style.setProperty('--rx', (-cy * 6).toFixed(2) + 'deg'); });
+      }, { passive: true });
+      crest.addEventListener('pointerleave', () => { tilt.classList.remove('is-live'); tilt.style.setProperty('--rx', '0deg'); tilt.style.setProperty('--ry', '0deg'); });
+    }
+    const flash = () => { crest.classList.remove('is-flash'); void crest.offsetWidth; crest.classList.add('is-flash'); };
+    crest.addEventListener('click', flash);
+    crest.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flash(); } });
+  })();
+  const burst = n => window.__lfclBurst && window.__lfclBurst(n);
+
+  /* =====================================================================
+     TEAM CARDS — layered tilt, meta chips, instant squad (Doherty)
+     ===================================================================== */
+  (function teams() {
+    const cards = $$('.teams .team-card'); if (!cards.length) return;
+    const keyOf = c => ['milan','arsenal','psg','united','barca','juve','dortmund','madrid'].find(k => c.classList.contains(k));
+    // pre-load the squad photos the moment a visitor shows intent → squad opens instantly
+    const warmed = new Set();
+    const warm = c => {
+      const k = keyOf(c); if (!k || warmed.has(k)) return; warmed.add(k);
+      const data = window.LFCL_SQUADS || window.SQUADS || window.SQUAD_DATA; const sq = data && data[k]; if (!sq) return;
+      (sq.players || []).forEach(p => { const u = p.photo || p.img || p.src; if (u) { const im = new Image(); im.decoding = 'async'; im.src = u; } });
+    };
+    cards.forEach(c => { c.addEventListener('pointerenter', () => warm(c), { passive: true }); c.addEventListener('touchstart', () => warm(c), { passive: true }); });
+
+  })();
+
+  /* =====================================================================
+     SQUAD — floating sparks + cursor glow on player cards
+     ===================================================================== */
+  (function squad() {
+    const bg = $('.sq-bg'); if (bg && !reduce && !$('.sq-dust', bg)) {
+      const d = document.createElement('div'); d.className = 'sq-dust'; d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = Array.from({ length: matchMedia('(max-width:700px)').matches ? 10 : 18 }, (_, i) =>
+        `<i style="--x:${(i * 53 + 7) % 100}%;--s:${4 + (i * 7) % 9}px;--d:${7 + (i * 3) % 9}s;--o:${-(i * 1.3) % 9}s"></i>`).join('');
+      bg.appendChild(d);
+    }
+    if (!fine) return;
+    document.addEventListener('pointermove', e => {
+      const c = e.target.closest && e.target.closest('.sq-card'); if (!c) return;
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      c.style.setProperty('--gy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    }, { passive: true });
+  })();
+
+  /* =====================================================================
+     MOBILE TAB BAR — highlight where you are; close the menu after a tap
+     ===================================================================== */
+  (function tabs() {
+    const bar = $('#mTabs'); if (!bar) return;
+    const links = $$('a', bar), map = {};
+    links.forEach(a => { const id = a.getAttribute('href').slice(1); const sec = document.getElementById(id); if (sec) map[id] = a; });
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a === map[e.target.id]));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(map).forEach(id => io.observe(document.getElementById(id)));
+    bar.addEventListener('click', () => { const m = $('#navLinks'); if (m && m.classList.contains('open')) $('#menuToggle') && $('#menuToggle').click(); });
+  })();
+})();
+} catch (err) { console.error("LFCL: ux.js failed", err); }
+
+
+/* ==========================================================================
+   VENUE PITCH + MATCH CENTRE  (merged from v17.js)
+   Each part runs in its own try-block, so one problem can never stop the others.
+   ========================================================================== */
+try {
+/* ==========================================================================
+   LFCL v17
+   1) Venue pitch: animations pause while the section is off-screen.
+   2) MATCH CENTRE: click any group-stage match → full-screen view with both
+      owners at the top, a head-to-head strip and both 10-man squads, all in
+      the two clubs' own colours.
+   Data: squad-data.js (players) + the Teams section (crest, owner names/photos).
+   ========================================================================== */
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad = n => String(n).padStart(2, '0');
+
+  /* ------------------------------------------------ 1) venue pitch: pause off-screen */
+  (function venue() {
+    const vp = $('.vp'); if (!vp) return;
+    const svg = $('.vp-lines', vp);
+    if (reduce) { try { svg.pauseAnimations(); } catch (e) {} return; }
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(es => {
+      const on = es[0].isIntersecting;
+      vp.classList.toggle('is-off', !on);
+      try { on ? svg.unpauseAnimations() : svg.pauseAnimations(); } catch (e) {}
+    }, { rootMargin: '120px' }).observe(vp);
+  })();
+
+  /* ------------------------------------------------ 2) match centre */
+  const DATA = window.LFCL_SQUADS;
+  const list = $('#fixtureList');
+  if (!DATA || !list) return;
+
+  // [deep, rich, shadow, glow]  — stage colours; matches the squad view
+  const STAGE = {
+    milan: ['#3a0610', '#c8102e', '#1a0307', '#ff5a6b'], arsenal: ['#3d0a10', '#d3161f', '#1c0508', '#ff7a7f'],
+    psg: ['#071445', '#1f4fd0', '#040b2c', '#6fa3ff'], united: ['#4a0a0c', '#d3201a', '#210405', '#ff6a55'],
+    barca: ['#0b1450', '#a50044', '#060a30', '#f2b13c'], juve: ['#111114', '#4a4c54', '#08080a', '#ffffff'],
+    dortmund: ['#2b2400', '#b89600', '#161200', '#ffe21a'], madrid: ['#0a1a5e', '#3a64d0', '#050c33', '#d8eaff']
+  };
+  // [start, end, text, muted, accent, border, fact box]
+  const TILE = {
+    milan: ['#d4122e', '#7d0a1c', '#ffffff', '#ffe1e4', '#ffd0d6', 'rgba(255,255,255,.34)', 'rgba(255,255,255,.16)'],
+    arsenal: ['#ef2b2d', '#a30d12', '#ffffff', '#ffe6e6', '#ffe3a3', 'rgba(255,255,255,.34)', 'rgba(255,255,255,.16)'],
+    psg: ['#2a63e6', '#0a2a86', '#ffffff', '#dbe6ff', '#ff9aa4', 'rgba(255,255,255,.34)', 'rgba(255,255,255,.16)'],
+    united: ['#e0301e', '#a31010', '#ffffff', '#ffe5e0', '#ffe08a', 'rgba(255,255,255,.34)', 'rgba(255,255,255,.16)'],
+    barca: ['#b00a4e', '#0a479c', '#ffffff', '#ffe3ef', '#ffd24a', 'rgba(255,255,255,.34)', 'rgba(255,255,255,.16)'],
+    juve: ['#34353b', '#0e0e10', '#ffffff', '#d9dbe3', '#ffffff', 'rgba(255,255,255,.42)', 'rgba(255,255,255,.14)'],
+    dortmund: ['#ffe21a', '#f2b705', '#14110a', '#4a3f08', '#3b3000', 'rgba(0,0,0,.22)', 'rgba(0,0,0,.09)'],
+    madrid: ['#3f6bd8', '#1a3a96', '#ffffff', '#e3ecff', '#f6e2a2', 'rgba(255,255,255,.34)', 'rgba(255,255,255,.16)']
+  };
+  const POS_FULL = { GK: 'GOALKEEPER', DEF: 'DEFENDER', MID: 'MIDFIELDER', FWD: 'FORWARD' };
+  const POS_ORDER = { GK: 0, DEF: 1, MID: 2, FWD: 3 };
+
+  const keyOf = name => {
+    const n = String(name).toUpperCase();
+    if (n.includes('MILAN')) return 'milan';
+    if (n.includes('ARSENAL')) return 'arsenal';
+    if (n.includes('PARIS') || n.includes('PSG')) return 'psg';
+    if (n.includes('MANCHESTER') || n.includes('UNITED')) return 'united';
+    if (n.includes('BARCELONA') || n.includes('BARCA')) return 'barca';
+    if (n.includes('JUVENTUS')) return 'juve';
+    if (n.includes('DORTMUND') || n.includes('BORUSSIA')) return 'dortmund';
+    if (n.includes('MADRID')) return 'madrid';
+    return '';
+  };
+
+  // crest + owners come straight from the Teams section so they always match the site
+  const info = {};
+  $$('.team-card').forEach(card => {
+    const name = ($('h3', card) || {}).textContent || ''; const k = keyOf(name); if (!k) return;
+    const img = $('.team-emblem img', card);
+    info[k] = {
+      name: name.trim(),
+      crest: img ? (img.getAttribute('src') || '') : '', fb: img ? (img.dataset.fb || '') : '',
+      owners: $$('.owner-person', card).map(p => ({ name: (($('span', p) || {}).textContent || 'Team owner').trim(), photo: ($('img', p) || {}).getAttribute ? $('img', p).getAttribute('src') : '' }))
+    };
+  });
+
+  const lock = (typeof scrollLock !== 'undefined') ? scrollLock : {
+    n: 0,
+    add() { if (this.n++ === 0) document.body.classList.add('profile-scroll-locked'); },
+    remove() { if (this.n > 0 && --this.n === 0) document.body.classList.remove('profile-scroll-locked'); }
+  };
+
+  const sorted = k => (DATA[k] ? DATA[k].players.slice() : []).sort((a, b) => (POS_ORDER[a.pos] - POS_ORDER[b.pos]) || (a.no - b.no));
+  const stats = k => {
+    const p = DATA[k].players, total = p.reduce((s, x) => s + x.price, 0), age = p.reduce((s, x) => s + x.age, 0) / p.length;
+    const top = p.reduce((m, x) => (x.price > m.price ? x : m), p[0]);
+    return { total, age, top: top.price, topName: top.name, elite: p.filter(x => x.tier === 'ELITE').length, size: p.length };
+  };
+
+  /* ---------- shell ---------- */
+  const root = document.createElement('div');
+  root.className = 'mv'; root.id = 'matchView';
+  root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-hidden', 'true'); root.setAttribute('aria-label', 'Match centre');
+  root.innerHTML = `
+    <div class="mv-bg" aria-hidden="true">
+      <i class="mv-half a"></i><i class="mv-half b"></i><i class="mv-cut"></i>
+      <svg class="mv-pitch" viewBox="0 0 1200 700" fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="20" width="1160" height="660" rx="6"/><path d="M600 20V680"/><circle cx="600" cy="350" r="92"/><circle cx="600" cy="350" r="4" fill="currentColor"/><rect x="20" y="190" width="190" height="320"/><rect x="990" y="190" width="190" height="320"/></svg>
+      <div class="mv-mark a"><img alt=""></div><div class="mv-mark b"><img alt=""></div>
+    </div>
+    <div class="mv-scroll" data-lenis-prevent>
+      <header class="mv-top"><div class="mv-top-in">
+        <button type="button" class="mv-btn mv-close" aria-label="Close match view">×</button>
+        <div class="mv-title" aria-live="polite"></div>
+        <div class="mv-nav"><button type="button" class="mv-btn mv-prev" aria-label="Previous match">‹</button><button type="button" class="mv-btn mv-next" aria-label="Next match">›</button></div>
+      </div></header>
+      <div class="mv-wrap"></div>
+    </div>`;
+  document.body.appendChild(root);
+  const wrap = $('.mv-wrap', root), scroller = $('.mv-scroll', root), titleEl = $('.mv-title', root);
+
+  let matches = [], idx = 0, isOpen = false, lastFocus = null, closeT = 0;
+
+  const imgTag = (src, fb, alt, cls) => src ? `<img${cls ? ` class="${cls}"` : ''} src="${esc(src)}"${fb ? ` data-fb="${esc(fb)}"` : ''} alt="${esc(alt)}" decoding="async">` : '';
+
+  const ownerBlock = (k, side) => {
+    const t = info[k]; const o = (t && t.owners.length) ? t.owners : [];
+    const duo = o.length > 1;
+    const faces = o.map(p => `<figure class="mv-own"><span class="mv-own-ph">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" decoding="async">` : `<b>${esc(p.name.slice(0, 1))}</b>`}</span><figcaption>${esc(p.name)}</figcaption></figure>`).join('');
+    return `<div class="mv-owners${duo ? ' duo' : ''}">${faces}</div><p class="mv-own-lbl">${duo ? 'TEAM OWNERS' : 'TEAM OWNER'}</p>`;
+  };
+
+  const rowHtml = (p, i) => {
+    const w = p.name.trim().split(/\s+/); const first = w[0], rest = w.slice(1).join(' ');
+    return `<li class="mv-p" style="--i:${i}"><div class="mv-ph">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : ''}<b class="mv-no">${p.no}</b></div><div class="mv-pi"><h4>${rest ? `<small>${esc(first)}</small>${esc(rest)}` : esc(first)}</h4><div class="mv-pm"><em>${POS_FULL[p.pos] || p.pos}</em><i>${p.age} YRS</i></div></div><div class="mv-pr"><small>SOLD FOR</small><b>${p.price}</b><em>LAKH</em></div></li>`;
+  };
+
+  const bar = (label, av, bv, fmt, invert) => {
+    const m = Math.max(av, bv) || 1; const pa = (av / m) * 100, pb = (bv / m) * 100;
+    const wa = invert ? (av <= bv) : (av >= bv), wb = invert ? (bv <= av) : (bv >= av);
+    return `<div class="mv-st"><div class="mv-sv a${wa ? ' win' : ''}"><b>${fmt(av)}</b><span class="mv-bar"><i style="--w:${pa.toFixed(1)}%"></i></span></div><div class="mv-sl">${label}</div><div class="mv-sv b${wb ? ' win' : ''}"><span class="mv-bar"><i style="--w:${pb.toFixed(1)}%"></i></span><b>${fmt(bv)}</b></div></div>`;
+  };
+
+  function paint(ka, kb) {
+    [['a', ka], ['b', kb]].forEach(([s, k]) => {
+      const st = STAGE[k], tl = TILE[k];
+      const set = (n, v) => root.style.setProperty(`--${s}${n}`, v);
+      set('1', st[0]); set('2', st[1]); set('3', st[2]); set('g', st[3]);
+      set('s1', tl[0]); set('s2', tl[1]); set('sx', tl[2]); set('sm', tl[3]); set('sa', tl[4]); set('sb', tl[5]); set('sf', tl[6]);
+    });
+  }
+
+  /* ---------- match report (replaces head-to-head): only appears when a result has been entered ---------- */
+  const normName = x => String(x || '').toLowerCase().replace(/…|\./g, '').replace(/\s+/g, ' ').trim();
+  function findPlayer(nm, ks) {
+    const q = normName(nm); if (!q) return null;
+    for (const k of ks) { const p = ((DATA[k] || {}).players || []).find(p => { const pn = normName(p.name); return pn === q || (pn.length > 5 && (q.startsWith(pn) || pn.startsWith(q))); }); if (p) return { p, k }; }
+    return null;
+  }
+  const goalList = (arr, cls, objs) => arr.length ? `<ul class="mv-gl ${cls}">${arr.map((n, i) => { const g = objs && objs[i], ph = g && g.player && g.player.photo ? `<img class="mv-gph" src="${esc(g.player.photo)}" alt="" loading="lazy" decoding="async">` : '<span aria-hidden="true">⚽</span>'; return `<li>${ph}<span class="mv-gn">${esc(g ? g.name : n)}</span>${g && g.min ? `<i class="mv-gm">${esc(g.min)}'</i>` : ''}${g && g.og ? '<em>OG</em>' : g && g.pen ? '<em>PEN</em>' : ''}</li>`; }).join('')}</ul>` : '<p class="mv-gl-none">—</p>';
+  function reportHtml(R, na, nb, ka, kb, A, B, n) {
+    const API = window.LFCLResults, T = API.computeTable(), pos = nm => T.rows.findIndex(r => r.name === nm) + 1;
+    const pa = R.win === 'a' ? 3 : R.win === 'd' ? 1 : 0, pb = R.win === 'b' ? 3 : R.win === 'd' ? 1 : 0;
+    const w = R.win === 'a' ? na : nb, l = R.win === 'a' ? nb : na;
+    const head = R.win === 'd'
+      ? `<small>FULL TIME · HONOURS EVEN</small><h3>THE POINTS ARE <em>SHARED</em></h3><p>${esc(na)} ${R.ga} – ${R.gb} ${esc(nb)}</p>`
+      : `<small>FULL TIME · MATCH ${esc(n)}</small><h3>${esc(w)} <em>WIN</em></h3><p>${esc(w)} beat ${esc(l)} ${Math.max(R.ga, R.gb)}–${Math.min(R.ga, R.gb)}${R.margin >= 3 ? ' in a commanding display' : R.margin === 1 ? ' in a tight contest' : ''}</p>`;
+    const cell = (label, va, vb, wa, wb) => `<div class="mv-rs-c"><small>${label}</small><div><b class="${wa ? 'w' : ''}">${va}</b><i>vs</i><b class="${wb ? 'w' : ''}">${vb}</b></div></div>`;
+    const cells = cell('POINTS EARNED', '+' + pa, '+' + pb, pa > pb, pb > pa) + cell('GOAL MARGIN', API.fmtGD(R.ga - R.gb), API.fmtGD(R.gb - R.ga), R.ga > R.gb, R.gb > R.ga) + cell('LEAGUE POSITION', '#' + pos(na), '#' + pos(nb), pos(na) < pos(nb), pos(nb) < pos(na));
+    const goals = (R.sa.length || R.sb.length) ? `<div class="mv-goals"><div><h4>${imgTag(A.crest, A.fb, '')}<span>${esc(na)}</span></h4>${goalList(R.sa, 'a', R.sao)}</div><div><h4>${imgTag(B.crest, B.fb, '')}<span>${esc(nb)}</span></h4>${goalList(R.sb, 'b', R.sbo)}</div></div>` : '';
+    const mp = R.motmP ? { p: R.motmP, k: R.motmP.teamKey } : (R.motm ? findPlayer(R.motm, [ka, kb]) : null), mname = mp ? mp.p.name : R.motm;
+    const motm = R.motm ? `<div class="mv-motm"><span class="mv-motm-ph">${mp && mp.p.photo ? `<img src="${esc(mp.p.photo)}" alt="${esc(mname)}" loading="lazy" decoding="async">` : '<b>⭐</b>'}</span><span><small>⭐ PLAYER OF THE MATCH</small><b>${esc(mname)}</b>${mp && mp.p.team ? `<i class="mv-motm-t">${esc(mp.p.team)}</i>` : ''}</span></div>` : '';
+    return `<section class="mv-result" data-win="${R.win}" aria-label="Match report"><div class="mv-res-head">${head}</div><div class="mv-rs">${cells}</div>${goals}${motm}</section>`;
+  }
+  const waitHtml = R => `<section class="mv-wait" aria-label="Result awaited"><span class="mv-wait-i" aria-hidden="true">⏳</span><span><b>RESULT AWAITED</b><small>The final score and match report appear here once the match is played</small></span></section>`;
+  function countScores(root) {
+    if (reduce) return;
+    $$('.mv-n[data-to]', root).forEach(el => {
+      const to = +el.dataset.to; if (!to) return;
+      const t0 = performance.now(), d = 650 + to * 110; el.textContent = '0';
+      (function f(now) { const k = Math.min(1, (now - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
+    });
+  }
+
+  function render(i, dir) {
+    idx = (i + matches.length) % matches.length;
+    const el = matches[idx];
+    const na = el.dataset.a, nb = el.dataset.b, ka = keyOf(na), kb = keyOf(nb);
+    if (!ka || !kb || !DATA[ka] || !DATA[kb]) return;
+    const A = info[ka] || { name: na, owners: [] }, B = info[kb] || { name: nb, owners: [] };
+    const sa = stats(ka), sb = stats(kb);
+    paint(ka, kb);
+    root.dataset.ta = ka; root.dataset.tb = kb;
+    titleEl.innerHTML = `<b>MATCH ${esc(el.dataset.n)}</b><span>GROUP STAGE · ROUND ${esc(el.dataset.round)}${(window.LFCLResults && (r0 => r0 && r0.played)(window.LFCLResults.resultFor(+el.dataset.round, na, nb))) ? ' · FULL TIME' : ''}</span>`;
+    [['a', A], ['b', B]].forEach(([s, t]) => { const im = $(`.mv-mark.${s} img`, root); const src = t.crest || ''; im.src = src; if (t.fb) im.dataset.fb = t.fb; delete im.dataset.fbTried; });
+    const fmtI = v => String(v), fmtA = v => v.toFixed(1);
+    const API = window.LFCLResults, R = API ? API.resultFor(+el.dataset.round, na, nb) : null, done = !!(R && R.played), win = done ? R.win : '';
+    const sideCls = x => done ? (win === 'd' ? ' draw' : win === x ? ' win' : ' lose') : '';
+    const crown = x => !done ? '' : win === x ? '<span class="mv-crown" aria-hidden="true">👑</span><span class="mv-winlbl">WINNER</span><i class="mv-sp s1"></i><i class="mv-sp s2"></i><i class="mv-sp s3"></i><i class="mv-sp s4"></i><i class="mv-sp s5"></i>'
+      : win === 'd' ? '<span class="mv-winlbl draw">DRAW</span>' : '<span class="mv-winlbl ghost" aria-hidden="true">WINNER</span>';
+    const arr = c => `<span class="mv-arr ${c}" aria-hidden="true"><i></i><i></i><i></i></span>`;
+    const vsHtml = done
+      ? `<div class="mv-vs mv-score" data-win="${win}"><span class="mv-vs-ring"></span><span class="mv-ft">FULL TIME</span><div class="mv-sc">${arr('l')}<span class="mv-n a${win === 'a' ? ' w' : ''}" data-to="${R.ga}">${R.ga}</span><span class="mv-dash">–</span><span class="mv-n b${win === 'b' ? ' w' : ''}" data-to="${R.gb}">${R.gb}</span>${arr('r')}</div><small>MATCH ${esc(el.dataset.n)}</small></div>`
+      : `<div class="mv-vs"><span class="mv-vs-ring"></span><b>VS</b><small>MATCH ${esc(el.dataset.n)}</small></div>`;
+    const reportOrWait = done ? reportHtml(R, na, nb, ka, kb, A, B, el.dataset.n) : waitHtml(R);
+    wrap.className = 'mv-wrap' + (dir ? ' swap' : '');
+    wrap.innerHTML = `
+      <section class="mv-hero${done ? ' is-done' : ''}" aria-label="${done ? 'Final score and team owners' : 'Team owners'}">
+        <div class="mv-side a${sideCls('a')}">${crown('a')}<div class="mv-crest">${imgTag(A.crest, A.fb, A.name + ' crest')}</div><h2>${esc(A.name)}</h2>${ownerBlock(ka)}</div>
+        ${vsHtml}
+        <div class="mv-side b${sideCls('b')}">${crown('b')}<div class="mv-crest">${imgTag(B.crest, B.fb, B.name + ' crest')}</div><h2>${esc(B.name)}</h2>${ownerBlock(kb)}</div>
+      </section>
+      ${reportOrWait}
+      <div class="mv-tabs" role="tablist" aria-label="Choose squad">
+        <button type="button" role="tab" class="mv-tab a" data-t="a" aria-selected="true">${imgTag(A.crest, A.fb, '')}<span>${esc(A.name)}</span></button>
+        <button type="button" role="tab" class="mv-tab b" data-t="b" aria-selected="false">${imgTag(B.crest, B.fb, '')}<span>${esc(B.name)}</span></button>
+      </div>
+      <section class="mv-squads">
+        <div class="mv-col a"><div class="mv-ch"><h3>${esc(A.name)} <em>SQUAD</em></h3><span>${sa.size} PLAYERS</span></div><ul>${sorted(ka).map(rowHtml).join('')}</ul></div>
+        <div class="mv-col b"><div class="mv-ch"><h3>${esc(B.name)} <em>SQUAD</em></h3><span>${sb.size} PLAYERS</span></div><ul>${sorted(kb).map(rowHtml).join('')}</ul></div>
+      </section>
+      <p class="mv-foot">LFCL · SEASON 01 · OFFICIAL SQUADS</p>`;
+    root.dataset.tab = 'a';
+    scroller.scrollTop = 0;
+    if (done) countScores(wrap);
+  }
+
+  function open(card) {
+    matches = $$('.fixture-match[data-a]', list);
+    const i = matches.indexOf(card); if (i < 0) return;
+    clearTimeout(closeT);
+    lastFocus = document.activeElement;
+    const r = card.getBoundingClientRect();
+    root.style.setProperty('--ox', (r.left + r.width / 2) + 'px'); root.style.setProperty('--oy', (r.top + r.height / 2) + 'px');
+    render(i, false);
+    root.setAttribute('aria-hidden', 'false');
+    if (!isOpen) { isOpen = true; lock.add(); }
+    root.classList.remove('is-closing');
+    void root.offsetWidth;
+    root.classList.add('is-open');
+    setTimeout(() => { const c = $('.mv-close', root); if (c) c.focus({ preventScroll: true }); }, 350);
+  }
+  function close() {
+    if (!isOpen) return; isOpen = false;
+    root.classList.remove('is-open'); root.classList.add('is-closing'); root.setAttribute('aria-hidden', 'true');
+    closeT = setTimeout(() => { root.classList.remove('is-closing'); lock.remove(); }, reduce ? 50 : 650);
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  const go = d => { if (!isOpen) return; render(idx + d, true); };
+
+  // open from the fixtures list (event delegation: the list is re-rendered per round)
+  list.addEventListener('click', e => { const c = e.target.closest('.fixture-match[data-a]'); if (c) open(c); });
+  list.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const c = e.target.closest('.fixture-match[data-a]'); if (c) { e.preventDefault(); open(c); }
+  });
+  // warm the squad photos the moment someone shows interest
+  const warmed = new Set();
+  list.addEventListener('pointerover', e => {
+    const c = e.target.closest('.fixture-match[data-a]'); if (!c || warmed.has(c.dataset.n)) return; warmed.add(c.dataset.n);
+    [c.dataset.a, c.dataset.b].forEach(n => { const k = keyOf(n); (DATA[k] ? DATA[k].players : []).forEach(p => { if (p.photo) { const im = new Image(); im.decoding = 'async'; im.src = p.photo; } }); });
+  }, { passive: true });
+
+  root.addEventListener('click', e => {
+    if (e.target.closest('.mv-close')) { close(); return; }
+    if (e.target.closest('.mv-prev')) { go(-1); return; }
+    if (e.target.closest('.mv-next')) { go(1); return; }
+    const t = e.target.closest('.mv-tab');
+    if (t) { root.dataset.tab = t.dataset.t; $$('.mv-tab', root).forEach(b => b.setAttribute('aria-selected', String(b === t))); }
+  });
+  document.addEventListener('keydown', e => {
+    if (!isOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); }
+    else if (e.key === 'ArrowRight') go(1);
+    else if (e.key === 'ArrowLeft') go(-1);
+    else if (e.key === 'Tab') {                                   // keep focus inside the dialog
+      const f = $$('button', root).filter(b => b.offsetParent !== null); if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }, true);
+})();
+} catch (err) { console.error("LFCL: v17.js failed", err); }
+
+
+/* ==========================================================================
+   AUCTION SUMMARY  (merged from auction.js)
+   Each part runs in its own try-block, so one problem can never stop the others.
+   ========================================================================== */
+try {
+/* ==========================================================================
+   LFCL — AUCTION SUMMARY
+   The small "AUCTION SUMMARY" button in the tournament section opens a panel
+   (downwards) with the 10 most expensive players of the Season 01 auction:
+   rank, photo, name, club crest, price — each row in its club's colours.
+   Data: squad-data.js · crests from the Teams section.
+   ========================================================================== */
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const DATA = window.LFCL_SQUADS, btn = $('#auctionSumBtn'), panel = $('#auctionSumPanel'), body = $('#auctionSumBody');
+  if (!DATA || !btn || !panel || !body) return;
+
+  // [start, end, text, muted, accent, border]
+  const TILE = {
+    milan: ['#d4122e', '#7d0a1c', '#ffffff', '#ffe1e4', '#ffd0d6', 'rgba(255,255,255,.4)'],
+    arsenal: ['#ef2b2d', '#a30d12', '#ffffff', '#ffe6e6', '#ffe3a3', 'rgba(255,255,255,.4)'],
+    psg: ['#2a63e6', '#0a2a86', '#ffffff', '#dbe6ff', '#ff9aa4', 'rgba(255,255,255,.4)'],
+    united: ['#e0301e', '#a31010', '#ffffff', '#ffe5e0', '#ffe08a', 'rgba(255,255,255,.4)'],
+    barca: ['#b00a4e', '#0a479c', '#ffffff', '#ffe3ef', '#ffd24a', 'rgba(255,255,255,.4)'],
+    juve: ['#34353b', '#0e0e10', '#ffffff', '#d9dbe3', '#ffffff', 'rgba(255,255,255,.5)'],
+    dortmund: ['#ffe21a', '#f2b705', '#14110a', '#4a3f08', '#3b3000', 'rgba(0,0,0,.25)'],
+    madrid: ['#3f6bd8', '#1a3a96', '#ffffff', '#e3ecff', '#f6e2a2', 'rgba(255,255,255,.4)']
+  };
+  const POS = { GK: 'GOALKEEPER', DEF: 'DEFENDER', MID: 'MIDFIELDER', FWD: 'FORWARD' };
+  const keyOf = name => {
+    const n = String(name).toUpperCase();
+    if (n.includes('MILAN')) return 'milan'; if (n.includes('ARSENAL')) return 'arsenal';
+    if (n.includes('PARIS') || n.includes('PSG')) return 'psg'; if (n.includes('MANCHESTER') || n.includes('UNITED')) return 'united';
+    if (n.includes('BARCELONA') || n.includes('BARCA')) return 'barca'; if (n.includes('JUVENTUS')) return 'juve';
+    if (n.includes('DORTMUND') || n.includes('BORUSSIA')) return 'dortmund'; if (n.includes('MADRID')) return 'madrid';
+    return '';
+  };
+
+  // club crests come from the Teams section so they always match the site
+  const crest = {};
+  $$('.team-card').forEach(c => {
+    const k = keyOf((($('h3', c) || {}).textContent) || ''); const im = $('.team-emblem img', c);
+    if (k && im) crest[k] = { src: im.getAttribute('src') || '', fb: im.dataset.fb || '' };
+  });
+
+  const all = [];
+  Object.keys(DATA).forEach(k => (DATA[k].players || []).forEach(p => all.push(Object.assign({ k }, p))));
+  if (!all.length) return;
+  const top = all.slice().sort((a, b) => (b.price - a.price) || (a.no - b.no)).slice(0, 10);
+  const max = top[0].price;
+  const total = all.reduce((s, p) => s + p.price, 0), avg = total / all.length;
+
+  const row = (p, i) => {
+    const t = TILE[p.k] || TILE.arsenal, c = crest[p.k] || {};
+    const w = p.name.trim().split(/\s+/), first = w[0], rest = w.slice(1).join(' ');
+    const medal = i === 0 ? ' gold' : i === 1 ? ' silver' : i === 2 ? ' bronze' : '';
+    return `<li class="as-row${medal}" style="--i:${i};--s1:${t[0]};--s2:${t[1]};--sx:${t[2]};--sm:${t[3]};--sa:${t[4]};--sb:${t[5]};--w:${((p.price / max) * 100).toFixed(1)}%" data-team="${p.k}">
+      <span class="as-rank"><b>${String(i + 1).padStart(2, '0')}</b>${i === 0 ? '<u aria-hidden="true">👑</u>' : ''}</span>
+      <span class="as-ph">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : ''}<em>#${p.no}</em></span>
+      <span class="as-who"><h4>${rest ? `<small>${esc(first)}</small>${esc(rest)}` : esc(first)}</h4><span class="as-meta"><i>${POS[p.pos] || p.pos}</i><i>${p.age} YRS</i></span></span>
+      <span class="as-team">${c.src ? `<img src="${esc(c.src)}"${c.fb ? ` data-fb="${esc(c.fb)}"` : ''} alt="" decoding="async">` : ''}<span>${esc(DATA[p.k].name)}</span></span>
+      <span class="as-amt"><b data-v="${p.price}">${p.price}</b><small>LAKH</small><span class="as-bar"><i></i></span></span>
+    </li>`;
+  };
+
+  body.innerHTML = `
+    <div class="as-head">
+      <div><p class="as-kick">LFCL · SEASON 01 · AUCTION NIGHT</p><h3>AUCTION <em>SUMMARY</em></h3><p class="as-sub">The 10 most expensive players — highest bid first.</p></div>
+      <div class="as-stats">
+        <div><b data-v="${all.length}">${all.length}</b><i>PLAYERS SOLD</i></div>
+        <div><b data-v="${total}">${total}</b><i>TOTAL LAKH</i></div>
+        <div><b data-v="${max}">${max}</b><i>HIGHEST BID</i></div>
+        <div><b data-v="${Math.round(avg)}">${Math.round(avg)}</b><i>AVG LAKH</i></div>
+      </div>
+    </div>
+    <p class="as-list-t">TOP 10 MOST EXPENSIVE PLAYERS</p>
+    <ol class="as-list">${top.map(row).join('')}</ol>
+    <p class="as-foot">Prices in lakh · rows are coloured by each player's club</p>`;
+
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const countUp = () => {
+    const els = $$('[data-v]', body);
+    if (reduce) { els.forEach(e => { e.textContent = e.dataset.v; }); return; }
+    const t0 = performance.now(), dur = 1300;
+    els.forEach(e => { e.textContent = '0'; });
+    const step = now => {
+      const k = Math.min(1, (now - t0 - 250) / dur);
+      els.forEach(e => { e.textContent = String(Math.round(+e.dataset.v * ease(Math.max(0, k)))); });
+      if (k < 1) requestAnimationFrame(step); else els.forEach(e => { e.textContent = e.dataset.v; });
+    };
+    requestAnimationFrame(step);
+  };
+
+  // the dialog must live on <body>: a transformed / contained ancestor would break position:fixed
+  document.body.appendChild(panel);
+  const lock = (typeof scrollLock !== 'undefined') ? scrollLock : {
+    n: 0, add() { if (this.n++ === 0) document.body.classList.add('profile-scroll-locked'); },
+    remove() { if (this.n > 0 && --this.n === 0) document.body.classList.remove('profile-scroll-locked'); }
+  };
+  const xbtn = $('.as-x', panel), clip = $('.as-clip', panel);
+  let open = false, closeT = 0;
+  const openIt = () => {
+    if (open) return; open = true; clearTimeout(closeT);
+    btn.setAttribute('aria-expanded', 'true'); panel.setAttribute('aria-hidden', 'false');
+    lock.add(); clip.scrollTop = 0;
+    panel.classList.remove('is-open'); void panel.offsetWidth; panel.classList.add('is-open'); countUp();
+    setTimeout(() => xbtn && xbtn.focus({ preventScroll: true }), 120);
+  };
+  const closeIt = () => {
+    if (!open) return; open = false;
+    btn.setAttribute('aria-expanded', 'false'); panel.setAttribute('aria-hidden', 'true');
+    panel.classList.remove('is-open'); panel.classList.add('is-closing');
+    closeT = setTimeout(() => { panel.classList.remove('is-closing'); lock.remove(); }, reduce ? 30 : 420);
+    try { btn.focus({ preventScroll: true }); } catch (e) {}
+  };
+  btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openIt(); });
+  xbtn.addEventListener('click', closeIt);
+  panel.addEventListener('click', e => { if (e.target === panel) closeIt(); });
+  document.addEventListener('keydown', e => {
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeIt(); }
+    else if (e.key === 'Tab') { e.preventDefault(); xbtn.focus(); }      // single control: keep focus inside the dialog
+  }, true);
+  // warm the 10 photos on first interest so the panel opens without pop-in
+  let warm = false;
+  const preload = () => { if (warm) return; warm = true; top.forEach(p => { if (p.photo) { const im = new Image(); im.decoding = 'async'; im.src = p.photo; } }); };
+  btn.addEventListener('pointerenter', preload, { passive: true }); btn.addEventListener('touchstart', preload, { passive: true });
+})();
+} catch (err) { console.error("LFCL: auction.js failed", err); }
+
+/* ==========================================================================
+   SECURITY-SAFE STARTUP (replaces the old inline onload= and inline <script>)
+   ========================================================================== */
+try {
+  // Google Fonts stylesheet loads non-blocking (media=print) and is switched on once it has arrived
+  document.querySelectorAll('link[data-font-swap]').forEach(l => {
+    const on = () => { l.media = 'all'; };
+    if (l.sheet) on(); else l.addEventListener('load', on, { once: true });
+  });
+  // Lenis smooth scroll — deferred CDN script; starts when the page is ready, and the site works normally without it
+  const startLenis = () => {
+    if (!window.Lenis || window.lenis) return;
+    try { window.lenis = new Lenis({ autoRaf: true, lerp: 0.1, smoothWheel: true, syncTouch: false, anchors: true }); } catch (e) { /* smooth scroll is optional */ }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startLenis); else startLenis();
+} catch (err) { console.error('LFCL: startup helpers failed', err); }
+
+/* ---------- Tournament Fixtures: animated trophy showcase ---------- */
+(function scheduleTrophy() {
+  const sec = document.getElementById('schedule'), box = document.getElementById('schShowcase'); if (!sec || !box) return;
+  const troph = box.querySelector('.sch-trophy');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {                                                   // drifting gold sparkles around the trophy
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 20; i++) {
+      const s = document.createElement('i'); s.className = 'sch-sp';
+      s.style.cssText = `--x:${(50 + (i % 2 ? 1 : -1) * (6 + Math.random() * 24)).toFixed(1)}%;--y:${(8 + Math.random() * 58).toFixed(1)}%;--s:${(3 + Math.random() * 5).toFixed(1)}px;--d:${(-Math.random() * 10).toFixed(2)}s;--t:${(5 + Math.random() * 6).toFixed(1)}s`;
+      frag.appendChild(s);
+    }
+    box.appendChild(frag);
+  }
+  if ('IntersectionObserver' in window) {                         // animate only while it is on screen; fade in the first time
+    new IntersectionObserver(es => es.forEach(e => { box.classList.toggle('live', e.isIntersecting); if (e.isIntersecting) box.classList.add('in'); }), { threshold: 0.12 }).observe(box);
+  } else box.classList.add('live', 'in');
+  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {   // soft mouse parallax (desktop)
+    let raf = 0, px = 0, py = 0;
+    sec.addEventListener('pointermove', e => {
+      px = (e.clientX / innerWidth - 0.5) * 2; py = (e.clientY / innerHeight - 0.5) * 2;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; troph.style.setProperty('--px', px.toFixed(3)); troph.style.setProperty('--py', py.toFixed(3)); });
+    }, { passive: true });
+  }
 })();

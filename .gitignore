@@ -1,0 +1,14 @@
+# secrets and local files must never be committed
+.env
+.env.*
+*.pem
+*.key
+*.log
+node_modules/
+.netlify/
+.DS_Store
+Thumbs.db
+
+# results helper
+.lfcl-backups/
+*.tmp-*
