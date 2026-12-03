@@ -1,5 +1,508 @@
-try{window.LFCL_SQUADS={arsenal:{name:"ARSENAL",a:"#ef2b36",b:"#ffd9a0",players:[{no:2,name:"Purushottam Sanjay K\u2026",pos:"DEF",age:27,tier:"PRO",price:17,photo:"assets/players/arsenal-02.jpg"},{no:7,name:"Karan Jadhav",pos:"DEF",age:26,tier:"ELITE",price:16,photo:"assets/players/arsenal-07.jpg"},{no:11,name:"Atharva Bhumkar",pos:"DEF",age:21,tier:"PRO",price:28,photo:"assets/players/arsenal-11.jpg"},{no:29,name:"Swaraj Sachin Hande",pos:"MID",age:16,tier:"PRO",price:21,photo:"assets/players/arsenal-29.jpg"},{no:45,name:"Sujit Tandle",pos:"FWD",age:18,tier:"PRO",price:10,photo:"assets/players/arsenal-45.jpg"},{no:46,name:"Rameshwar (Robin) S\u2026",pos:"GK",age:35,tier:"GOALKEEPER",price:70,photo:"assets/players/arsenal-46.jpg"},{no:52,name:"Govind Bangad",pos:"FWD",age:26,tier:"ELITE",price:28,photo:"assets/players/arsenal-52.jpg"},{no:62,name:"Ranjit Shailendra Dawle",pos:"DEF",age:16,tier:"JUNIORS",price:7,photo:"assets/players/arsenal-62.jpg"},{no:71,name:"Manandro Koch",pos:"DEF",age:17,tier:"JUNIORS",price:18,photo:"assets/players/arsenal-71.jpg"},{no:78,name:"Qureshi Ayan Yaseen",pos:"DEF",age:19,tier:"ELITE",price:80,photo:"assets/players/arsenal-78.jpg"}]},united:{name:"MANCHESTER UNITED",a:"#e53935",b:"#fbe122",players:[{no:10,name:"Swaraj Bhumkar",pos:"MID",age:17,tier:"ELITE",price:46,photo:"assets/players/united-10.jpg"},{no:15,name:"Nayan Birajdar",pos:"FWD",age:27,tier:"PRO",price:10,photo:"assets/players/united-15.jpg"},{no:16,name:"Yuvraj Jadhav",pos:"DEF",age:31,tier:"PRO",price:19,photo:"assets/players/united-16.jpg"},{no:17,name:"Harsh Walakate",pos:"MID",age:22,tier:"JUNIORS",price:10,photo:"assets/players/united-17.jpg"},{no:24,name:"Nishant Aradle",pos:"DEF",age:27,tier:"PRO",price:21,photo:"assets/players/united-24.jpg"},{no:30,name:"Ojas Rathod",pos:"FWD",age:16,tier:"PRO",price:20,photo:"assets/players/united-30.jpg"},{no:33,name:"Rehan Mahebub Patel",pos:"FWD",age:18,tier:"ELITE",price:50,photo:"assets/players/united-33.jpg"},{no:49,name:"Yashwardhan Nile\u2026",pos:"MID",age:20,tier:"ELITE",price:74,photo:"assets/players/united-49.jpg"},{no:54,name:"Somesh Yuvraj Dane",pos:"DEF",age:18,tier:"JUNIORS",price:10,photo:"assets/players/united-54.jpg"},{no:75,name:"Aadil Yakub Shaikh",pos:"GK",age:22,tier:"GOALKEEPER",price:29,photo:"assets/players/united-75.jpg"}]},juve:{name:"JUVENTUS",a:"#e6e8f2",b:"#9aa3bd",players:[{no:3,name:"Vishwajeet Vishwa\u2026",pos:"FWD",age:23,tier:"PRO",price:16,photo:"assets/players/juve-03.jpg"},{no:8,name:"Ahemadkhan Salim\u2026",pos:"FWD",role:"LEFT WINGER",age:23,tier:"ELITE",price:30,photo:"assets/players/juve-08.jpg"},{no:20,name:"Tattapure Jafar Gausp\u2026",pos:"DEF",age:29,tier:"PRO",price:32,photo:"assets/players/juve-20.jpg"},{no:21,name:"Yuvraj Shankar Jadhav",pos:"MID",age:16,tier:"PRO",price:11,photo:"assets/players/juve-21.jpg"},{no:48,name:"Gaurav Siddram La\u2026",pos:"FWD",age:16,tier:"JUNIORS",price:8,photo:"assets/players/juve-48.jpg"},{no:50,name:"Murhari Prakash Rathod",pos:"FWD",age:28,tier:"ELITE",price:28,photo:"assets/players/juve-50.jpg"},{no:57,name:"Shaikh Mohammad Sh\u2026",pos:"MID",age:22,tier:null,price:12,photo:"assets/players/juve-57.jpg"},{no:69,name:"Shaikh Sufiyaan Shaik\u2026",pos:"DEF",age:20,tier:"PRO",price:15,photo:"assets/players/juve-69.jpg"},{no:70,name:"Mitanjit",pos:"DEF",age:16,tier:"JUNIORS",price:18,photo:"assets/players/juve-70.jpg"},{no:77,name:"Qureshi Taufeeque Ab\u2026",pos:"GK",age:26,tier:"GOALKEEPER",price:42,photo:"assets/players/juve-77.jpg"}]},barca:{name:"FC BARCELONA",a:"#4d8dff",b:"#c2185b",players:[{no:5,name:"Vivek Bembade",pos:"FWD",age:27,tier:"PRO",price:33,photo:"assets/players/barca-05.jpg"},{no:12,name:"Akash Pinate",pos:"DEF",age:32,tier:"PRO",price:25,photo:"assets/players/barca-12.jpg"},{no:19,name:"Karpude Sheriyaar Dil\u2026",pos:"DEF",age:22,tier:"ELITE",price:44,photo:"assets/players/barca-19.jpg"},{no:26,name:"Ajaysinh Chowhan",pos:"DEF",age:32,tier:"ELITE",price:44,photo:"assets/players/barca-26.jpg"},{no:38,name:"Shridhar Apsingekar",pos:"MID",age:16,tier:"JUNIORS",price:7,photo:"assets/players/barca-38.jpg"},{no:53,name:"Pratik Bidve",pos:"FWD",age:21,tier:"ELITE",price:35,photo:"assets/players/barca-53.jpg"},{no:59,name:"Sudev Koch",pos:"GK",age:17,tier:"GOALKEEPER",price:10,photo:"assets/players/barca-59.jpg"},{no:67,name:"Ganesha Dinkar Mule",pos:"DEF",age:16,tier:"JUNIORS",price:13,photo:"assets/players/barca-67.jpg"},{no:73,name:"Aditya Nilkanth Rathod",pos:"MID",age:16,tier:"PRO",price:54,photo:"assets/players/barca-73.jpg"},{no:80,name:"Deepak Waghmare",pos:"MID",age:31,tier:"PRO",price:34,photo:"assets/players/barca-80.jpg"}]},psg:{name:"PARIS SAINT-GERMAIN",a:"#3b82f6",b:"#e11d2e",players:[{no:1,name:"Raman Santosh Maske",pos:"GK",age:17,tier:"GOALKEEPER",price:31,photo:"assets/players/psg-01.jpg"},{no:4,name:"Rohit Santosh Maske",pos:"DEF",age:23,tier:"PRO",price:23,photo:"assets/players/psg-04.jpg"},{no:37,name:"Darshan Padmakar Ma\u2026",pos:"FWD",age:18,tier:"JUNIORS",price:16,photo:"assets/players/psg-37.jpg"},{no:40,name:"Sangharsh Anil Pendh\u2026",pos:"MID",age:16,tier:"JUNIORS",price:7,photo:"assets/players/psg-40.jpg"},{no:43,name:"Onkar Sunil Khandelwal",pos:"MID",age:16,tier:"PRO",price:40,photo:"assets/players/psg-43.jpg"},{no:64,name:"Shaikh Rahmat",pos:"MID",age:25,tier:"ELITE",price:43,photo:"assets/players/psg-64.jpg"},{no:68,name:"Hifju Jalal Sayyed",pos:"DEF",age:24,tier:"ELITE",price:60,photo:"assets/players/psg-68.jpg"},{no:72,name:"Sai Siddheshwar Shivne",pos:"FWD",age:16,tier:"PRO",price:30,photo:"assets/players/psg-72.jpg"},{no:74,name:"Ayan Pathan",pos:"FWD",age:19,tier:"PRO",price:11,photo:"assets/players/psg-74.jpg"},{no:79,name:"Qureshi Rehan Abdul\u2026",pos:"MID",age:18,tier:"ELITE",price:32,photo:"assets/players/psg-79.jpg"}]},dortmund:{name:"BORUSSIA DORTMUND",a:"#fde100",b:"#f5f5f5",players:[{no:9,name:"Suryawanshi Shriniva\u2026",pos:"MID",age:23,tier:"PRO",price:30,photo:"assets/players/dortmund-09.jpg"},{no:22,name:"Aryan Channappa Kaja\u2026",pos:"MID",age:16,tier:"PRO",price:26,photo:"assets/players/dortmund-22.jpg"},{no:23,name:"Ketan Ramakant Jadhav",pos:"GK",age:17,tier:"GOALKEEPER",price:32,photo:"assets/players/dortmund-23.jpg"},{no:27,name:"Shirish Shivaji Surayw\u2026",pos:"DEF",age:16,tier:"PRO",price:33,photo:"assets/players/dortmund-27.jpg"},{no:32,name:"Ali Sajid Sayyed",pos:"DEF",age:16,tier:"JUNIORS",price:24,photo:"assets/players/dortmund-32.jpg"},{no:34,name:"Milind Ramesh Kamble",pos:"DEF",age:33,tier:"PRO",price:25,photo:"assets/players/dortmund-34.jpg"},{no:47,name:"Ishant Bhise",pos:"DEF",age:16,tier:"JUNIORS",price:17,photo:"assets/players/dortmund-47.jpg"},{no:51,name:"Sheikh Shahrukh Abd\u2026",pos:"MID",age:30,tier:"ELITE",price:13,photo:"assets/players/dortmund-51.jpg"},{no:63,name:"Navid Azam Sheikh",pos:"DEF",age:31,tier:"ELITE",price:33,photo:"assets/players/dortmund-63.jpg"},{no:76,name:"Janak Ratikant Gh\u2026",pos:"MID",age:32,tier:"ELITE",price:48,photo:"assets/players/dortmund-76.jpg"}]},milan:{name:"AC MILAN",a:"#e8112d",b:"#f1f1f1",players:[{no:6,name:"Krishna Dhoot",pos:"MID",age:28,tier:"ELITE",price:114,photo:"assets/players/milan-06.jpg"},{no:18,name:"Akshay Paphagire",pos:"MID",age:32,tier:"PRO",price:10,photo:"assets/players/milan-18.jpg"},{no:31,name:"Aniket Amrut Bhadke",pos:"FWD",age:26,tier:"ELITE",price:94,photo:"assets/players/milan-31.jpg"},{no:35,name:"Darshan Natwarlal Day\u2026",pos:"DEF",age:21,tier:"PRO",price:10,photo:"assets/players/milan-35.jpg"},{no:36,name:"Yuvraj Thakur",pos:"FWD",age:23,tier:"PRO",price:10,photo:"assets/players/milan-36.jpg"},{no:39,name:"Kedar Pratape",pos:"GK",age:29,tier:"GOALKEEPER",price:10,photo:"assets/players/milan-39.jpg"},{no:41,name:"Manish Santosh Katkar",pos:"MID",age:16,tier:"JUNIORS",price:8,photo:"assets/players/milan-41.jpg"},{no:44,name:"Krishna Karle",pos:"MID",age:32,tier:"ELITE",price:21,photo:"assets/players/milan-44.jpg"},{no:60,name:"Chitrodash Koch",pos:"MID",age:16,tier:"PRO",price:14,photo:"assets/players/milan-60.jpg"},{no:61,name:"Vasudev Suthar",pos:"DEF",age:17,tier:"JUNIORS",price:7,photo:"assets/players/milan-61.jpg"}]},madrid:{name:"REAL MADRID",a:"#f1d48a",b:"#6aa5ff",players:[{no:13,name:"Shubham Sunil Sude",pos:"DEF",age:28,tier:"PRO",price:51,photo:"assets/players/madrid-13.jpg"},{no:14,name:"Sumesh Karanje",pos:"DEF",age:29,tier:"ELITE",price:36,photo:"assets/players/madrid-14.jpg"},{no:25,name:"Ajinkya Umapure",pos:"GK",age:31,tier:"GOALKEEPER",price:22,photo:"assets/players/madrid-25.jpg"},{no:28,name:"Madhur",pos:"FWD",age:25,tier:"ELITE",price:48,photo:"assets/players/madrid-28.jpg"},{no:42,name:"Rohit Jadhav",pos:"GK",age:28,tier:"PRO",price:25,photo:"assets/players/madrid-42.jpg"},{no:55,name:"Eeshan Patankar",pos:"DEF",age:21,tier:"PRO",price:30,photo:"assets/players/madrid-55.jpg"},{no:56,name:"Maaz Said Ustad",pos:"DEF",age:16,tier:"JUNIORS",price:14,photo:"assets/players/madrid-56.jpg"},{no:58,name:"Venkatesh Gangadhar\u2026",pos:"FWD",age:16,tier:"JUNIORS",price:11,photo:"assets/players/madrid-58.jpg"},{no:65,name:"Mujtaba Karpude",pos:"MID",age:28,tier:"PRO",price:25,photo:"assets/players/madrid-65.jpg"},{no:66,name:"Faizan Qureshi",pos:"DEF",age:20,tier:"ELITE",price:12,photo:"assets/players/madrid-66.jpg"}]}}}catch(N){console.error("LFCL: squad-data.js failed",N)}try{window.LFCL_FULL_NAMES={2:"",3:"",8:"",9:"",19:"",20:"",22:"",27:"",35:"",37:"",40:"",46:"",48:"",49:"",51:"",57:"",58:"",69:"",76:"",77:"",79:""}}catch(N){console.error("LFCL: player-names.js failed",N)}(function(){"use strict";var N=[[1,1,"Borussia Dortmund","Juventus"],[2,1,"Arsenal","Real Madrid"],[3,1,"Man United","FC Barcelona"],[4,1,"AC Milan","Paris Saint-Germain"],[5,2,"FC Barcelona","Juventus"],[6,2,"Borussia Dortmund","Real Madrid"],[7,2,"Paris Saint-Germain","Arsenal"],[8,2,"AC Milan","Man United"],[9,3,"Borussia Dortmund","Man United"],[10,3,"Arsenal","AC Milan"],[11,3,"Juventus","FC Barcelona"],[12,3,"Real Madrid","Paris Saint-Germain"],[13,4,"Borussia Dortmund","AC Milan"],[14,4,"Man United","Paris Saint-Germain"],[15,4,"Arsenal","FC Barcelona"],[16,4,"Juventus","Real Madrid"],[17,5,"Borussia Dortmund","Paris Saint-Germain"],[18,5,"AC Milan","FC Barcelona"],[19,5,"Man United","Real Madrid"],[20,5,"Juventus","Arsenal"],[21,6,"Borussia Dortmund","FC Barcelona"],[22,6,"Paris Saint-Germain","Juventus"],[23,6,"AC Milan","Real Madrid"],[24,6,"Man United","Arsenal"],[25,7,"Real Madrid","AC Milan"],[26,7,"Juventus","Man United"],[27,7,"Borussia Dortmund","Arsenal"],[28,7,"FC Barcelona","Paris Saint-Germain"]],Q=[[29,"Qualifier 1"],[30,"Eliminator"],[31,"Qualifier 2"],[32,"Grand Final"]],fe=/^\s*(\d{1,2})\s*[-:–—]\s*(\d{1,2})\s*(?:\(\s*(\d{1,2})\s*[-:–—]\s*(\d{1,2})\s*\))?\s*$/;function Oe(X){Array.isArray(X)&&(X=X[0]+"-"+X[1]);var te=fe.exec(String(X??""));return te?{hg:+te[1],ag:+te[2],hp:te[3]!=null?+te[3]:null,ap:te[4]!=null?+te[4]:null}:null}function He(){var X=window.LFCL_RESULTS||{},te=N.map(function(me){return{n:me[0],round:me[1],home:me[2],away:me[3],stage:""}}).concat(Q.map(function(me){return{n:me[0],round:0,home:"",away:"",stage:me[1]}}));return te.map(function(me){var we=Oe(X[me.n]);return{n:me.n,round:me.round,stage:me.stage,home:me.home,away:me.away,played:!!we,hg:we?we.hg:null,ag:we?we.ag:null,hp:we?we.hp:null,ap:we?we.ap:null}})}var ne=null;function Ce(){return ne||(ne=He())}window.LFCL={parse:Oe,fixtures:N.map(function(X){return{n:X[0],round:X[1],home:X[2],away:X[3]}}),playoffs:Q.map(function(X){return{n:X[0],stage:X[1]}}),rounds:(function(){var X=[];return N.forEach(function(te){(X[te[1]-1]=X[te[1]-1]||[]).push(te[2]+"|"+te[3])}),X})(),matches:function(){return Ce()},match:function(X){return Ce().filter(function(te){return te.n===+X})[0]||null},refresh:function(){ne=null;try{window.dispatchEvent(new CustomEvent("lfcl:results"))}catch{}}}})(),(function(){"use strict";const N=(s,t=document)=>t.querySelector(s),Q=(s,t=document)=>[...t.querySelectorAll(s)],fe=matchMedia("(prefers-reduced-motion:reduce)").matches,Oe=matchMedia("(hover:hover) and (pointer:fine)").matches,He=matchMedia("(hover:hover) and (pointer:fine) and (min-width:1100px)").matches&&!fe,ne=(s,t)=>s+Math.random()*(t-s),Ce=["#f7c75e","#ffe9a8","#ffffff","#d9a63a","#7fa8ff","#2f6bff","#fff3c4"],X=(s,t=150)=>{let n;return(...a)=>{clearTimeout(n),n=setTimeout(()=>s(...a),t)}},te=(()=>{let s=0;return{add(){if(s++===0){document.body.classList.add("profile-scroll-locked");try{window.lenis&&window.lenis.stop()}catch{}}},remove(){if(s>0&&--s===0){document.body.classList.remove("profile-scroll-locked");try{window.lenis&&window.lenis.start()}catch{}}}}})();(function(){const t=n=>{!(n instanceof HTMLImageElement)||!n.dataset.fb||(n.dataset.fbTried?n.hidden=!0:(n.dataset.fbTried="1",n.src=n.dataset.fb))};document.addEventListener("error",n=>t(n.target),!0),Q("img[data-fb]").forEach(n=>{n.complete&&n.naturalWidth===0&&n.currentSrc&&t(n)})})(),(function(){const t=N("#bgMusic"),n=N("#musicToggle"),a=window.LFCLMusic={attempt:()=>Promise.resolve(!0),enter:()=>Promise.resolve()};if(!t||!n)return;const f=N(".mt-label",n),u=1;let l=!0,c=!1,v=0,C=!1;const b=p=>{n.classList.toggle("is-on",p==="on"),n.classList.toggle("needs-tap",p==="tap"),n.setAttribute("aria-pressed",p==="on"?"true":"false"),n.setAttribute("aria-label",p==="on"?"Mute music":"Turn music on"),f.textContent=p==="on"?"MUSIC ON":p==="tap"?"TAP FOR MUSIC":"MUSIC OFF"},A=(p,G,k)=>{cancelAnimationFrame(v);const V=t.volume,ie=performance.now(),z=S=>{const q=Math.min(1,(S-ie)/G);try{t.volume=V+(p-V)*q}catch{}q<1?v=requestAnimationFrame(z):k&&k()};v=requestAnimationFrame(z)},g=()=>{t.muted=!1;try{t.volume=0}catch{}let p;try{p=t.play()}catch(G){p=Promise.reject(G)}return Promise.resolve(p).then(()=>(c=!1,l=!0,b("on"),A(u,1800),"playing"),G=>G&&G.name==="NotAllowedError"?(c=!0,b("tap"),"blocked"):(b("off"),"error"))};a.attempt=()=>Promise.race([g(),new Promise(p=>setTimeout(()=>p("slow"),2500))]).then(p=>p!=="blocked"),a.enter=p=>p?g():(l=!1,b("off"),Promise.resolve()),n.addEventListener("click",()=>{if(t.paused){l=!0,g();return}l?(l=!1,b("off"),A(0,400,()=>{l||(t.muted=!0)})):(l=!0,t.muted=!1,b("on"),A(u,900))});const F=p=>{!c||!l||!t.paused||p.target&&p.target.closest&&p.target.closest("#musicToggle,#loader")||g().then(G=>{G==="playing"&&["pointerdown","touchend","click","keydown"].forEach(k=>removeEventListener(k,F,!0))})};["pointerdown","touchend","click","keydown"].forEach(p=>addEventListener(p,F,{capture:!0,passive:!0})),document.addEventListener("visibilitychange",()=>{document.hidden?t.paused||(C=!0,t.pause()):C&&(C=!1,t.play().catch(()=>{c=!0,b("tap")}))})})(),(function(){const t=N("#loader");let n=!1,a=!1;const f=()=>{n||(n=!0,t&&(t.classList.add("done"),setTimeout(()=>t.remove(),900)),document.body.classList.add("ready"))},u=()=>{const c=N("#loaderGate"),v=N("#loaderEnter");if(!t||!c||!v)return f();t.classList.add("gated"),c.hidden=!1,t.addEventListener("click",()=>{window.LFCLMusic.enter(!0),f()},{once:!0}),v.focus({preventScroll:!0})},l=()=>{a||(a=!0,window.LFCLMusic.attempt().then(c=>c?f():u()))};document.readyState==="complete"?setTimeout(l,450):addEventListener("load",()=>setTimeout(l,550),{once:!0}),setTimeout(l,4e3)})(),document.addEventListener("visibilitychange",()=>document.documentElement.classList.toggle("tab-hidden",document.hidden)),(function(){const t=N("#cursorGlow");if(!t||!Oe||fe)return;let n=0,a=0,f=!1;addEventListener("pointermove",u=>{n=u.clientX,a=u.clientY,!f&&(f=!0,requestAnimationFrame(()=>{f=!1,t.style.transform=`translate3d(${n}px,${a}px,0) translate(-50%,-50%)`}))},{passive:!0})})(),(function(){const t=N("#menuToggle"),n=N("#navLinks");if(!t||!n)return;const a=f=>{n.classList.toggle("open",f),t.setAttribute("aria-expanded",String(f)),t.setAttribute("aria-label",f?"Close navigation":"Open navigation")};t.addEventListener("click",()=>a(!n.classList.contains("open"))),Q(".nav-links a").forEach(f=>f.addEventListener("click",()=>a(!1))),document.addEventListener("click",f=>{n.classList.contains("open")&&!f.target.closest(".nav")&&a(!1)}),document.addEventListener("keydown",f=>{f.key==="Escape"&&n.classList.contains("open")&&(a(!1),t.focus())})})();function me(s){if(s.dataset.split)return;s.dataset.split=1,s.setAttribute("aria-label",s.textContent.replace(/\s+/g," ").trim());let t=0;const n=a=>{[...a.childNodes].forEach(f=>{if(f.nodeType===3){const u=document.createDocumentFragment();f.textContent.split(/(\s+)/).forEach(l=>{if(!l.trim()){u.append(l);return}const c=document.createElement("span");c.className="w",c.setAttribute("aria-hidden","true"),[...l].forEach(v=>{const C=document.createElement("span");C.className="ch",C.textContent=v,C.style.setProperty("--d",t++*28+"ms"),c.append(C)}),u.append(c)}),f.replaceWith(u)}else f.nodeType===1&&f.tagName!=="BR"&&n(f)})};n(s)}Q("main h2").forEach(me),Q(".guest-grid,.team-grid,.feature-grid,.contact-grid,.about-strip").forEach(s=>[...s.children].forEach((t,n)=>t.style.setProperty("--i",n)));const we=new IntersectionObserver(s=>s.forEach(t=>{if(!t.isIntersecting)return;const n=t.target;n.classList.add("visible"),we.unobserve(n),n.classList.contains("reveal")&&setTimeout(()=>n.classList.add("reveal-done"),1300+(+n.style.getPropertyValue("--i")||0)*120)}),{threshold:.12});Q(".reveal,main h2").forEach(s=>we.observe(s));const Je=new IntersectionObserver(s=>s.forEach(t=>{if(!t.isIntersecting)return;Je.unobserve(t.target);const n=t.target,a=+n.dataset.count;if(fe){n.textContent=String(a).padStart(2,"0");return}const f=performance.now(),u=900;(function l(c){const v=Math.min(1,(c-f)/u),C=1-Math.pow(1-v,3);n.textContent=String(Math.round(a*C)).padStart(2,"0"),v<1&&requestAnimationFrame(l)})(f)}),{threshold:.5});Q("[data-count]").forEach(s=>Je.observe(s)),(function(){const t=N("#typed");if(!t||fe)return;const n=["One unforgettable celebration.","One trophy to chase.","One roar from the stands.","One night of glory."];let a=0,f=0,u=!1,l=0,c=!0;function v(){if(l=0,!c||document.hidden)return;const A=n[a];f+=u?-1:1,t.textContent=A.slice(0,f);let g=u?28:60;!u&&f===A.length?(u=!0,g=1700):u&&f===0&&(u=!1,a=(a+1)%n.length,g=380),l=setTimeout(v,g)}const C=()=>{!l&&c&&!document.hidden&&(l=setTimeout(v,200))},b=N("#home");b&&new IntersectionObserver(A=>{c=A[0].isIntersecting,C()}).observe(b),document.addEventListener("visibilitychange",C),v()})();function Ve(s){if(fe||matchMedia("(max-width:900px)").matches)return;const t=s.parentElement,n=s.getContext("2d");let a,f,u=[],l={x:-999,y:-999},c=!1,v=0;function C(){const p=t.getBoundingClientRect();a=s.width=p.width,f=s.height=p.height,u=Array.from({length:Math.min(22,Math.floor(a*f/52e3))},b)}function b(){const p=Math.random()<.35?"star":Math.random()<.5?"dot":"rect";return{x:ne(0,a),y:ne(0,f),r:ne(1.2,4),vx:ne(-.15,.15),vy:ne(-.5,-.08),c:Ce[Math.floor(ne(0,Ce.length))],kind:p,rot:ne(0,6.28),vr:ne(-.03,.03),tw:ne(0,6.28),a:ne(.35,.95)}}function A(p,G,k,V){n.beginPath();for(let ie=0;ie<8;ie++){const z=V+ie*Math.PI/4,S=ie%2?k*.35:k*1.8;n.lineTo(p+Math.cos(z)*S,G+Math.sin(z)*S)}n.closePath(),n.fill()}function g(){if(v=0,!(!c||document.hidden)){n.clearRect(0,0,a,f);for(const p of u){const G=p.x-l.x,k=p.y-l.y;let V=0;if(Math.abs(G)<120&&Math.abs(k)<120&&(V=Math.hypot(G,k)),V>0&&V<120){const ie=(120-V)/120;p.x+=G/V*ie*3.2,p.y+=k/V*ie*3.2}p.x+=p.vx,p.y+=p.vy,p.rot+=p.vr,p.tw+=.04,p.y<-12&&(p.y=f+12,p.x=ne(0,a)),p.x<-12&&(p.x=a+12),p.x>a+12&&(p.x=-12),n.globalAlpha=p.a*(.6+.4*Math.sin(p.tw)),n.fillStyle=p.c,p.kind==="star"?A(p.x,p.y,p.r,p.rot):p.kind==="dot"?(n.beginPath(),n.arc(p.x,p.y,p.r*.7,0,6.28),n.fill()):(n.save(),n.translate(p.x,p.y),n.rotate(p.rot),n.fillRect(-p.r,-p.r/2,p.r*2.2,p.r),n.restore())}n.globalAlpha=1,v=requestAnimationFrame(g)}}const F=()=>{!v&&c&&!document.hidden&&(v=requestAnimationFrame(g))};document.addEventListener("visibilitychange",F),new IntersectionObserver(p=>{c=p[0].isIntersecting,c&&F()}).observe(t),addEventListener("resize",X(C,200)),Oe&&(t.addEventListener("pointermove",p=>{const G=s.getBoundingClientRect();l.x=p.clientX-G.left,l.y=p.clientY-G.top},{passive:!0}),t.addEventListener("pointerleave",()=>{l.x=l.y=-999})),C()}const ct=`
-const PALETTE=${JSON.stringify(Ce)};
+/* ==========================================================================
+   LFCL — Latur Football Champions League · Season 1          script.js (ONE file)
+   1. PLAYERS   — registered squads (name, number, position, age, price, photo)
+   2. RESULTS ENGINE — reads results-data.js (scores typed in results.html)
+   3. WEBSITE   — animations, teams, squads, fixtures, points table, playoffs
+   ========================================================================== */
+
+/* ==========================================================================
+   1. PLAYERS
+   ========================================================================== */
+try {
+/* LFCL Season 1 — official squads (source: Crafted Sports Auction team-wise PDF).
+   Edit names / ages / prices here — one player per line. Photos live in assets/players/.
+   Names ending in "…" were cut short in the source PDF. No phone numbers are published on the site. */
+window.LFCL_SQUADS = {
+  arsenal: { name: "ARSENAL", a: "#ef2b36", b: "#ffd9a0", players: [
+    { no: 2, name: "Purushottam Sanjay K…", pos: "DEF", age: 27, tier: "PRO", price: 17, photo: "assets/players/arsenal-02.jpg" },
+    { no: 7, name: "Karan Jadhav", pos: "DEF", age: 26, tier: "ELITE", price: 16, photo: "assets/players/arsenal-07.jpg" },
+    { no: 11, name: "Atharva Bhumkar", pos: "DEF", age: 21, tier: "PRO", price: 28, photo: "assets/players/arsenal-11.jpg" },
+    { no: 29, name: "Swaraj Sachin Hande", pos: "MID", age: 16, tier: "PRO", price: 21, photo: "assets/players/arsenal-29.jpg" },
+    { no: 45, name: "Sujit Tandle", pos: "FWD", age: 18, tier: "PRO", price: 10, photo: "assets/players/arsenal-45.jpg" },
+    { no: 46, name: "Rameshwar (Robin) S…", pos: "GK", age: 35, tier: "GOALKEEPER", price: 70, photo: "assets/players/arsenal-46.jpg" },
+    { no: 52, name: "Govind Bangad", pos: "FWD", age: 26, tier: "ELITE", price: 28, photo: "assets/players/arsenal-52.jpg" },
+    { no: 62, name: "Ranjit Shailendra Dawle", pos: "DEF", age: 16, tier: "JUNIORS", price: 7, photo: "assets/players/arsenal-62.jpg" },
+    { no: 71, name: "Manandro Koch", pos: "DEF", age: 17, tier: "JUNIORS", price: 18, photo: "assets/players/arsenal-71.jpg" },
+    { no: 78, name: "Qureshi Ayan Yaseen", pos: "DEF", age: 19, tier: "ELITE", price: 80, photo: "assets/players/arsenal-78.jpg" }
+  ] },
+  united: { name: "MANCHESTER UNITED", a: "#e53935", b: "#fbe122", players: [
+    { no: 10, name: "Swaraj Bhumkar", pos: "MID", age: 17, tier: "ELITE", price: 46, photo: "assets/players/united-10.jpg" },
+    { no: 15, name: "Nayan Birajdar", pos: "FWD", age: 27, tier: "PRO", price: 10, photo: "assets/players/united-15.jpg" },
+    { no: 16, name: "Yuvraj Jadhav", pos: "DEF", age: 31, tier: "PRO", price: 19, photo: "assets/players/united-16.jpg" },
+    { no: 17, name: "Harsh Walakate", pos: "MID", age: 22, tier: "JUNIORS", price: 10, photo: "assets/players/united-17.jpg" },
+    { no: 24, name: "Nishant Aradle", pos: "DEF", age: 27, tier: "PRO", price: 21, photo: "assets/players/united-24.jpg" },
+    { no: 30, name: "Ojas Rathod", pos: "FWD", age: 16, tier: "PRO", price: 20, photo: "assets/players/united-30.jpg" },
+    { no: 33, name: "Rehan Mahebub Patel", pos: "FWD", age: 18, tier: "ELITE", price: 50, photo: "assets/players/united-33.jpg" },
+    { no: 49, name: "Yashwardhan Nile…", pos: "MID", age: 20, tier: "ELITE", price: 74, photo: "assets/players/united-49.jpg" },
+    { no: 54, name: "Somesh Yuvraj Dane", pos: "DEF", age: 18, tier: "JUNIORS", price: 10, photo: "assets/players/united-54.jpg" },
+    { no: 75, name: "Aadil Yakub Shaikh", pos: "GK", age: 22, tier: "GOALKEEPER", price: 29, photo: "assets/players/united-75.jpg" }
+  ] },
+  juve: { name: "JUVENTUS", a: "#e6e8f2", b: "#9aa3bd", players: [
+    { no: 3, name: "Vishwajeet Vishwa…", pos: "FWD", age: 23, tier: "PRO", price: 16, photo: "assets/players/juve-03.jpg" },
+    { no: 8, name: "Ahemadkhan Salim…", pos: "FWD", role: "LEFT WINGER", age: 23, tier: "ELITE", price: 30, photo: "assets/players/juve-08.jpg" },
+    { no: 20, name: "Tattapure Jafar Gausp…", pos: "DEF", age: 29, tier: "PRO", price: 32, photo: "assets/players/juve-20.jpg" },
+    { no: 21, name: "Yuvraj Shankar Jadhav", pos: "MID", age: 16, tier: "PRO", price: 11, photo: "assets/players/juve-21.jpg" },
+    { no: 48, name: "Gaurav Siddram La…", pos: "FWD", age: 16, tier: "JUNIORS", price: 8, photo: "assets/players/juve-48.jpg" },
+    { no: 50, name: "Murhari Prakash Rathod", pos: "FWD", age: 28, tier: "ELITE", price: 28, photo: "assets/players/juve-50.jpg" },
+    { no: 57, name: "Shaikh Mohammad Sh…", pos: "MID", age: 22, tier: null, price: 12, photo: "assets/players/juve-57.jpg" },
+    { no: 69, name: "Shaikh Sufiyaan Shaik…", pos: "DEF", age: 20, tier: "PRO", price: 15, photo: "assets/players/juve-69.jpg" },
+    { no: 70, name: "Mitanjit", pos: "DEF", age: 16, tier: "JUNIORS", price: 18, photo: "assets/players/juve-70.jpg" },
+    { no: 77, name: "Qureshi Taufeeque Ab…", pos: "GK", age: 26, tier: "GOALKEEPER", price: 42, photo: "assets/players/juve-77.jpg" }
+  ] },
+  barca: { name: "FC BARCELONA", a: "#4d8dff", b: "#c2185b", players: [
+    { no: 5, name: "Vivek Bembade", pos: "FWD", age: 27, tier: "PRO", price: 33, photo: "assets/players/barca-05.jpg" },
+    { no: 12, name: "Akash Pinate", pos: "DEF", age: 32, tier: "PRO", price: 25, photo: "assets/players/barca-12.jpg" },
+    { no: 19, name: "Karpude Sheriyaar Dil…", pos: "DEF", age: 22, tier: "ELITE", price: 44, photo: "assets/players/barca-19.jpg" },
+    { no: 26, name: "Ajaysinh Chowhan", pos: "DEF", age: 32, tier: "ELITE", price: 44, photo: "assets/players/barca-26.jpg" },
+    { no: 38, name: "Shridhar Apsingekar", pos: "MID", age: 16, tier: "JUNIORS", price: 7, photo: "assets/players/barca-38.jpg" },
+    { no: 53, name: "Pratik Bidve", pos: "FWD", age: 21, tier: "ELITE", price: 35, photo: "assets/players/barca-53.jpg" },
+    { no: 59, name: "Sudev Koch", pos: "GK", age: 17, tier: "GOALKEEPER", price: 10, photo: "assets/players/barca-59.jpg" },
+    { no: 67, name: "Ganesha Dinkar Mule", pos: "DEF", age: 16, tier: "JUNIORS", price: 13, photo: "assets/players/barca-67.jpg" },
+    { no: 73, name: "Aditya Nilkanth Rathod", pos: "MID", age: 16, tier: "PRO", price: 54, photo: "assets/players/barca-73.jpg" },
+    { no: 80, name: "Deepak Waghmare", pos: "MID", age: 31, tier: "PRO", price: 34, photo: "assets/players/barca-80.jpg" }
+  ] },
+  psg: { name: "PARIS SAINT-GERMAIN", a: "#3b82f6", b: "#e11d2e", players: [
+    { no: 1, name: "Raman Santosh Maske", pos: "GK", age: 17, tier: "GOALKEEPER", price: 31, photo: "assets/players/psg-01.jpg" },
+    { no: 4, name: "Rohit Santosh Maske", pos: "DEF", age: 23, tier: "PRO", price: 23, photo: "assets/players/psg-04.jpg" },
+    { no: 37, name: "Darshan Padmakar Ma…", pos: "FWD", age: 18, tier: "JUNIORS", price: 16, photo: "assets/players/psg-37.jpg" },
+    { no: 40, name: "Sangharsh Anil Pendh…", pos: "MID", age: 16, tier: "JUNIORS", price: 7, photo: "assets/players/psg-40.jpg" },
+    { no: 43, name: "Onkar Sunil Khandelwal", pos: "MID", age: 16, tier: "PRO", price: 40, photo: "assets/players/psg-43.jpg" },
+    { no: 64, name: "Shaikh Rahmat", pos: "MID", age: 25, tier: "ELITE", price: 43, photo: "assets/players/psg-64.jpg" },
+    { no: 68, name: "Hifju Jalal Sayyed", pos: "DEF", age: 24, tier: "ELITE", price: 60, photo: "assets/players/psg-68.jpg" },
+    { no: 72, name: "Sai Siddheshwar Shivne", pos: "FWD", age: 16, tier: "PRO", price: 30, photo: "assets/players/psg-72.jpg" },
+    { no: 74, name: "Ayan Pathan", pos: "FWD", age: 19, tier: "PRO", price: 11, photo: "assets/players/psg-74.jpg" },
+    { no: 79, name: "Qureshi Rehan Abdul…", pos: "MID", age: 18, tier: "ELITE", price: 32, photo: "assets/players/psg-79.jpg" }
+  ] },
+  dortmund: { name: "BORUSSIA DORTMUND", a: "#fde100", b: "#f5f5f5", players: [
+    { no: 9, name: "Suryawanshi Shriniva…", pos: "MID", age: 23, tier: "PRO", price: 30, photo: "assets/players/dortmund-09.jpg" },
+    { no: 22, name: "Aryan Channappa Kaja…", pos: "MID", age: 16, tier: "PRO", price: 26, photo: "assets/players/dortmund-22.jpg" },
+    { no: 23, name: "Ketan Ramakant Jadhav", pos: "GK", age: 17, tier: "GOALKEEPER", price: 32, photo: "assets/players/dortmund-23.jpg" },
+    { no: 27, name: "Shirish Shivaji Surayw…", pos: "DEF", age: 16, tier: "PRO", price: 33, photo: "assets/players/dortmund-27.jpg" },
+    { no: 32, name: "Ali Sajid Sayyed", pos: "DEF", age: 16, tier: "JUNIORS", price: 24, photo: "assets/players/dortmund-32.jpg" },
+    { no: 34, name: "Milind Ramesh Kamble", pos: "DEF", age: 33, tier: "PRO", price: 25, photo: "assets/players/dortmund-34.jpg" },
+    { no: 47, name: "Ishant Bhise", pos: "DEF", age: 16, tier: "JUNIORS", price: 17, photo: "assets/players/dortmund-47.jpg" },
+    { no: 51, name: "Sheikh Shahrukh Abd…", pos: "MID", age: 30, tier: "ELITE", price: 13, photo: "assets/players/dortmund-51.jpg" },
+    { no: 63, name: "Navid Azam Sheikh", pos: "DEF", age: 31, tier: "ELITE", price: 33, photo: "assets/players/dortmund-63.jpg" },
+    { no: 76, name: "Janak Ratikant Gh…", pos: "MID", age: 32, tier: "ELITE", price: 48, photo: "assets/players/dortmund-76.jpg" }
+  ] },
+  milan: { name: "AC MILAN", a: "#e8112d", b: "#f1f1f1", players: [
+    { no: 6, name: "Krishna Dhoot", pos: "MID", age: 28, tier: "ELITE", price: 114, photo: "assets/players/milan-06.jpg" },
+    { no: 18, name: "Akshay Paphagire", pos: "MID", age: 32, tier: "PRO", price: 10, photo: "assets/players/milan-18.jpg" },
+    { no: 31, name: "Aniket Amrut Bhadke", pos: "FWD", age: 26, tier: "ELITE", price: 94, photo: "assets/players/milan-31.jpg" },
+    { no: 35, name: "Darshan Natwarlal Day…", pos: "DEF", age: 21, tier: "PRO", price: 10, photo: "assets/players/milan-35.jpg" },
+    { no: 36, name: "Yuvraj Thakur", pos: "FWD", age: 23, tier: "PRO", price: 10, photo: "assets/players/milan-36.jpg" },
+    { no: 39, name: "Kedar Pratape", pos: "GK", age: 29, tier: "GOALKEEPER", price: 10, photo: "assets/players/milan-39.jpg" },
+    { no: 41, name: "Manish Santosh Katkar", pos: "MID", age: 16, tier: "JUNIORS", price: 8, photo: "assets/players/milan-41.jpg" },
+    { no: 44, name: "Krishna Karle", pos: "MID", age: 32, tier: "ELITE", price: 21, photo: "assets/players/milan-44.jpg" },
+    { no: 60, name: "Chitrodash Koch", pos: "MID", age: 16, tier: "PRO", price: 14, photo: "assets/players/milan-60.jpg" },
+    { no: 61, name: "Vasudev Suthar", pos: "DEF", age: 17, tier: "JUNIORS", price: 7, photo: "assets/players/milan-61.jpg" }
+  ] },
+  madrid: { name: "REAL MADRID", a: "#f1d48a", b: "#6aa5ff", players: [
+    { no: 13, name: "Shubham Sunil Sude", pos: "DEF", age: 28, tier: "PRO", price: 51, photo: "assets/players/madrid-13.jpg" },
+    { no: 14, name: "Sumesh Karanje", pos: "DEF", age: 29, tier: "ELITE", price: 36, photo: "assets/players/madrid-14.jpg" },
+    { no: 25, name: "Ajinkya Umapure", pos: "GK", age: 31, tier: "GOALKEEPER", price: 22, photo: "assets/players/madrid-25.jpg" },
+    { no: 28, name: "Madhur", pos: "FWD", age: 25, tier: "ELITE", price: 48, photo: "assets/players/madrid-28.jpg" },
+    { no: 42, name: "Rohit Jadhav", pos: "GK", age: 28, tier: "PRO", price: 25, photo: "assets/players/madrid-42.jpg" },
+    { no: 55, name: "Eeshan Patankar", pos: "DEF", age: 21, tier: "PRO", price: 30, photo: "assets/players/madrid-55.jpg" },
+    { no: 56, name: "Maaz Said Ustad", pos: "DEF", age: 16, tier: "JUNIORS", price: 14, photo: "assets/players/madrid-56.jpg" },
+    { no: 58, name: "Venkatesh Gangadhar…", pos: "FWD", age: 16, tier: "JUNIORS", price: 11, photo: "assets/players/madrid-58.jpg" },
+    { no: 65, name: "Mujtaba Karpude", pos: "MID", age: 28, tier: "PRO", price: 25, photo: "assets/players/madrid-65.jpg" },
+    { no: 66, name: "Faizan Qureshi", pos: "DEF", age: 20, tier: "ELITE", price: 12, photo: "assets/players/madrid-66.jpg" }
+  ] }
+};
+} catch (err) { console.error("LFCL: squad-data.js failed", err); }
+
+
+/* ==========================================================================
+   PLAYER FULL NAMES  (merged from player-names.js)
+   Each part runs in its own try-block, so one problem can never stop the others.
+   ========================================================================== */
+try {
+/* LFCL — full player names.
+   The auction PDF itself cuts 21 long names with "..". Type each full name between the quotes
+   (keep the quotes and the comma). Example:   2: "First Middle Last",
+   Empty "" = the site shows only the complete words from the PDF (no ".."). Key = jersey number. */
+window.LFCL_FULL_NAMES = {
+  2: "",   // ARSENAL — PDF shows: Purushottam Sanjay K..
+  3: "",   // JUVENTUS — PDF shows: VISHWAJEET VISHWA..
+  8: "",   // JUVENTUS — PDF shows: AHEMADKHAN SALIM..
+  9: "",   // BORUSSIA DORTMUND — PDF shows: Suryawanshi Shriniva..
+  19: "",   // BARCELONA — PDF shows: Karpude Sheriyaar Dil..
+  20: "",   // JUVENTUS — PDF shows: Tattapure Jafar Gausp..
+  22: "",   // BORUSSIA DORTMUND — PDF shows: Aryan channappa kaja..
+  27: "",   // BORUSSIA DORTMUND — PDF shows: Shirish shivaji Surayw..
+  35: "",   // AC MILAN — PDF shows: Darshan natwarlal day..
+  37: "",   // PARIS SAINT-GERMAIN — PDF shows: Darshan Padmakar Ma..
+  40: "",   // PARIS SAINT-GERMAIN — PDF shows: Sangharsh Anil Pendh..
+  46: "",   // ARSENAL — PDF shows: Rameshwar (Robin) S..
+  48: "",   // JUVENTUS — PDF shows: GAURAV SIDDRAM LA..
+  49: "",   // MANCHESTER UNITED — PDF shows: YASHWARDHAN NILE..
+  51: "",   // BORUSSIA DORTMUND — PDF shows: Sheikh Shahrukh Abd..
+  57: "",   // JUVENTUS — PDF shows: Shaikh Mohammad Sh..
+  58: "",   // REAL MADRID — PDF shows: Venkatesh Gangadhar..
+  69: "",   // JUVENTUS — PDF shows: Shaikh Sufiyaan Shaik..
+  76: "",   // BORUSSIA DORTMUND — PDF shows: JANAK RATIKANT GH..
+  77: "",   // JUVENTUS — PDF shows: Qureshi Taufeeque Ab..
+  79: "",   // PARIS SAINT-GERMAIN — PDF shows: Qureshi Rehan Abdul ..
+};
+} catch (err) { console.error("LFCL: player-names.js failed", err); }
+
+/* ==========================================================================
+   2. RESULTS ENGINE
+   Reads the scores written by results.html (results-data.js) and shares them
+   with the Fixtures cards, Match Centre, Points Table and Playoff bracket.
+   Only the final score is stored: "2-1".  A level playoff may add penalties:
+   "1-1 (4-3)".  No scorers, no minutes, no player of the match.
+   ========================================================================== */
+(function () {
+  'use strict';
+  /* the official LFCL fixture sheet: [match no., round, home team, away team] — do not change */
+  var FIXTURES = [
+    [1, 1, 'Borussia Dortmund', 'Juventus'], [2, 1, 'Arsenal', 'Real Madrid'], [3, 1, 'Man United', 'FC Barcelona'], [4, 1, 'AC Milan', 'Paris Saint-Germain'],
+    [5, 2, 'FC Barcelona', 'Juventus'], [6, 2, 'Borussia Dortmund', 'Real Madrid'], [7, 2, 'Paris Saint-Germain', 'Arsenal'], [8, 2, 'AC Milan', 'Man United'],
+    [9, 3, 'Borussia Dortmund', 'Man United'], [10, 3, 'Arsenal', 'AC Milan'], [11, 3, 'Juventus', 'FC Barcelona'], [12, 3, 'Real Madrid', 'Paris Saint-Germain'],
+    [13, 4, 'Borussia Dortmund', 'AC Milan'], [14, 4, 'Man United', 'Paris Saint-Germain'], [15, 4, 'Arsenal', 'FC Barcelona'], [16, 4, 'Juventus', 'Real Madrid'],
+    [17, 5, 'Borussia Dortmund', 'Paris Saint-Germain'], [18, 5, 'AC Milan', 'FC Barcelona'], [19, 5, 'Man United', 'Real Madrid'], [20, 5, 'Juventus', 'Arsenal'],
+    [21, 6, 'Borussia Dortmund', 'FC Barcelona'], [22, 6, 'Paris Saint-Germain', 'Juventus'], [23, 6, 'AC Milan', 'Real Madrid'], [24, 6, 'Man United', 'Arsenal'],
+    [25, 7, 'Real Madrid', 'AC Milan'], [26, 7, 'Juventus', 'Man United'], [27, 7, 'Borussia Dortmund', 'Arsenal'], [28, 7, 'FC Barcelona', 'Paris Saint-Germain']
+  ];
+  var PLAYOFFS = [[29, 'Qualifier 1'], [30, 'Eliminator'], [31, 'Qualifier 2'], [32, 'Grand Final']];
+
+  /* "2-1"  "2:1"  "2 – 1"  "1-1 (4-3)"  ->  { hg, ag, hp, ap }   (null when it is not a valid score) */
+  var RX = /^\s*(\d{1,2})\s*[-:–—]\s*(\d{1,2})\s*(?:\(\s*(\d{1,2})\s*[-:–—]\s*(\d{1,2})\s*\))?\s*$/;
+  function parse(v) {
+    if (Array.isArray(v)) v = v[0] + '-' + v[1];
+    var m = RX.exec(String(v == null ? '' : v));
+    if (!m) return null;
+    return { hg: +m[1], ag: +m[2], hp: m[3] != null ? +m[3] : null, ap: m[4] != null ? +m[4] : null };
+  }
+  function build() {
+    var raw = window.LFCL_RESULTS || {};
+    var all = FIXTURES.map(function (f) { return { n: f[0], round: f[1], home: f[2], away: f[3], stage: '' }; })
+      .concat(PLAYOFFS.map(function (p) { return { n: p[0], round: 0, home: '', away: '', stage: p[1] }; }));
+    return all.map(function (f) {
+      var s = parse(raw[f.n]);
+      return { n: f.n, round: f.round, stage: f.stage, home: f.home, away: f.away, played: !!s,
+        hg: s ? s.hg : null, ag: s ? s.ag : null, hp: s ? s.hp : null, ap: s ? s.ap : null };
+    });
+  }
+  var cache = null;
+  function data() { return cache || (cache = build()); }
+  window.LFCL = {
+    parse: parse,
+    fixtures: FIXTURES.map(function (f) { return { n: f[0], round: f[1], home: f[2], away: f[3] }; }),
+    playoffs: PLAYOFFS.map(function (p) { return { n: p[0], stage: p[1] }; }),
+    rounds: (function () { var r = []; FIXTURES.forEach(function (f) { (r[f[1] - 1] = r[f[1] - 1] || []).push(f[2] + '|' + f[3]); }); return r; })(),
+    matches: function () { return data(); },
+    match: function (n) { return data().filter(function (m) { return m.n === +n; })[0] || null; },
+    refresh: function () { cache = null; try { window.dispatchEvent(new CustomEvent('lfcl:results')); } catch (e) { } }
+  };
+})();
+
+/* ==========================================================================
+   3. WEBSITE
+   ========================================================================== */
+(function () {
+'use strict';
+/* ==========================================================================
+   LFCL Season 1 — interactions & animation engine
+   v8 · performance + bug-fix build
+
+   What changed vs. v7 (short list):
+   - Crest fallback is now ONE delegated handler (the old inline onerror in the
+     fixtures threw "URL is not a constructor", so broken crests never recovered).
+   - Owner/organiser photo click no longer opens a profile modal AND the lightbox
+     at the same time; scroll-lock is reference-counted (closing one layer no
+     longer unlocks page scroll while another is still open).
+   - Photos inside the profile modals can open the lightbox (stopPropagation bug).
+   - Quiz "Next" no longer fires the "LET THE GAME BEGIN" toast + confetti.
+   - Quiz stage no longer indexes images that do not exist; stage rotation stops
+     when the quiz is off-screen.
+   - Fixture list matches the official LFCL fixture sheet exactly.
+   - Auction countdown is pinned to 25 Nov 2026 18:30 IST for every visitor.
+   - Loader can never get stuck (safety timeout) and is removed from the DOM.
+   - Hover/tilt no longer inherits the reveal stagger delay (cards felt laggy).
+   - Dead code (coverflow / parallax with no matching markup) removed.
+   ========================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const fine = matchMedia('(hover:hover) and (pointer:fine) and (min-width:1100px)').matches && !reduce;
+const rand = (a, b) => a + Math.random() * (b - a);
+const PALETTE = ['#f7c75e', '#ffe9a8', '#ffffff', '#d9a63a', '#7fa8ff', '#2f6bff', '#fff3c4'];
+const debounce = (fn, ms = 150) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+
+/* ---------- reference-counted page scroll lock (modals + lightbox share it) ---------- */
+const scrollLock = (() => {
+  let n = 0;
+  return {
+    add() { if (n++ === 0) document.body.classList.add('profile-scroll-locked'); },
+    remove() { if (n > 0 && --n === 0) document.body.classList.remove('profile-scroll-locked'); }
+  };
+})();
+
+/* ---------- club crest fallback (remote crest fails -> bundled local crest) ---------- */
+(function crestFallback() {
+  const recover = img => {
+    if (!(img instanceof HTMLImageElement) || !img.dataset.fb) return;
+    if (!img.dataset.fbTried) { img.dataset.fbTried = '1'; img.src = img.dataset.fb; }
+    else img.hidden = true;
+  };
+  // error events do not bubble, but they can be captured on document
+  document.addEventListener('error', e => recover(e.target), true);
+  // images that already failed before this script ran
+  $$('img[data-fb]').forEach(img => { if (img.complete && img.naturalWidth === 0 && img.currentSrc) recover(img); });
+})();
+
+/* ---------- background music (LFCL anthem, original file, looped) ---------- */
+(function music() {
+  const audio = $('#bgMusic'), btn = $('#musicToggle');
+  const M = window.LFCLMusic = { attempt: () => Promise.resolve(true), enter: () => Promise.resolve() };
+  if (!audio || !btn) return;
+  const label = $('.mt-label', btn);
+  const VOL = 1;
+  let wantOn = true;       // visitor's intent: on until they press the button to mute
+  let blocked = false;     // browser refused to autoplay with sound
+  let fadeId = 0, resumeOnShow = false;
+
+  const setUI = mode => {  // 'on' | 'off' | 'tap'
+    btn.classList.toggle('is-on', mode === 'on');
+    btn.classList.toggle('needs-tap', mode === 'tap');
+    btn.setAttribute('aria-pressed', mode === 'on' ? 'true' : 'false');
+    btn.setAttribute('aria-label', mode === 'on' ? 'Mute music' : 'Turn music on');
+    label.textContent = mode === 'on' ? 'MUSIC ON' : mode === 'tap' ? 'TAP FOR MUSIC' : 'MUSIC OFF';
+  };
+  const fade = (to, ms, done) => {
+    cancelAnimationFrame(fadeId);
+    const from = audio.volume, t0 = performance.now();
+    const step = now => {
+      const k = Math.min(1, (now - t0) / ms);
+      try { audio.volume = from + (to - from) * k; } catch (e) { /* iOS: fixed volume */ }
+      if (k < 1) fadeId = requestAnimationFrame(step); else if (done) done();
+    };
+    fadeId = requestAnimationFrame(step);
+  };
+  // start playback; returns 'playing' | 'blocked' | 'error'
+  const play = () => {
+    audio.muted = false;
+    try { audio.volume = 0; } catch (e) { /* ignore */ }
+    let p;
+    try { p = audio.play(); } catch (e) { p = Promise.reject(e); }
+    return Promise.resolve(p).then(() => {
+      blocked = false; wantOn = true; setUI('on'); fade(VOL, 1800); return 'playing';
+    }, err => {
+      if (err && err.name === 'NotAllowedError') { blocked = true; setUI('tap'); return 'blocked'; }
+      setUI('off'); return 'error';
+    });
+  };
+
+  // used by the loader: resolves false only when the browser blocked sound
+  M.attempt = () => Promise.race([play(), new Promise(r => setTimeout(() => r('slow'), 2500))]).then(r => r !== 'blocked');
+  M.enter = withSound => {
+    if (withSound) return play();
+    wantOn = false; setUI('off'); return Promise.resolve();
+  };
+
+  // top-bar toggle
+  btn.addEventListener('click', () => {
+    if (audio.paused) { wantOn = true; play(); return; }
+    if (wantOn) {           // mute
+      wantOn = false; setUI('off');
+      fade(0, 400, () => { if (!wantOn) audio.muted = true; });
+    } else {                // unmute
+      wantOn = true; audio.muted = false; setUI('on'); fade(VOL, 900);
+    }
+  });
+
+  // safety net: if sound was blocked, the first real tap / key press starts it
+  const unlock = e => {
+    if (!blocked || !wantOn || !audio.paused) return;
+    if (e.target && e.target.closest && e.target.closest('#musicToggle,#loader')) return;
+    play().then(r => { if (r === 'playing') ['pointerdown', 'touchend', 'click', 'keydown'].forEach(t => removeEventListener(t, unlock, true)); });
+  };
+  ['pointerdown', 'touchend', 'click', 'keydown'].forEach(t => addEventListener(t, unlock, { capture: true, passive: true }));
+
+  // pause while the tab is in the background, resume when it comes back
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { if (!audio.paused) { resumeOnShow = true; audio.pause(); } }
+    else if (resumeOnShow) { resumeOnShow = false; audio.play().catch(() => { blocked = true; setUI('tap'); }); }
+  });
+})();
+
+/* ---------- loader (never blocks on slow fonts / network) ---------- */
+(function loader() {
+  const el = $('#loader');
+  let done = false, started = false;
+  const hide = () => {
+    if (done) return; done = true;
+    if (el) { el.classList.add('done'); setTimeout(() => el.remove(), 900); } // remove => its animations stop for good
+    document.body.classList.add('ready');
+  };
+  // browsers only allow sound after a tap: if autoplay is refused, ask for one tap on the loader
+  const gate = () => {
+    const g = $('#loaderGate'), enter = $('#loaderEnter');
+    if (!el || !g || !enter) return hide();
+    el.classList.add('gated'); g.hidden = false;
+    // a tap anywhere on the opening screen enters the site with the music
+    el.addEventListener('click', () => { window.LFCLMusic.enter(true); hide(); }, { once: true });
+    enter.focus({ preventScroll: true });
+  };
+  const proceed = () => {
+    if (started) return; started = true;
+    window.LFCLMusic.attempt().then(ok => ok ? hide() : gate());
+  };
+  if (document.readyState === 'complete') setTimeout(proceed, 450);
+  else addEventListener('load', () => setTimeout(proceed, 550), { once: true });
+  setTimeout(proceed, 4000);
+})();
+
+/* ---------- pause everything when the tab is hidden ---------- */
+document.addEventListener('visibilitychange', () => document.documentElement.classList.toggle('tab-hidden', document.hidden));
+
+/* ---------- cursor glow (desktop pointers only, one transform per frame) ---------- */
+(function cursorGlow() {
+  const glow = $('#cursorGlow');
+  if (!glow || !finePointer || reduce) return;
+  let gx = 0, gy = 0, queued = false;
+  addEventListener('pointermove', e => {
+    gx = e.clientX; gy = e.clientY;
+    if (queued) return; queued = true;
+    requestAnimationFrame(() => { queued = false; glow.style.transform = `translate3d(${gx}px,${gy}px,0) translate(-50%,-50%)`; });
+  }, { passive: true });
+})();
+
+/* ---------- mobile menu ---------- */
+(function menu() {
+  const toggle = $('#menuToggle'), links = $('#navLinks');
+  if (!toggle || !links) return;
+  const set = open => { links.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation'); };
+  toggle.addEventListener('click', () => set(!links.classList.contains('open')));
+  $$('.nav-links a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('click', e => { if (links.classList.contains('open') && !e.target.closest('.nav')) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { set(false); toggle.focus(); } });
+})();
+
+/* ---------- split-text heading animation ---------- */
+function splitHeading(h) {
+  if (h.dataset.split) return; h.dataset.split = 1;
+  h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); // screen readers read the heading once, not letter by letter
+  let n = 0;
+  const walk = node => {
+    [...node.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(w => {
+          if (!w.trim()) { f.append(w); return; }
+          const word = document.createElement('span'); word.className = 'w'; word.setAttribute('aria-hidden', 'true');
+          [...w].forEach(ch => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; s.style.setProperty('--d', (n++ * 28) + 'ms'); word.append(s); });
+          f.append(word);
+        });
+        c.replaceWith(f);
+      } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+    });
+  };
+  walk(h);
+}
+$$('main h2').forEach(splitHeading);
+
+/* ---------- reveal on scroll ---------- */
+$$('.guest-grid,.team-grid,.feature-grid,.contact-grid,.about-strip').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
+const revealIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target;
+  el.classList.add('visible');
+  revealIO.unobserve(el);
+  // once the entrance has played, drop the stagger delay so hover / tilt respond instantly
+  if (el.classList.contains('reveal')) setTimeout(() => el.classList.add('reveal-done'), 1300 + (+el.style.getPropertyValue('--i') || 0) * 120);
+}), { threshold: .12 });
+$$('.reveal,main h2').forEach(el => revealIO.observe(el));
+
+/* ---------- animated counters (rAF, eased) ---------- */
+const counterIO = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  counterIO.unobserve(en.target);
+  const el = en.target, target = +el.dataset.count;
+  if (reduce) { el.textContent = String(target).padStart(2, '0'); return; }
+  const t0 = performance.now(), dur = 900;
+  (function step(t) {
+    const p = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = String(Math.round(target * eased)).padStart(2, '0');
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}), { threshold: .5 });
+$$('[data-count]').forEach(el => counterIO.observe(el));
+
+/* ---------- typed rotating words (sleeps while the hero is off-screen) ---------- */
+(function typed() {
+  const el = $('#typed'); if (!el || reduce) return;
+  const words = ['One unforgettable celebration.', 'One trophy to chase.', 'One roar from the stands.', 'One night of glory.'];
+  let w = 0, i = 0, del = false, timer = 0, heroVisible = true;
+  function tick() {
+    timer = 0;
+    if (!heroVisible || document.hidden) return;           // resume() restarts it
+    const word = words[w]; i += del ? -1 : 1; el.textContent = word.slice(0, i);
+    let d = del ? 28 : 60;
+    if (!del && i === word.length) { del = true; d = 1700; }
+    else if (del && i === 0) { del = false; w = (w + 1) % words.length; d = 380; }
+    timer = setTimeout(tick, d);
+  }
+  const resume = () => { if (!timer && heroVisible && !document.hidden) timer = setTimeout(tick, 200); };
+  const hero = $('#home');
+  if (hero) new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; resume(); }).observe(hero);
+  document.addEventListener('visibilitychange', resume);
+  tick();
+})();
+
+/* ---------- gold particle fields (hero + dark sections; desktop only) ---------- */
+function initFxMain(cv) {
+  if (reduce || matchMedia('(max-width:900px)').matches) return;
+  const host = cv.parentElement, ctx = cv.getContext('2d');
+  let W, H, parts = [], mouse = { x: -999, y: -999 }, vis = false, raf = 0;
+  function size() {
+    const r = host.getBoundingClientRect(); W = cv.width = r.width; H = cv.height = r.height;
+    parts = Array.from({ length: Math.min(22, Math.floor(W * H / 52000)) }, mk);
+  }
+  function mk() {
+    const kind = Math.random() < .35 ? 'star' : Math.random() < .5 ? 'dot' : 'rect';
+    return { x: rand(0, W), y: rand(0, H), r: rand(1.2, 4), vx: rand(-.15, .15), vy: rand(-.5, -.08), c: PALETTE[Math.floor(rand(0, PALETTE.length))], kind, rot: rand(0, 6.28), vr: rand(-.03, .03), tw: rand(0, 6.28), a: rand(.35, .95) };
+  }
+  function star(x, y, r, rot) {
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) { const a = rot + i * Math.PI / 4, rad = i % 2 ? r * .35 : r * 1.8; ctx.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad); }
+    ctx.closePath(); ctx.fill();
+  }
+  function frame() {
+    raf = 0; if (!vis || document.hidden) return;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of parts) {
+      const dx = p.x - mouse.x, dy = p.y - mouse.y; let d = 0;
+      if (Math.abs(dx) < 120 && Math.abs(dy) < 120) d = Math.hypot(dx, dy);
+      if (d > 0 && d < 120) { const f = (120 - d) / 120; p.x += dx / d * f * 3.2; p.y += dy / d * f * 3.2; }
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.tw += .04;
+      if (p.y < -12) { p.y = H + 12; p.x = rand(0, W); } if (p.x < -12) p.x = W + 12; if (p.x > W + 12) p.x = -12;
+      ctx.globalAlpha = p.a * (.6 + .4 * Math.sin(p.tw)); ctx.fillStyle = p.c;
+      if (p.kind === 'star') star(p.x, p.y, p.r, p.rot);
+      else if (p.kind === 'dot') { ctx.beginPath(); ctx.arc(p.x, p.y, p.r * .7, 0, 6.28); ctx.fill(); }
+      else { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillRect(-p.r, -p.r / 2, p.r * 2.2, p.r); ctx.restore(); }
+    }
+    ctx.globalAlpha = 1; raf = requestAnimationFrame(frame);
+  }
+  const wake = () => { if (!raf && vis && !document.hidden) raf = requestAnimationFrame(frame); };
+  document.addEventListener('visibilitychange', wake);
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) wake(); }).observe(host);
+  addEventListener('resize', debounce(size, 200));
+  if (finePointer) {
+    host.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }, { passive: true });
+    host.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+  }
+  size();
+}
+
+/* Particle fields run in a Web Worker on an OffscreenCanvas, so the main thread is not woken up
+   60 times a second (that wake-up is what made every CSS animation on the page re-evaluate each frame). */
+const FX_WORKER_SRC = `
+const PALETTE=${JSON.stringify(PALETTE)};
 const rand=(a,b)=>a+Math.random()*(b-a);
 const raf=self.requestAnimationFrame?f=>self.requestAnimationFrame(f):f=>setTimeout(f,16);
 const fields=[];
@@ -24,19 +527,817 @@ onmessage=e=>{const m=e.data;
     if(m.t==='size')size(f,m.W,m.H);
     else if(m.t==='mouse'){f.mx=m.x;f.my=m.y;}
     else if(m.t==='vis'){f.vis=m.v;if(m.v&&!f.raf)f.raf=raf(()=>frame(f));}}};
-`;let Ne=null;const dt=typeof OffscreenCanvas<"u"&&typeof Worker<"u"&&typeof Blob<"u"&&"transferControlToOffscreen"in HTMLCanvasElement.prototype;function pt(s,t){if(fe||matchMedia("(max-width:900px)").matches)return;if(!dt)return Ve(s);const n=s.parentElement,a=u=>Ne.postMessage(Object.assign({id:t},u)),f=()=>{const u=n.getBoundingClientRect();return{W:u.width,H:u.height}};try{Ne||(Ne=new Worker(URL.createObjectURL(new Blob([ct],{type:"text/javascript"}))));const u=s.transferControlToOffscreen();Ne.postMessage(Object.assign({id:t,t:"init",canvas:u},f()),[u])}catch{return Ve(s)}new IntersectionObserver(u=>a({t:"vis",v:u[0].isIntersecting})).observe(n),addEventListener("resize",X(()=>a(Object.assign({t:"size"},f())),200)),Oe&&(n.addEventListener("pointermove",u=>{const l=n.getBoundingClientRect();a({t:"mouse",x:u.clientX-l.left,y:u.clientY-l.top})},{passive:!0}),n.addEventListener("pointerleave",()=>a({t:"mouse",x:-999,y:-999})))}Q("canvas.fx").forEach(pt);const je=(function(){const s=N("#confetti");if(!s)return()=>{};const t=s.getContext("2d");let n=[],a=!1;const f=()=>{s.width=innerWidth,s.height=innerHeight};f(),addEventListener("resize",X(f,200)),s.style.display="none";function u(){t.clearRect(0,0,s.width,s.height),n=n.filter(l=>l.y<s.height+30&&l.life>0);for(const l of n)l.vy+=.14,l.vx*=.992,l.x+=l.vx,l.y+=l.vy,l.rot+=l.vr,l.life--,t.save(),t.translate(l.x,l.y),t.rotate(l.rot),t.fillStyle=l.c,t.globalAlpha=Math.min(1,l.life/40),l.round?(t.beginPath(),t.arc(0,0,l.s/2,0,6.28),t.fill()):t.fillRect(-l.s,-l.s/2,l.s*2,l.s),t.restore();n.length?requestAnimationFrame(u):(a=!1,t.clearRect(0,0,s.width,s.height),s.style.display="none")}return function(l=innerWidth/2,c=innerHeight*.6,v=110){if(!fe){for(let C=0;C<v;C++){const b=ne(-Math.PI*.95,-Math.PI*.05),A=ne(5,15);n.push({x:l,y:c,vx:Math.cos(b)*A,vy:Math.sin(b)*A,s:ne(4,9),c:Ce[Math.floor(ne(0,Ce.length))],rot:ne(0,6),vr:ne(-.3,.3),life:ne(90,170),round:Math.random()<.3})}a||(a=!0,s.style.display="block",requestAnimationFrame(u))}}})(),Qe=Q('.nav-links a[href^="#"]'),ut=Qe.map(s=>N(s.getAttribute("href"))).filter(Boolean),_e=N(".nav"),Xe=N("#scrollProgress"),ft=new IntersectionObserver(s=>s.forEach(t=>t.target.classList.toggle("is-offscreen",!t.isIntersecting)),{rootMargin:"0px"});Q("main>section,.ticker,.footer-sponsors").forEach(s=>ft.observe(s));const mt=new IntersectionObserver(s=>s.forEach(t=>{t.isIntersecting&&Qe.forEach(n=>n.classList.toggle("active",n.getAttribute("href")==="#"+t.target.id))}),{rootMargin:"-40% 0px -55% 0px"});ut.forEach(s=>mt.observe(s));let Ke=!1,Ye=0;const Ue=()=>{Ye=document.documentElement.scrollHeight-innerHeight};Ue(),"ResizeObserver"in window?new ResizeObserver(Ue).observe(document.body):addEventListener("load",Ue),addEventListener("resize",X(Ue,150));function Ze(){Ke||(Ke=!0,requestAnimationFrame(()=>{Ke=!1,Xe&&(Xe.style.transform=`scaleX(${Ye>0?Math.min(1,scrollY/Ye):0})`),_e&&_e.classList.toggle("scrolled",scrollY>40)}))}addEventListener("scroll",Ze,{passive:!0}),Ze(),He&&(Q(".team-card,.contact-card,.feature,.strip-card,.intro-stat-card,.quiz-panel,.guest-card,.guest-chief").forEach(s=>{let t=!1,n=0,a=0;s.addEventListener("pointerenter",()=>s.classList.add("is-tilting")),s.addEventListener("pointermove",f=>{n=f.clientX,a=f.clientY,!t&&(t=!0,requestAnimationFrame(()=>{t=!1;const u=s.getBoundingClientRect(),l=(n-u.left)/u.width-.5,c=(a-u.top)/u.height-.5;s.style.setProperty("--sx",l*100+50+"%"),s.style.setProperty("--sy",c*100+50+"%"),s.style.transform=`perspective(900px) rotateY(${l*6}deg) rotateX(${-c*5}deg) translateY(-6px)`}))},{passive:!0}),s.addEventListener("pointerleave",()=>{s.classList.remove("is-tilting"),s.style.transform=""})}),Q(".btn,.nav-cta").forEach(s=>{let t=null;s.addEventListener("pointerenter",()=>{t=s.getBoundingClientRect()}),s.addEventListener("pointermove",n=>{t||(t=s.getBoundingClientRect()),s.style.transform=`translate(${(n.clientX-t.left-t.width/2)*.14}px,${(n.clientY-t.top-t.height/2)*.2}px)`},{passive:!0}),s.addEventListener("pointerleave",()=>{t=null,s.style.transform=""})}));let et;function tt(s){const t=N("#toast");t&&(t.textContent=s,t.classList.add("show"),clearTimeout(et),et=setTimeout(()=>t.classList.remove("show"),1200))}const Te=[{q:"Which country won the 2022 FIFA World Cup?",a:["France","Argentina","Brazil","Germany"],c:1,why:"Argentina beat France on penalties in Qatar.",img:0},{q:"Which club won its first Champions League title in 2025?",a:["Inter Milan","Arsenal","Paris Saint-Germain","Dortmund"],c:2,why:"PSG beat Inter Milan 5\u20130 in the 2025 final.",img:4},{q:"Which club won the 2019 Champions League final in Madrid?",a:["Tottenham","Liverpool","Ajax","Chelsea"],c:1,why:"Liverpool beat Tottenham 2\u20130 to win their sixth European Cup.",img:2},{q:"Which club does Lamine Yamal play for?",a:["Real Madrid","Valencia","Barcelona","Sevilla"],c:2,why:"Yamal came through La Masia and wears No. 10 at Barcelona.",img:1},{q:"Which club is famously known as \u201CThe Old Lady\u201D?",a:["Juventus","Arsenal","Barcelona","AC Milan"],c:0,why:"Juventus is nicknamed La Vecchia Signora \u2014 The Old Lady.",img:3},{q:"Who won the 2018 FIFA World Cup?",a:["Croatia","Germany","France","Spain"],c:2,why:"France defeated Croatia 4\u20132 in the 2018 final.",img:0},{q:"Which country hosted the 2014 FIFA World Cup?",a:["South Africa","Brazil","Russia","Germany"],c:1,why:"Brazil hosted the 2014 tournament.",img:4}];let Fe=0,De=0,Be=!1;const at=N("#quizCount"),st=N("#quizScore"),nt=N("#quizProgress"),it=N("#quizQuestion"),Ge=N("#quizOptions"),Ie=N("#quizFeedback"),$e=N("#quizNext"),ke=Q("#quizStage img");let We=0,rt=!1;function ot(s){if(!ke.length)return;ke[We].classList.remove("on"),We=(s%ke.length+ke.length)%ke.length;const t=ke[We];t.offsetWidth,t.classList.add("on")}if(ke.length&&!fe){const s=N("#quiz");s&&new IntersectionObserver(t=>{rt=t[0].isIntersecting}).observe(s),setInterval(()=>{rt&&!document.hidden&&ot(We+1)},6e3)}function ze(){Be=!1;const s=Te[Fe];at.textContent=`QUESTION ${String(Fe+1).padStart(2,"0")} / ${String(Te.length).padStart(2,"0")}`,st.textContent=`SCORE ${De}`,nt.style.width=`${Fe/Te.length*100}%`,it.textContent=s.q,Ie.textContent="",$e.disabled=!0,$e.textContent=Fe===Te.length-1?"SEE MY SCORE \u2192":"NEXT QUESTION \u2192",Ge.innerHTML="",ot(s.img),s.a.forEach((t,n)=>{const a=document.createElement("button");a.type="button",a.className="quiz-option",a.style.setProperty("--i",n),a.textContent=String.fromCharCode(65+n)+".  "+t,a.addEventListener("click",f=>ht(n,f)),Ge.appendChild(a)})}function ht(s,t){if(Be)return;Be=!0;const n=Te[Fe];if([...Ge.children].forEach((a,f)=>{a.disabled=!0,f===n.c&&a.classList.add("correct"),f===s&&s!==n.c&&a.classList.add("wrong")}),s===n.c){De++,Ie.textContent="\u2713 CORRECT! "+n.why,Ie.style.color="var(--good)",tt("GOAL! \u26BD");const a=t.currentTarget.getBoundingClientRect();je(a.left+a.width/2,a.top,60)}else Ie.textContent="\u2715 NOT QUITE. "+n.why,Ie.style.color="#e0314f";st.textContent=`SCORE ${De}`,$e.disabled=!1}$e.addEventListener("click",()=>{if(!(!Be&&!$e.dataset.done)){if($e.dataset.done){Fe=0,De=0,delete $e.dataset.done,ze();return}if(Fe<Te.length-1)Fe++,ze();else{nt.style.width="100%",at.textContent="CHALLENGE COMPLETE",it.textContent=`YOU SCORED ${De} / ${Te.length}`,Ge.innerHTML="";const s=De/Te.length;Ie.textContent=s===1?"PERFECT SCORE! YOU ARE A TRUE FOOTBALL CHAMPION. \u{1F3C6}":s>=.6?"GREAT FOOTBALL KNOWLEDGE! KEEP IT UP. \u26BD":"GOOD TRY! COME BACK STRONGER. \u{1F4AA}",Ie.style.color="var(--ink2)",$e.textContent="PLAY AGAIN \u21BB",$e.dataset.done=1,$e.disabled=!1,s>=.6&&(je(innerWidth*.3,innerHeight*.7,140),setTimeout(()=>je(innerWidth*.7,innerHeight*.7,140),250))}}}),ze(),Q(".btn:not(.quiz-next)").forEach(s=>s.addEventListener("click",t=>{s.getAttribute("href")?.startsWith("#")||(tt("LET THE GAME BEGIN! \u26BD"),je(t.clientX,t.clientY,50))})),(function(){const t=Q(".team-card"),n=Q(".organiser-card"),a=N("#teamProfileModal"),f=N("#organiserProfileModal");if(!a||!f)return;const u=t.map(S=>{const q=S.querySelector(".team-emblem img");return{name:S.querySelector("h3")?.textContent.trim()||"LFCL TEAM",crest:q?.getAttribute("src")||"",crestAlt:q?.getAttribute("alt")||"Team crest",crestFb:q?.dataset.fb||"",owners:[...S.querySelectorAll(".owner-person")].map(L=>({name:L.querySelector("span")?.textContent.trim()||L.querySelector("img")?.alt||"Team owner",photo:L.querySelector("img")?.getAttribute("src")||""}))}}),l=n.map(S=>({name:S.querySelector("h3")?.textContent.trim()||"Tournament organiser",photo:S.querySelector(".organiser-photo")?.getAttribute("src")||"",phone:S.querySelector("b")?.textContent.trim()||"",href:S.getAttribute("href")||"#"}));let c=null,v=0,C=null,b=0,A=0;const g={team:a,organiser:f},F=S=>S.split(/\s+/).filter(Boolean).slice(0,2).map(q=>Array.from(q)[0]).join("").toUpperCase()||"LF";function p(S,q,L){S.innerHTML="";const K=()=>{const U=document.createElement("div");return U.className="profile-initials",U.textContent=F(L),U};if(!q){S.append(K());return}const Z=document.createElement("img");Z.src=q,Z.alt=L,Z.decoding="async",Z.addEventListener("error",()=>Z.replaceWith(K()),{once:!0}),S.append(Z)}function G(){const S=u[v];if(!S)return;N("#teamModalName").textContent=S.name,a.querySelector(".profile-count").textContent=`${String(v+1).padStart(2,"0")} / ${String(u.length).padStart(2,"0")}`;const q=N("#teamModalCrest");q.onerror=()=>{if(S.crestFb&&q.getAttribute("src")!==S.crestFb){q.src=S.crestFb;return}q.onerror=null;const K=document.createElement("div");K.className="profile-initials",K.textContent=F(S.name),q.parentElement.replaceChildren(K)},q.src=S.crest,q.alt=S.crestAlt;const L=N("#teamModalPeople");L.innerHTML="",S.owners.forEach((K,Z)=>{const U=document.createElement("div");U.className="profile-person",U.style.animationDelay=`${Z*90}ms`;const he=document.createElement("div");he.className="profile-person-photo",p(he,K.photo,K.name);const de=document.createElement("div");de.className="profile-person-name",de.textContent=K.name,U.append(he,de),L.append(U)}),a.querySelectorAll(".profile-arrow").forEach(K=>K.hidden=u.length<2)}function k(){const S=l[v];if(!S)return;N("#organiserModalName").textContent=S.name,f.querySelector(".profile-count").textContent=`${String(v+1).padStart(2,"0")} / ${String(l.length).padStart(2,"0")}`,p(N("#organiserModalPhoto"),S.photo,S.name);const q=N("#organiserModalCall");q.href=/^tel:\+?[\d\s()-]{6,20}$/.test(String(S.href||""))?S.href:"#",q.textContent=`CALL ${S.phone||"ORGANISER"} `;{const L=document.createElement("span");L.textContent="\u2197",q.append(L)}f.querySelectorAll(".profile-arrow").forEach(L=>L.hidden=l.length<2)}function V(S,q){c&&ie(!0),C=document.activeElement,c=S,v=q,(S==="team"?G:k)();const L=g[S];L.classList.add("is-open"),L.setAttribute("aria-hidden","false"),te.add(),requestAnimationFrame(()=>L.querySelector(".profile-dialog")?.focus())}function ie(S){if(!c)return;const q=g[c];q.classList.remove("is-open"),q.setAttribute("aria-hidden","true"),c=null,te.remove(),!S&&C?.focus&&C.focus()}function z(S){if(!c)return;const q=c==="team"?u.length:l.length;q<2||(v=(v+S+q)%q,(c==="team"?G:k)())}t.forEach((S,q)=>{S.setAttribute("tabindex","0"),S.setAttribute("role","button"),S.setAttribute("aria-haspopup","dialog"),S.setAttribute("aria-label",`Open ${u[q]?.name||"team"} profile`),S.addEventListener("click",L=>{L.target.closest(".owner-person img")||V("team",q)}),S.addEventListener("keydown",L=>{L.target===S&&(L.key==="Enter"||L.key===" ")&&(L.preventDefault(),V("team",q))})}),n.forEach((S,q)=>{S.setAttribute("aria-haspopup","dialog"),S.addEventListener("click",L=>{L.preventDefault(),!L.target.closest(".organiser-photo")&&V("organiser",q)})}),Object.entries(g).forEach(([S,q])=>{q.querySelector(".profile-close").addEventListener("click",()=>ie()),q.querySelector(".profile-prev").addEventListener("click",()=>z(-1)),q.querySelector(".profile-next").addEventListener("click",()=>z(1)),q.addEventListener("click",L=>{L.target===q&&ie()}),q.addEventListener("touchstart",L=>{c===S&&(b=L.changedTouches[0].clientX,A=L.changedTouches[0].clientY)},{passive:!0}),q.addEventListener("touchend",L=>{if(c!==S)return;const K=L.changedTouches[0].clientX-b,Z=L.changedTouches[0].clientY-A;Math.abs(K)>55&&Math.abs(K)>Math.abs(Z)*1.25&&z(K<0?1:-1)},{passive:!0})}),document.addEventListener("keydown",S=>{if(c){if(S.key==="Escape")S.preventDefault(),ie();else if(S.key==="ArrowRight")S.preventDefault(),z(1);else if(S.key==="ArrowLeft")S.preventDefault(),z(-1);else if(S.key==="Tab"){const q=Q("button:not([hidden]),a[href]",g[c]).filter(U=>U.offsetParent!==null);if(!q.length)return;const L=q[0],K=q[q.length-1],Z=g[c].querySelector(".profile-dialog");S.shiftKey&&(document.activeElement===L||document.activeElement===Z)?(S.preventDefault(),K.focus()):!S.shiftKey&&document.activeElement===K&&(S.preventDefault(),L.focus())}}})})(),(function(){const t=N("#portraitLightbox"),n=N("#portraitLightboxImage"),a=N("#portraitLightboxName");if(!t||!n||!a)return;let f=null;function u(c,v,C){c&&(f=C||document.activeElement,n.src=c,n.alt=v||"Enlarged profile photograph",a.textContent=v||"LFCL PROFILE",t.classList.add("is-open"),t.setAttribute("aria-hidden","false"),te.add(),t.querySelector("button").focus())}function l(){t.classList.contains("is-open")&&(t.classList.remove("is-open"),t.setAttribute("aria-hidden","true"),te.remove(),n.removeAttribute("src"),f&&f.focus&&document.contains(f)&&f.focus())}document.addEventListener("click",c=>{const v=c.target.closest(".owner-person img, .organiser-photo, .profile-person-photo img, #organiserModalPhoto img");if(!v)return;const C=v.closest(".owner-person")?.querySelector("span")?.textContent||v.closest(".profile-person")?.querySelector(".profile-person-name")?.textContent||v.closest(".organiser-card")?.querySelector("h3")?.textContent||N("#organiserModalName")?.textContent||v.alt;u(v.currentSrc||v.src,C,v.parentElement)}),t.querySelector(".portrait-lightbox-close").addEventListener("click",l),t.addEventListener("click",c=>{c.target===t&&l()}),document.addEventListener("keydown",c=>{t.classList.contains("is-open")&&c.key==="Escape"&&(c.preventDefault(),c.stopImmediatePropagation(),l())},!0)})(),(function(){const t=N("#auctionCount");if(!t)return;const n=new Date("2026-11-25T18:30:00+05:30"),a={};t.querySelectorAll("b[data-u]").forEach(c=>a[c.dataset.u]=c);const f=c=>String(c).padStart(2,"0");let u=0;function l(){const c=n-new Date;if(c<=0){const C=new Date-n;if(t.classList.add("is-live"),C<6*36e5)t.innerHTML='<span class="live-badge">\u25CF AUCTION LIVE NOW</span>';else{const b=t.closest(".auction-banner");if(b){b.classList.add("is-done");const A=(g,F)=>{const p=b.querySelector(g);p&&(p.innerHTML=F)};A(".auction-icon","\u2705"),A("small","PLAYER AUCTION \xB7 SEASON 01"),A("h3","AUCTION <b>COMPLETED</b>"),A("p","The hammer fell on 25 November at 6:30 PM. All eight franchises have locked in their squads \u2014 now the football begins.")}t.innerHTML='<span class="ab-chip"><i>\u2713</i>8 FRANCHISES</span><span class="ab-chip"><i>\u2713</i>SQUADS LOCKED</span><span class="ab-chip"><i>\u{1F501}</i>TRANSFER WINDOW \xB7 21 DEC</span>'}clearInterval(u);return}const v=Math.floor(c/1e3);a.d.textContent=f(Math.floor(v/86400)),a.h.textContent=f(Math.floor(v%86400/3600)),a.m.textContent=f(Math.floor(v%3600/60)),a.s.textContent=f(v%60)}u=setInterval(l,1e3),l()})(),(function(){const t=N("#turfShow");if(!t)return;const n=Q("#turfShow .turf-slide"),a=Q("#turfShow .turf-dot"),f=N("#turfShow .turf-progress i");let u=0,l=0,c=!1;const v=()=>{t.classList.add("restart"),t.offsetWidth,t.classList.remove("restart")};function C(g){if(g=(g+n.length)%n.length,g===u||c)return;c=!0;const F=n[u],p=n[g];F.classList.remove("on"),F.classList.add("leaving"),p.classList.remove("leaving"),p.offsetWidth,p.classList.add("on"),a.forEach((G,k)=>G.classList.toggle("on",k===g)),u=g,v(),setTimeout(()=>{F.classList.remove("leaving"),c=!1},1100)}a.forEach((g,F)=>g.addEventListener("click",()=>{C(F),fe&&(clearInterval(l),l=setInterval(()=>C(u+1),5e3))})),fe?l=setInterval(()=>C(u+1),5e3):f&&f.addEventListener("animationend",g=>{g.animationName==="turfProg"&&C(u+1)});let b=0,A=0;t.addEventListener("touchstart",g=>{b=g.changedTouches[0].clientX,A=g.changedTouches[0].clientY},{passive:!0}),t.addEventListener("touchend",g=>{const F=g.changedTouches[0].clientX-b,p=g.changedTouches[0].clientY-A;Math.abs(F)>45&&Math.abs(F)>Math.abs(p)*1.3&&C(u+(F<0?1:-1))},{passive:!0})})(),(function(){const t=N("#fixturesToggle"),n=N("#fixturesPanel"),a=N("#fixtureTabs"),f=N("#fixtureList"),u=N("#fixtureRoundHeading");if(!t||!n||!a||!f||!u)return;const l={};Q(".team-card").forEach(i=>{const o=i.querySelector("h3")?.textContent.trim().toLocaleLowerCase(),w=i.querySelector(".team-emblem img");if(!o||!w)return;const $={logo:w.getAttribute("src")||"",fallback:w.dataset.fb||"",alt:w.alt||`${o} crest`};o.includes("borussia dortmund")?l["Borussia Dortmund"]=$:o.includes("juventus")?l.Juventus=$:o.includes("arsenal")?l.Arsenal=$:o.includes("real madrid")?l["Real Madrid"]=$:o.includes("manchester united")?l["Man United"]=$:o.includes("barcelona")?l["FC Barcelona"]=$:o.includes("ac milan")?l["AC Milan"]=$:o.includes("paris saint-germain")&&(l["Paris Saint-Germain"]=$)});const c=window.LFCL&&window.LFCL.rounds&&window.LFCL.rounds.length===7?window.LFCL.rounds:[["Borussia Dortmund|Juventus","Arsenal|Real Madrid","Man United|FC Barcelona","AC Milan|Paris Saint-Germain"],["FC Barcelona|Juventus","Borussia Dortmund|Real Madrid","Paris Saint-Germain|Arsenal","AC Milan|Man United"],["Borussia Dortmund|Man United","Arsenal|AC Milan","Juventus|FC Barcelona","Real Madrid|Paris Saint-Germain"],["Borussia Dortmund|AC Milan","Man United|Paris Saint-Germain","Arsenal|FC Barcelona","Juventus|Real Madrid"],["Borussia Dortmund|Paris Saint-Germain","AC Milan|FC Barcelona","Man United|Real Madrid","Juventus|Arsenal"],["Borussia Dortmund|FC Barcelona","Paris Saint-Germain|Juventus","AC Milan|Real Madrid","Man United|Arsenal"],["Real Madrid|AC Milan","Juventus|Man United","Borussia Dortmund|Arsenal","FC Barcelona|Paris Saint-Germain"]],v=[{name:"QUALIFIER 1",a:"1st Place",b:"2nd Place",note:"Winner advances directly to Final \xB7 Loser moves to Qualifier 2",n:29},{name:"ELIMINATOR",a:"3rd Place",b:"4th Place",note:"Winner advances to Qualifier 2 \xB7 Loser is eliminated",n:30},{name:"QUALIFIER 2",a:"Loser of Match 29",b:"Winner of Match 30",note:"Winner advances to Final \xB7 Loser is eliminated",n:31},{name:"GRAND FINAL",a:"Winner of Match 29",b:"Winner of Match 31",note:"The winner is crowned LFCL champion",n:32}],C=c.map((i,o)=>({label:"ROUND "+(o+1),title:"GROUP STAGE \xB7 ROUND "+(o+1),matches:i.map((w,$)=>{const[h,x]=w.split("|");return{a:h,b:x,n:o*4+$+1}})}));C.push({label:"POINTS TABLE",title:"POINTS TABLE",table:!0}),C.push({label:"PLAYOFFS",title:"PLAYOFF & KNOCKOUT STAGE",matches:v,playoff:!0});const b=i=>String(i??"").replace(/[&<>"']/g,o=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[o]),A={"Borussia Dortmund":"253,225,0",Juventus:"215,218,228",Arsenal:"239,43,45","Real Madrid":"120,165,255","Man United":"224,48,30","FC Barcelona":"190,30,100","AC Milan":"214,18,46","Paris Saint-Germain":"45,100,235"},g=i=>(i=String(i).toUpperCase(),i.includes("MILAN")?"milan":i.includes("ARSENAL")?"arsenal":i.includes("PARIS")||i.includes("PSG")?"psg":i.includes("MANCHESTER")||i.includes("UNITED")?"united":i.includes("BARCELONA")||i.includes("BARCA")?"barca":i.includes("JUVENTUS")?"juve":i.includes("DORTMUND")||i.includes("BORUSSIA")?"dortmund":i.includes("MADRID")?"madrid":"");let F=null;const p=i=>{F||(F={},Q(".team-card").forEach(w=>{const $=g((N("h3",w)||{}).textContent||""),h=Q(".owner-person span",w).map(x=>x.textContent.trim()).filter(Boolean);$&&h.length&&(F[$]=h.join(" & "))}));const o=F[g(i)];return o?`<small class="fixture-owner">Owned by ${b(o)}</small>`:""};function G(i,o){const w=l[i];return w?`<div class="fixture-team ${o}"><img src="${b(w.logo)}"${w.fallback?` data-fb="${b(w.fallback)}"`:""} alt="${b(i)} logo" loading="lazy" decoding="async"><span><b>${b(i)}</b>${p(i)}</span></div>`:`<div class="fixture-team ${o}"><span class="fixture-placeholder-crest" aria-hidden="true">\u{1F3C6}</span><span><b>${b(i)}</b></span></div>`}function k(i,o){const w=l[i];return w?`<i class="fm-bg ${o}" aria-hidden="true"><img src="${b(w.logo)}"${w.fallback?` data-fb="${b(w.fallback)}"`:""} alt="" loading="lazy" decoding="async"></i>`:""}let V=0;const ie=i=>{let o=i.match(/^(\d)(?:st|nd|rd|th)/);return o?`<i class="po-seed s${o[1]}">${o[1]}</i>`:(o=i.match(/^(Winner|Loser) of Match (\d+)/),o?`<i class="po-seed ${o[1]==="Winner"?"sw":"sl"}">${o[1][0]}${o[2]}</i>`:'<i class="po-seed">\u2022</i>')},z={"1st Place":"League leaders","2nd Place":"Runners-up","3rd Place":"Third place","4th Place":"Fourth place"},S=["1st","2nd","3rd","4th"],q=(i,o="po-crest")=>{const w=l[i];return w?`<img class="${o}" src="${b(w.logo)}"${w.fallback?` data-fb="${b(w.fallback)}"`:""} alt="${b(i)} logo" loading="lazy" decoding="async">`:""};function L(){const i=W(),o=i.played>0?i.rows.slice(0,4):null,w=M=>{const e=window.LFCL&&window.LFCL.match(M);return e&&e.played?{hg:e.hg,ag:e.ag,hp:e.hp,ap:e.ap}:{}},$=(M,e,r)=>{const d=w(M),E={n:M,a:e||null,b:r||null,played:!1,side:null,win:null,lose:null};return!e||!r||!Ee(d.hg)||!Ee(d.ag)||(E.played=!0,E.ga=+d.hg,E.gb=+d.ag,E.ga!==E.gb?E.side=E.ga>E.gb?"a":"b":Ee(d.hp)&&Ee(d.ap)&&+d.hp!=+d.ap&&(E.pa=+d.hp,E.pb=+d.ap,E.side=E.pa>E.pb?"a":"b"),E.side&&(E.win=E.side==="a"?e:r,E.lose=E.side==="a"?r:e)),E},h=$(29,o&&o[0].name,o&&o[1].name),x=$(30,o&&o[2].name,o&&o[3].name),B=$(31,h.lose,x.win),R=$(32,h.win,B.win);return{top:o,played:i.played,m:{29:h,30:x,31:B,32:R},champion:R.win}}function K(i,o,w,$){const h=o[w],x=w==="a",B=o.side&&o.side===w,R=o.side&&!B;if(!h)return`<div class="po-slot">${ie(i)}<span><b>${b(i)}</b>${z[i]?`<small>${z[i]}</small>`:""}</span></div>`;const M=z[i]?parseInt(i,10)-1:-1,e=M>=0&&$?$[M]:null,r=e?`${S[M]} \xB7 ${e.pts} PTS \xB7 GD ${Se(e.gd)}`:b(i),d=M>=0?`<i class="po-rk s${M+1}">${M+1}</i>`:`<i class="po-rk sw">${b((i.match(/^(Winner|Loser) of Match (\d+)/)||[])[1]?i[0]+i.match(/(\d+)$/)[1]:"\u2022")}</i>`,E=o.played?`<em class="po-goal${B?" w":""}">${x?o.ga:o.gb}${o.pa!=null?`<sup>${x?o.pa:o.pb}</sup>`:""}</em>`:"";return`<div class="po-slot has-team${B?" is-win":""}${R?" is-lose":""}"><span class="po-cw">${q(h)}${d}</span><span class="po-tx"><b>${b(h)}</b><small>${r}</small></span>${E}</div>`}const Z=(i,o,w,$,h,x,B,R)=>`<div class="po-node po-${o}"><article class="po-card${h||""}${x.played?" is-played":""}"><div class="po-head"><div><small class="po-stage">${w}</small><h4>${b(i.name)}</h4></div><span class="po-no">${x.played?"<u>FT</u>":""}M${i.n}</span></div>${K(B[0],x,"a",R)}<div class="po-vs"><em></em>VS<em></em></div>${K(B[1],x,"b",R)}${x.played&&x.win?`<div class="po-adv">\u25B2 ${b(x.win)} ${x.pa!=null?`win ${x.pa}\u2013${x.pb} on penalties`:"advance"}</div>`:x.played?'<div class="po-adv tie">Level \u2014 add penalties to decide</div>':""}<div class="po-chips">${$}</div></article></div>`;function U(){const[i,o,w,$]=v,h=L(),x=h.top,B=[0,1,2,3].map(_=>{const J=x&&x[_];return`<li class="po-seedchip${J?" has-team":""}"><i class="po-seed s${_+1}">${_+1}</i>${J?q(J.name):""}<span><b>${J?b(J.name):S[_]}</b><small>${J?`${J.pts} PTS \xB7 GD ${Se(J.gd)}`:z[S[_]+" Place"]}</small></span></li>`}).join(""),R=x?h.played<se?`live standings \xB7 ${h.played}/${se} played`:"final league standings":"after the 28 league matches",M=h.champion,e=h.m,d='<div class="po-trophy-wrap" role="img" aria-label="LFCL Champions League trophy"><i class="po-halo"></i><span class="po-trophy-img"><img src="assets/trophy.webp" width="749" height="1419" alt="" loading="lazy" decoding="async"><i class="po-shine"></i></span><i class="po-sp s1"></i><i class="po-sp s2"></i><i class="po-sp s3"></i><i class="po-sp s4"></i><i class="po-sp s5"></i><i class="po-sp s6"></i></div>',E=Array.from({length:16},(_,J)=>`<i class="po-cf c${J%4}" style="--x:${(6+J*5.8)%100}%;--d:${(J*.17).toFixed(2)}s"></i>`).join(""),O=M?`<div class="po-node po-champ has-champ"><div class="po-champ-in"><div class="po-rays" aria-hidden="true"></div>${d}${q(M,"po-champ-crest")}<b>${b(M)}</b><small>LFCL SEASON 01 CHAMPIONS</small><div class="po-confetti" aria-hidden="true">${E}</div></div></div>`:`<div class="po-node po-champ"><div class="po-champ-in"><div class="po-rays" aria-hidden="true"></div>${d}<b>LFCL CHAMPION</b><small>SEASON 01</small></div></div>`;return`<div class="po">
-<div class="po-seeds"><div class="po-seeds-lead"><b>TOP 4 ADVANCE</b><small>${R}</small></div><ol class="po-seedlist">${B}</ol></div>
+`;
+let fxWorker = null;
+const canOffscreen = typeof OffscreenCanvas !== 'undefined' && typeof Worker !== 'undefined' && typeof Blob !== 'undefined' &&
+  'transferControlToOffscreen' in HTMLCanvasElement.prototype;
+function initFx(cv, id) {
+  if (reduce || matchMedia('(max-width:900px)').matches) return;
+  if (!canOffscreen) return initFxMain(cv);
+  const host = cv.parentElement, send = m => fxWorker.postMessage(Object.assign({ id }, m));
+  const dims = () => { const r = host.getBoundingClientRect(); return { W: r.width, H: r.height }; };
+  try {
+    if (!fxWorker) fxWorker = new Worker(URL.createObjectURL(new Blob([FX_WORKER_SRC], { type: 'text/javascript' })));
+    const off = cv.transferControlToOffscreen();
+    fxWorker.postMessage(Object.assign({ id, t: 'init', canvas: off }, dims()), [off]);
+  } catch (err) { return initFxMain(cv); }
+  new IntersectionObserver(es => send({ t: 'vis', v: es[0].isIntersecting })).observe(host);
+  addEventListener('resize', debounce(() => send(Object.assign({ t: 'size' }, dims())), 200));
+  if (finePointer) {
+    host.addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); send({ t: 'mouse', x: e.clientX - r.left, y: e.clientY - r.top }); }, { passive: true });
+    host.addEventListener('pointerleave', () => send({ t: 'mouse', x: -999, y: -999 }));
+  }
+}
+$$('canvas.fx').forEach(initFx);
+
+/* ---------- confetti cannon (canvas is only displayed while confetti is flying) ---------- */
+const confetti = (function () {
+  const cv = $('#confetti'); if (!cv) return () => {};
+  const ctx = cv.getContext('2d'); let bits = [], run = false;
+  const fit = () => { cv.width = innerWidth; cv.height = innerHeight; };
+  fit(); addEventListener('resize', debounce(fit, 200)); cv.style.display = 'none';
+  function loop() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    bits = bits.filter(b => b.y < cv.height + 30 && b.life > 0);
+    for (const b of bits) {
+      b.vy += .14; b.vx *= .992; b.x += b.vx; b.y += b.vy; b.rot += b.vr; b.life--;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rot); ctx.fillStyle = b.c; ctx.globalAlpha = Math.min(1, b.life / 40);
+      if (b.round) { ctx.beginPath(); ctx.arc(0, 0, b.s / 2, 0, 6.28); ctx.fill(); } else ctx.fillRect(-b.s, -b.s / 2, b.s * 2, b.s);
+      ctx.restore();
+    }
+    if (bits.length) requestAnimationFrame(loop);
+    else { run = false; ctx.clearRect(0, 0, cv.width, cv.height); cv.style.display = 'none'; }
+  }
+  return function (x = innerWidth / 2, y = innerHeight * .6, n = 110) {
+    if (reduce) return;
+    for (let i = 0; i < n; i++) {
+      const a = rand(-Math.PI * .95, -Math.PI * .05), sp = rand(5, 15);
+      bits.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, s: rand(4, 9), c: PALETTE[Math.floor(rand(0, PALETTE.length))], rot: rand(0, 6), vr: rand(-.3, .3), life: rand(90, 170), round: Math.random() < .3 });
+    }
+    if (!run) { run = true; cv.style.display = 'block'; requestAnimationFrame(loop); }
+  };
+})();
+
+/* ---------- scroll state: progress bar, nav style, active link (single rAF, no layout reads) ---------- */
+const navLinks = $$('.nav-links a[href^="#"]');
+const secs = navLinks.map(a => $(a.getAttribute('href'))).filter(Boolean);
+const navEl = $('.nav'), progress = $('#scrollProgress');
+
+/* pause infinite CSS animations in sections that are off-screen (CSS does the pausing via .is-offscreen) */
+const animIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-offscreen', !e.isIntersecting)), { rootMargin: '0px' });
+$$('main>section,.ticker,.footer-sponsors').forEach(el => animIO.observe(el)); // pause animations of everything not actually on screen
+
+const navIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(sec => navIO.observe(sec));
+
+let ticking = false, maxScroll = 0;
+const measure = () => { maxScroll = document.documentElement.scrollHeight - innerHeight; };
+measure();
+// page height changes while lazy images load / panels open — observe instead of measuring on every scroll
+if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body); else addEventListener('load', measure);
+addEventListener('resize', debounce(measure, 150));
+function onScroll() {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    if (progress) progress.style.transform = `scaleX(${maxScroll > 0 ? Math.min(1, scrollY / maxScroll) : 0})`;
+    if (navEl) navEl.classList.toggle('scrolled', scrollY > 40);
+  });
+}
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* ---------- 3D tilt (desktop pointers only) + magnetic buttons ---------- */
+if (fine) {
+  $$('.team-card,.contact-card,.feature,.strip-card,.intro-stat-card,.quiz-panel,.guest-card,.guest-chief').forEach(card => {
+    let q = false, ex = 0, ey = 0;
+    card.addEventListener('pointerenter', () => card.classList.add('is-tilting'));
+    card.addEventListener('pointermove', e => {
+      ex = e.clientX; ey = e.clientY; if (q) return; q = true;
+      requestAnimationFrame(() => {
+        q = false;
+        const r = card.getBoundingClientRect();                  // read first, then write (one layout per frame)
+        const x = (ex - r.left) / r.width - .5, y = (ey - r.top) / r.height - .5;
+        card.style.setProperty('--sx', (x * 100 + 50) + '%'); card.style.setProperty('--sy', (y * 100 + 50) + '%');
+        card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 5}deg) translateY(-6px)`;
+      });
+    }, { passive: true });
+    card.addEventListener('pointerleave', () => { card.classList.remove('is-tilting'); card.style.transform = ''; });
+  });
+  $$('.btn,.nav-cta').forEach(b => {
+    let r = null;
+    b.addEventListener('pointerenter', () => { r = b.getBoundingClientRect(); });
+    b.addEventListener('pointermove', e => { if (!r) r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .14}px,${(e.clientY - r.top - r.height / 2) * .2}px)`; }, { passive: true });
+    b.addEventListener('pointerleave', () => { r = null; b.style.transform = ''; });
+  });
+}
+
+/* ---------- toast ---------- */
+let toastTimer;
+function showToast(msg) {
+  const t = $('#toast'); if (!t) return;
+  t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1200);
+}
+
+/* ---------- quiz ---------- */
+const questions = [
+  { q: 'Which country won the 2022 FIFA World Cup?', a: ['France', 'Argentina', 'Brazil', 'Germany'], c: 1, why: 'Argentina beat France on penalties in Qatar.', img: 0 },
+  { q: 'Which club won its first Champions League title in 2025?', a: ['Inter Milan', 'Arsenal', 'Paris Saint-Germain', 'Dortmund'], c: 2, why: 'PSG beat Inter Milan 5–0 in the 2025 final.', img: 4 },
+  { q: 'Which club won the 2019 Champions League final in Madrid?', a: ['Tottenham', 'Liverpool', 'Ajax', 'Chelsea'], c: 1, why: 'Liverpool beat Tottenham 2–0 to win their sixth European Cup.', img: 2 },
+  { q: 'Which club does Lamine Yamal play for?', a: ['Real Madrid', 'Valencia', 'Barcelona', 'Sevilla'], c: 2, why: 'Yamal came through La Masia and wears No. 10 at Barcelona.', img: 1 },
+  { q: 'Which club is famously known as “The Old Lady”?', a: ['Juventus', 'Arsenal', 'Barcelona', 'AC Milan'], c: 0, why: 'Juventus is nicknamed La Vecchia Signora — The Old Lady.', img: 3 },
+  { q: 'Who won the 2018 FIFA World Cup?', a: ['Croatia', 'Germany', 'France', 'Spain'], c: 2, why: 'France defeated Croatia 4–2 in the 2018 final.', img: 0 },
+  { q: 'Which country hosted the 2014 FIFA World Cup?', a: ['South Africa', 'Brazil', 'Russia', 'Germany'], c: 1, why: 'Brazil hosted the 2014 tournament.', img: 4 }
+];
+let qi = 0, score = 0, answered = false;
+const count = $('#quizCount'), scoreEl = $('#quizScore'), bar = $('#quizProgress'), question = $('#quizQuestion'),
+  options = $('#quizOptions'), feedback = $('#quizFeedback'), next = $('#quizNext');
+const stageImgs = $$('#quizStage img'); let stageIdx = 0, quizVisible = false;
+function showStage(i) {
+  if (!stageImgs.length) return;
+  stageImgs[stageIdx].classList.remove('on');
+  stageIdx = ((i % stageImgs.length) + stageImgs.length) % stageImgs.length;
+  const el = stageImgs[stageIdx]; void el.offsetWidth; el.classList.add('on');
+}
+if (stageImgs.length && !reduce) {
+  const quizSec = $('#quiz');
+  if (quizSec) new IntersectionObserver(es => { quizVisible = es[0].isIntersecting; }).observe(quizSec);
+  setInterval(() => { if (quizVisible && !document.hidden) showStage(stageIdx + 1); }, 6000);
+}
+function renderQuestion() {
+  answered = false; const q = questions[qi];
+  count.textContent = `QUESTION ${String(qi + 1).padStart(2, '0')} / ${String(questions.length).padStart(2, '0')}`;
+  scoreEl.textContent = `SCORE ${score}`;
+  bar.style.width = `${qi / questions.length * 100}%`; question.textContent = q.q; feedback.textContent = ''; next.disabled = true;
+  next.textContent = qi === questions.length - 1 ? 'SEE MY SCORE →' : 'NEXT QUESTION →';
+  options.innerHTML = ''; showStage(q.img);
+  q.a.forEach((answer, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'quiz-option'; b.style.setProperty('--i', i);
+    b.textContent = String.fromCharCode(65 + i) + '.  ' + answer; b.addEventListener('click', e => choose(i, e)); options.appendChild(b);
+  });
+}
+function choose(i, e) {
+  if (answered) return; answered = true; const q = questions[qi];
+  [...options.children].forEach((b, n) => { b.disabled = true; if (n === q.c) b.classList.add('correct'); if (n === i && i !== q.c) b.classList.add('wrong'); });
+  if (i === q.c) {
+    score++; feedback.textContent = '✓ CORRECT! ' + q.why; feedback.style.color = 'var(--good)'; showToast('GOAL! ⚽');
+    const r = e.currentTarget.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top, 60);
+  } else { feedback.textContent = '✕ NOT QUITE. ' + q.why; feedback.style.color = '#e0314f'; }
+  scoreEl.textContent = `SCORE ${score}`; next.disabled = false;
+}
+next.addEventListener('click', () => {
+  if (!answered && !next.dataset.done) return;
+  if (next.dataset.done) { qi = 0; score = 0; delete next.dataset.done; renderQuestion(); return; }
+  if (qi < questions.length - 1) { qi++; renderQuestion(); }
+  else {
+    bar.style.width = '100%'; count.textContent = 'CHALLENGE COMPLETE'; question.textContent = `YOU SCORED ${score} / ${questions.length}`; options.innerHTML = '';
+    const pct = score / questions.length;
+    feedback.textContent = pct === 1 ? 'PERFECT SCORE! YOU ARE A TRUE FOOTBALL CHAMPION. 🏆' : pct >= .6 ? 'GREAT FOOTBALL KNOWLEDGE! KEEP IT UP. ⚽' : 'GOOD TRY! COME BACK STRONGER. 💪';
+    feedback.style.color = 'var(--ink2)'; next.textContent = 'PLAY AGAIN ↻'; next.dataset.done = 1; next.disabled = false;
+    if (pct >= .6) { confetti(innerWidth * .3, innerHeight * .7, 140); setTimeout(() => confetti(innerWidth * .7, innerHeight * .7, 140), 250); }
+  }
+});
+renderQuestion();
+
+/* ---------- CTA buttons (quiz "Next" is excluded — it already has its own feedback) ---------- */
+$$('.btn:not(.quiz-next)').forEach(btn => btn.addEventListener('click', e => {
+  if (btn.getAttribute('href')?.startsWith('#')) return;
+  showToast('LET THE GAME BEGIN! ⚽'); confetti(e.clientX, e.clientY, 50);
+}));
+
+/* ---------- team + organiser profile viewers (carousel modals) ---------- */
+(function initProfileViewers() {
+  const teamCards = $$('.team-card'), organiserCards = $$('.organiser-card');
+  const teamModal = $('#teamProfileModal'), organiserModal = $('#organiserProfileModal');
+  if (!teamModal || !organiserModal) return;
+  const teamData = teamCards.map(card => {
+    const img = card.querySelector('.team-emblem img');
+    return {
+      name: card.querySelector('h3')?.textContent.trim() || 'LFCL TEAM',
+      crest: img?.getAttribute('src') || '', crestAlt: img?.getAttribute('alt') || 'Team crest', crestFb: img?.dataset.fb || '',
+      owners: [...card.querySelectorAll('.owner-person')].map(p => ({
+        name: p.querySelector('span')?.textContent.trim() || p.querySelector('img')?.alt || 'Team owner',
+        photo: p.querySelector('img')?.getAttribute('src') || ''
+      }))
+    };
+  });
+  const organiserData = organiserCards.map(card => ({
+    name: card.querySelector('h3')?.textContent.trim() || 'Tournament organiser',
+    photo: card.querySelector('.organiser-photo')?.getAttribute('src') || '',
+    phone: card.querySelector('b')?.textContent.trim() || '',
+    href: card.getAttribute('href') || '#'
+  }));
+  let activeType = null, activeIndex = 0, lastFocus = null, touchStartX = 0, touchStartY = 0;
+  const modals = { team: teamModal, organiser: organiserModal };
+  const initials = name => name.split(/\s+/).filter(Boolean).slice(0, 2).map(part => Array.from(part)[0]).join('').toUpperCase() || 'LF';
+  function setImage(container, src, name) {
+    container.innerHTML = '';
+    const initialsEl = () => { const f = document.createElement('div'); f.className = 'profile-initials'; f.textContent = initials(name); return f; };
+    if (!src) { container.append(initialsEl()); return; }
+    const img = document.createElement('img'); img.src = src; img.alt = name; img.decoding = 'async';
+    img.addEventListener('error', () => img.replaceWith(initialsEl()), { once: true });
+    container.append(img);
+  }
+  function renderTeam() {
+    const data = teamData[activeIndex]; if (!data) return;
+    $('#teamModalName').textContent = data.name;
+    teamModal.querySelector('.profile-count').textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(teamData.length).padStart(2, '0')}`;
+    const crest = $('#teamModalCrest');
+    crest.onerror = () => {
+      if (data.crestFb && crest.getAttribute('src') !== data.crestFb) { crest.src = data.crestFb; return; }
+      crest.onerror = null; const f = document.createElement('div'); f.className = 'profile-initials'; f.textContent = initials(data.name); crest.parentElement.replaceChildren(f);
+    };
+    crest.src = data.crest; crest.alt = data.crestAlt;
+    const people = $('#teamModalPeople'); people.innerHTML = '';
+    data.owners.forEach((owner, i) => {
+      const person = document.createElement('div'); person.className = 'profile-person'; person.style.animationDelay = `${i * 90}ms`;
+      const photo = document.createElement('div'); photo.className = 'profile-person-photo'; setImage(photo, owner.photo, owner.name);
+      const name = document.createElement('div'); name.className = 'profile-person-name'; name.textContent = owner.name;
+      person.append(photo, name); people.append(person);
+    });
+    teamModal.querySelectorAll('.profile-arrow').forEach(b => b.hidden = teamData.length < 2);
+  }
+  function renderOrganiser() {
+    const data = organiserData[activeIndex]; if (!data) return;
+    $('#organiserModalName').textContent = data.name;
+    organiserModal.querySelector('.profile-count').textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(organiserData.length).padStart(2, '0')}`;
+    setImage($('#organiserModalPhoto'), data.photo, data.name);
+    const call = $('#organiserModalCall'); call.href = /^tel:\+?[\d\s()-]{6,20}$/.test(String(data.href || '')) ? data.href : '#'; call.textContent = `CALL ${data.phone || 'ORGANISER'} `; { const arrow = document.createElement('span'); arrow.textContent = '↗'; call.append(arrow); }
+    organiserModal.querySelectorAll('.profile-arrow').forEach(b => b.hidden = organiserData.length < 2);
+  }
+  function open(type, index) {
+    if (activeType) close(true);
+    lastFocus = document.activeElement; activeType = type; activeIndex = index;
+    (type === 'team' ? renderTeam : renderOrganiser)();
+    const modal = modals[type]; modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false'); scrollLock.add();
+    requestAnimationFrame(() => modal.querySelector('.profile-dialog')?.focus());
+  }
+  function close(silent) {
+    if (!activeType) return;
+    const modal = modals[activeType]; modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); activeType = null; scrollLock.remove();
+    if (!silent && lastFocus?.focus) lastFocus.focus();
+  }
+  function move(direction) {
+    if (!activeType) return;
+    const length = activeType === 'team' ? teamData.length : organiserData.length; if (length < 2) return;
+    activeIndex = (activeIndex + direction + length) % length; (activeType === 'team' ? renderTeam : renderOrganiser)();
+  }
+  teamCards.forEach((card, i) => {
+    card.setAttribute('tabindex', '0'); card.setAttribute('role', 'button'); card.setAttribute('aria-haspopup', 'dialog');
+    card.setAttribute('aria-label', `Open ${teamData[i]?.name || 'team'} profile`);
+    // a click on an owner's photo opens the photo lightbox instead of the profile
+    card.addEventListener('click', e => { if (e.target.closest('.owner-person img')) return; open('team', i); });
+    card.addEventListener('keydown', e => { if (e.target !== card) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open('team', i); } });
+  });
+  organiserCards.forEach((card, i) => {
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.addEventListener('click', e => { e.preventDefault(); if (e.target.closest('.organiser-photo')) return; open('organiser', i); });
+  });
+  Object.entries(modals).forEach(([type, modal]) => {
+    modal.querySelector('.profile-close').addEventListener('click', () => close());
+    modal.querySelector('.profile-prev').addEventListener('click', () => move(-1));
+    modal.querySelector('.profile-next').addEventListener('click', () => move(1));
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    modal.addEventListener('touchstart', e => { if (activeType !== type) return; touchStartX = e.changedTouches[0].clientX; touchStartY = e.changedTouches[0].clientY; }, { passive: true });
+    modal.addEventListener('touchend', e => {
+      if (activeType !== type) return;
+      const dx = e.changedTouches[0].clientX - touchStartX, dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.25) move(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  });
+  document.addEventListener('keydown', e => {
+    if (!activeType) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Tab') {                                   // keep keyboard focus inside the dialog
+      const f = $$('button:not([hidden]),a[href]', modals[activeType]).filter(el => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1], dlg = modals[activeType].querySelector('.profile-dialog');
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === dlg)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+
+/* ---------- full-size circular portrait lightbox ---------- */
+(function initPortraitLightbox() {
+  const layer = $('#portraitLightbox'), image = $('#portraitLightboxImage'), name = $('#portraitLightboxName');
+  if (!layer || !image || !name) return;
+  let previousFocus = null;
+  function open(src, label, trigger) {
+    if (!src) return;
+    previousFocus = trigger || document.activeElement; image.src = src; image.alt = label || 'Enlarged profile photograph'; name.textContent = label || 'LFCL PROFILE';
+    layer.classList.add('is-open'); layer.setAttribute('aria-hidden', 'false'); scrollLock.add(); layer.querySelector('button').focus();
+  }
+  function close() {
+    if (!layer.classList.contains('is-open')) return;
+    layer.classList.remove('is-open'); layer.setAttribute('aria-hidden', 'true'); scrollLock.remove(); image.removeAttribute('src');
+    if (previousFocus && previousFocus.focus && document.contains(previousFocus)) previousFocus.focus();
+  }
+  document.addEventListener('click', e => {
+    const photo = e.target.closest('.owner-person img, .organiser-photo, .profile-person-photo img, #organiserModalPhoto img');
+    if (!photo) return;
+    const label = photo.closest('.owner-person')?.querySelector('span')?.textContent || photo.closest('.profile-person')?.querySelector('.profile-person-name')?.textContent ||
+      photo.closest('.organiser-card')?.querySelector('h3')?.textContent || $('#organiserModalName')?.textContent || photo.alt;
+    open(photo.currentSrc || photo.src, label, photo.parentElement);
+  });
+  layer.querySelector('.portrait-lightbox-close').addEventListener('click', close);
+  layer.addEventListener('click', e => { if (e.target === layer) close(); });
+  document.addEventListener('keydown', e => { if (layer.classList.contains('is-open') && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); } }, true);
+})();
+
+/* ---------- auction countdown: 25 Nov 2026, 6:30 PM IST (same moment for every visitor) ---------- */
+(function auctionCountdown() {
+  const box = $('#auctionCount'); if (!box) return;
+  const target = new Date('2026-11-25T18:30:00+05:30');
+  const els = {}; box.querySelectorAll('b[data-u]').forEach(b => els[b.dataset.u] = b);
+  const pad = n => String(n).padStart(2, '0');
+  let timer = 0;
+  function tick() {
+    const diff = target - new Date();
+    if (diff <= 0) {
+      const over = new Date() - target; box.classList.add('is-live');
+      if (over < 6 * 3600e3) box.innerHTML = '<span class="live-badge">● AUCTION LIVE NOW</span>';
+      else {                                                       // auction finished: switch the whole banner to a clean "completed" state
+        const bn = box.closest('.auction-banner');
+        if (bn) {
+          bn.classList.add('is-done');
+          const set = (sel, html) => { const n = bn.querySelector(sel); if (n) n.innerHTML = html; };
+          set('.auction-icon', '✅'); set('small', 'PLAYER AUCTION · SEASON 01');
+          set('h3', 'AUCTION <b>COMPLETED</b>');
+          set('p', 'The hammer fell on 25 November at 6:30 PM. All eight franchises have locked in their squads — now the football begins.');
+        }
+        box.innerHTML = '<span class="ab-chip"><i>✓</i>8 FRANCHISES</span><span class="ab-chip"><i>✓</i>SQUADS LOCKED</span><span class="ab-chip"><i>🔁</i>TRANSFER WINDOW · 21 DEC</span>';
+      }
+      clearInterval(timer); return;
+    }
+    const s = Math.floor(diff / 1000);
+    els.d.textContent = pad(Math.floor(s / 86400)); els.h.textContent = pad(Math.floor(s % 86400 / 3600));
+    els.m.textContent = pad(Math.floor(s % 3600 / 60)); els.s.textContent = pad(s % 60);
+  }
+  timer = setInterval(tick, 1000); tick();
+})();
+
+/* ---------- venue turf slideshow: automatic, one photo at a time ---------- */
+(function turfSlideshow() {
+  const root = $('#turfShow'); if (!root) return;
+  const slides = $$('#turfShow .turf-slide'), dots = $$('#turfShow .turf-dot'), bar = $('#turfShow .turf-progress i');
+  let cur = 0, timer = 0, busy = false;
+  const restartBar = () => { root.classList.add('restart'); void root.offsetWidth; root.classList.remove('restart'); };
+  function go(n) {
+    n = (n + slides.length) % slides.length; if (n === cur || busy) return; busy = true;
+    const old = slides[cur], nxt = slides[n];
+    old.classList.remove('on'); old.classList.add('leaving');
+    nxt.classList.remove('leaving'); void nxt.offsetWidth; nxt.classList.add('on');
+    dots.forEach((d, i) => d.classList.toggle('on', i === n));
+    cur = n; restartBar();
+    setTimeout(() => { old.classList.remove('leaving'); busy = false; }, 1100);
+  }
+  dots.forEach((d, i) => d.addEventListener('click', () => { go(i); if (reduce) { clearInterval(timer); timer = setInterval(() => go(cur + 1), 5000); } }));
+  if (reduce) timer = setInterval(() => go(cur + 1), 5000);
+  else if (bar) bar.addEventListener('animationend', e => { if (e.animationName === 'turfProg') go(cur + 1); });
+  let sx = 0, sy = 0;
+  root.addEventListener('touchstart', e => { sx = e.changedTouches[0].clientX; sy = e.changedTouches[0].clientY; }, { passive: true });
+  root.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+})();
+
+/* ---------- tournament fixtures: 28 group matches (single round-robin) + 4 playoffs ---------- */
+(function fixtures() {
+  const toggle = $('#fixturesToggle'), panel = $('#fixturesPanel'), tabs = $('#fixtureTabs'), list = $('#fixtureList'), heading = $('#fixtureRoundHeading');
+  if (!toggle || !panel || !tabs || !list || !heading) return;
+  // reuse the crest source + fallback configured in the Teams section
+  const clubs = {};
+  $$('.team-card').forEach(card => {
+    const title = card.querySelector('h3')?.textContent.trim().toLocaleLowerCase(), image = card.querySelector('.team-emblem img');
+    if (!title || !image) return;
+    const entry = { logo: image.getAttribute('src') || '', fallback: image.dataset.fb || '', alt: image.alt || `${title} crest` };
+    if (title.includes('borussia dortmund')) clubs['Borussia Dortmund'] = entry;
+    else if (title.includes('juventus')) clubs['Juventus'] = entry;
+    else if (title.includes('arsenal')) clubs['Arsenal'] = entry;
+    else if (title.includes('real madrid')) clubs['Real Madrid'] = entry;
+    else if (title.includes('manchester united')) clubs['Man United'] = entry;
+    else if (title.includes('barcelona')) clubs['FC Barcelona'] = entry;
+    else if (title.includes('ac milan')) clubs['AC Milan'] = entry;
+    else if (title.includes('paris saint-germain')) clubs['Paris Saint-Germain'] = entry;
+  });
+  /* Matches M1–M28 exactly as printed on the official LFCL fixture sheet (do not 'correct' without the organisers). */
+  const rounds = (window.LFCL && window.LFCL.rounds && window.LFCL.rounds.length === 7) ? window.LFCL.rounds : [   // read from the fixtures list above (fallback = same sheet)
+    ['Borussia Dortmund|Juventus', 'Arsenal|Real Madrid', 'Man United|FC Barcelona', 'AC Milan|Paris Saint-Germain'],
+    ['FC Barcelona|Juventus', 'Borussia Dortmund|Real Madrid', 'Paris Saint-Germain|Arsenal', 'AC Milan|Man United'],
+    ['Borussia Dortmund|Man United', 'Arsenal|AC Milan', 'Juventus|FC Barcelona', 'Real Madrid|Paris Saint-Germain'],
+    ['Borussia Dortmund|AC Milan', 'Man United|Paris Saint-Germain', 'Arsenal|FC Barcelona', 'Juventus|Real Madrid'],
+    ['Borussia Dortmund|Paris Saint-Germain', 'AC Milan|FC Barcelona', 'Man United|Real Madrid', 'Juventus|Arsenal'],
+    ['Borussia Dortmund|FC Barcelona', 'Paris Saint-Germain|Juventus', 'AC Milan|Real Madrid', 'Man United|Arsenal'],
+    ['Real Madrid|AC Milan', 'Juventus|Man United', 'Borussia Dortmund|Arsenal', 'FC Barcelona|Paris Saint-Germain']
+  ];
+  const knockout = [
+    { name: 'QUALIFIER 1', a: '1st Place', b: '2nd Place', note: 'Winner advances directly to Final · Loser moves to Qualifier 2', n: 29 },
+    { name: 'ELIMINATOR', a: '3rd Place', b: '4th Place', note: 'Winner advances to Qualifier 2 · Loser is eliminated', n: 30 },
+    { name: 'QUALIFIER 2', a: 'Loser of Match 29', b: 'Winner of Match 30', note: 'Winner advances to Final · Loser is eliminated', n: 31 },
+    { name: 'GRAND FINAL', a: 'Winner of Match 29', b: 'Winner of Match 31', note: 'The winner is crowned LFCL champion', n: 32 }
+  ];
+  const groups = rounds.map((matches, i) => ({ label: 'ROUND ' + (i + 1), title: 'GROUP STAGE · ROUND ' + (i + 1), matches: matches.map((pair, j) => { const [a, b] = pair.split('|'); return { a, b, n: i * 4 + j + 1 }; }) }));
+  groups.push({ label: 'POINTS TABLE', title: 'POINTS TABLE', table: true });
+  groups.push({ label: 'PLAYOFFS', title: 'PLAYOFF & KNOCKOUT STAGE', matches: knockout, playoff: true });
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* team colours (r,g,b) used to tint each side of a match card */
+  const tint = { 'Borussia Dortmund': '253,225,0', 'Juventus': '215,218,228', 'Arsenal': '239,43,45', 'Real Madrid': '120,165,255', 'Man United': '224,48,30', 'FC Barcelona': '190,30,100', 'AC Milan': '214,18,46', 'Paris Saint-Germain': '45,100,235' };
+  const tkey = n => { n = String(n).toUpperCase(); return n.includes('MILAN') ? 'milan' : n.includes('ARSENAL') ? 'arsenal' : (n.includes('PARIS') || n.includes('PSG')) ? 'psg' : (n.includes('MANCHESTER') || n.includes('UNITED')) ? 'united' : (n.includes('BARCELONA') || n.includes('BARCA')) ? 'barca' : n.includes('JUVENTUS') ? 'juve' : (n.includes('DORTMUND') || n.includes('BORUSSIA')) ? 'dortmund' : n.includes('MADRID') ? 'madrid' : ''; };
+  let ownerMap = null;
+  const ownerLine = name => {
+    if (!ownerMap) { ownerMap = {}; $$('.team-card').forEach(c => { const k = tkey((($('h3', c) || {}).textContent) || ''); const o = $$('.owner-person span', c).map(x => x.textContent.trim()).filter(Boolean); if (k && o.length) ownerMap[k] = o.join(' & '); }); }
+    const o = ownerMap[tkey(name)]; return o ? `<small class="fixture-owner">Owned by ${esc(o)}</small>` : '';
+  };
+  function teamMarkup(name, side) {
+    const club = clubs[name];
+    if (club) return `<div class="fixture-team ${side}"><img src="${esc(club.logo)}"${club.fallback ? ` data-fb="${esc(club.fallback)}"` : ''} alt="${esc(name)} logo" loading="lazy" decoding="async"><span><b>${esc(name)}</b>${ownerLine(name)}</span></div>`;
+    return `<div class="fixture-team ${side}"><span class="fixture-placeholder-crest" aria-hidden="true">🏆</span><span><b>${esc(name)}</b></span></div>`;
+  }
+  function crestBg(name, side) {
+    const club = clubs[name]; if (!club) return '';
+    return `<i class="fm-bg ${side}" aria-hidden="true"><img src="${esc(club.logo)}"${club.fallback ? ` data-fb="${esc(club.fallback)}"` : ''} alt="" loading="lazy" decoding="async"></i>`;
+  }
+  let current = 0;
+  /* ---------- playoff bracket (navy + gold, connectors drawn from real card positions) ---------- */
+  const seed = t => {
+    let m = t.match(/^(\d)(?:st|nd|rd|th)/); if (m) return `<i class="po-seed s${m[1]}">${m[1]}</i>`;
+    m = t.match(/^(Winner|Loser) of Match (\d+)/); if (m) return `<i class="po-seed ${m[1] === 'Winner' ? 'sw' : 'sl'}">${m[1][0]}${m[2]}</i>`;
+    return '<i class="po-seed">•</i>';
+  };
+  const place = { '1st Place': 'League leaders', '2nd Place': 'Runners-up', '3rd Place': 'Third place', '4th Place': 'Fourth place' };
+  const ordn = ['1st', '2nd', '3rd', '4th'];
+  const poCrest = (name, cls = 'po-crest') => { const c = clubs[name]; return c ? `<img class="${cls}" src="${esc(c.logo)}"${c.fallback ? ` data-fb="${esc(c.fallback)}"` : ''} alt="${esc(name)} logo" loading="lazy" decoding="async">` : ''; };
+  /* the four playoff matches resolved from the table + any playoff results in results-data.js */
+  function playoffState() {
+    const t = computeTable(), top = t.played > 0 ? t.rows.slice(0, 4) : null;
+    const rec = n => { const m = window.LFCL && window.LFCL.match(n); return m && m.played ? { hg: m.hg, ag: m.ag, hp: m.hp, ap: m.ap } : {}; };   // from results-data.js
+    const play = (n, A, B) => {
+      const r = rec(n), o = { n, a: A || null, b: B || null, played: false, side: null, win: null, lose: null };
+      if (!A || !B || !isGoal(r.hg) || !isGoal(r.ag)) return o;
+      o.played = true; o.ga = +r.hg; o.gb = +r.ag;
+      if (o.ga !== o.gb) o.side = o.ga > o.gb ? 'a' : 'b';
+      else if (isGoal(r.hp) && isGoal(r.ap) && +r.hp !== +r.ap) { o.pa = +r.hp; o.pb = +r.ap; o.side = o.pa > o.pb ? 'a' : 'b'; }
+      if (o.side) { o.win = o.side === 'a' ? A : B; o.lose = o.side === 'a' ? B : A; }
+      return o;
+    };
+    const m29 = play(29, top && top[0].name, top && top[1].name), m30 = play(30, top && top[2].name, top && top[3].name);
+    const m31 = play(31, m29.lose, m30.win), m32 = play(32, m29.win, m31.win);
+    return { top, played: t.played, m: { 29: m29, 30: m30, 31: m31, 32: m32 }, champion: m32.win };
+  }
+  /* one team row inside a playoff card: big crest + name + (score) — or the plain placeholder until the team is known */
+  function poSlot(label, o, side, topRows) {
+    const name = o[side], isA = side === 'a', win = o.side && (o.side === side), lose = o.side && !win;
+    if (!name) return `<div class="po-slot">${seed(label)}<span><b>${esc(label)}</b>${place[label] ? `<small>${place[label]}</small>` : ''}</span></div>`;
+    const k = place[label] ? parseInt(label, 10) - 1 : -1, row = k >= 0 && topRows ? topRows[k] : null;
+    const sub = row ? `${ordn[k]} · ${row.pts} PTS · GD ${fmtGD(row.gd)}` : esc(label);
+    const badge = k >= 0 ? `<i class="po-rk s${k + 1}">${k + 1}</i>` : `<i class="po-rk sw">${esc((label.match(/^(Winner|Loser) of Match (\d+)/) || [])[1] ? label[0] + label.match(/(\d+)$/)[1] : '•')}</i>`;
+    const goals = o.played ? `<em class="po-goal${win ? ' w' : ''}">${isA ? o.ga : o.gb}${o.pa != null ? `<sup>${isA ? o.pa : o.pb}</sup>` : ''}</em>` : '';
+    return `<div class="po-slot has-team${win ? ' is-win' : ''}${lose ? ' is-lose' : ''}"><span class="po-cw">${poCrest(name)}${badge}</span><span class="po-tx"><b>${esc(name)}</b><small>${sub}</small></span>${goals}</div>`;
+  }
+  const poCard = (m, cls, stage, chips, extra, o, labels, topRows) => `<div class="po-node po-${cls}"><article class="po-card${extra || ''}${o.played ? ' is-played' : ''}"><div class="po-head"><div><small class="po-stage">${stage}</small><h4>${esc(m.name)}</h4></div><span class="po-no">${o.played ? '<u>FT</u>' : ''}M${m.n}</span></div>${poSlot(labels[0], o, 'a', topRows)}<div class="po-vs"><em></em>VS<em></em></div>${poSlot(labels[1], o, 'b', topRows)}${o.played && o.win ? `<div class="po-adv">▲ ${esc(o.win)} ${o.pa != null ? `win ${o.pa}–${o.pb} on penalties` : 'advance'}</div>` : o.played ? '<div class="po-adv tie">Level — add penalties to decide</div>' : ''}<div class="po-chips">${chips}</div></article></div>`;
+  function bracket() {
+    const [q1, el, q2, fin] = knockout, ps = playoffState(), top = ps.top;
+    const seeds = [0, 1, 2, 3].map(k => { const t = top && top[k]; return `<li class="po-seedchip${t ? ' has-team' : ''}"><i class="po-seed s${k + 1}">${k + 1}</i>${t ? poCrest(t.name) : ''}<span><b>${t ? esc(t.name) : ordn[k]}</b><small>${t ? `${t.pts} PTS · GD ${fmtGD(t.gd)}` : place[ordn[k] + ' Place']}</small></span></li>`; }).join('');
+    const lead = !top ? 'after the 28 league matches' : ps.played < TOTAL_LEAGUE_MATCHES ? `live standings · ${ps.played}/${TOTAL_LEAGUE_MATCHES} played` : 'final league standings';
+    const champ = ps.champion, m = ps.m;
+    const sparks = '<i class="po-sp s1"></i><i class="po-sp s2"></i><i class="po-sp s3"></i><i class="po-sp s4"></i><i class="po-sp s5"></i><i class="po-sp s6"></i>';
+    const trophy = `<div class="po-trophy-wrap" role="img" aria-label="LFCL Champions League trophy"><i class="po-halo"></i><span class="po-trophy-img"><img src="assets/trophy.webp" width="749" height="1419" alt="" loading="lazy" decoding="async"><i class="po-shine"></i></span>${sparks}</div>`;
+    const confetti = Array.from({ length: 16 }, (_, i) => `<i class="po-cf c${i % 4}" style="--x:${(6 + i * 5.8) % 100}%;--d:${(i * 0.17).toFixed(2)}s"></i>`).join('');
+    const champHtml = champ
+      ? `<div class="po-node po-champ has-champ"><div class="po-champ-in"><div class="po-rays" aria-hidden="true"></div>${trophy}${poCrest(champ, 'po-champ-crest')}<b>${esc(champ)}</b><small>LFCL SEASON 01 CHAMPIONS</small><div class="po-confetti" aria-hidden="true">${confetti}</div></div></div>`
+      : `<div class="po-node po-champ"><div class="po-champ-in"><div class="po-rays" aria-hidden="true"></div>${trophy}<b>LFCL CHAMPION</b><small>SEASON 01</small></div></div>`;
+    return `<div class="po">
+<div class="po-seeds"><div class="po-seeds-lead"><b>TOP 4 ADVANCE</b><small>${lead}</small></div><ol class="po-seedlist">${seeds}</ol></div>
 <div class="po-legend"><span><i class="g"></i>Winner advances</span><span><i class="l"></i>Loser gets a second chance</span><span><i class="x"></i>Eliminated</span></div>
 <div class="po-cols" aria-hidden="true"><span>STAGE 1</span><span>STAGE 2</span><span>THE FINAL</span><span>CHAMPION</span></div>
-<div class="po-body"><svg class="po-lines" aria-hidden="true"></svg>`+Z(i,"q1","STAGE 1",'<i class="up">\u25B2 Winner \u2192 Final</i><i class="dn">\u25BC Loser \u2192 Qualifier 2</i>',"",e[29],[i.a,i.b],x)+Z(o,"el","STAGE 1",'<i class="up">\u25B2 Winner \u2192 Qualifier 2</i><i class="out">\u2715 Loser eliminated</i>',"",e[30],[o.a,o.b],x)+Z(w,"q2","STAGE 2",'<i class="up">\u25B2 Winner \u2192 Final</i><i class="out">\u2715 Loser eliminated</i>',"",e[31],[w.a,w.b],x)+Z($,"fin","THE FINAL",'<i class="up">\u2605 The winner lifts the trophy</i>'," po-final",e[32],[$.a,$.b],x)+O+"</div></div>"}const he=(i,o=14)=>{let w=`M${i[0][0]} ${i[0][1]}`;for(let h=1;h<i.length-1;h++){const[x,B]=i[h-1],[R,M]=i[h],[e,r]=i[h+1],d=Math.hypot(R-x,M-B),E=Math.hypot(e-R,r-M),O=Math.min(o,d/2,E/2);w+=`L${R-(R-x)/d*O} ${M-(M-B)/d*O}Q${R} ${M} ${R+(e-R)/E*O} ${M+(r-M)/E*O}`}const $=i[i.length-1];return w+`L${$[0]} ${$[1]}`};let de=null,Ae=null;function I(i){const o=f.querySelector(".po-body"),w=o&&o.querySelector(".po-lines");if(!w)return;if(innerWidth<=900){w.innerHTML="";return}const $=o.getBoundingClientRect(),h=ue=>o.querySelector(".po-"+ue),x=ue=>{const P=h(ue).getBoundingClientRect();return{l:P.left-$.left,r:P.right-$.left,t:P.top-$.top,b:P.bottom-$.top,m:(P.top+P.bottom)/2-$.top}},B=(ue,P)=>{const ee=h(ue),qe=ee.getBoundingClientRect(),Re=ee.querySelectorAll(".po-slot")[P],Pe=Re.getBoundingClientRect();return(Pe.top+Pe.bottom)/2-$.top},R=x("q1"),M=x("el"),e=x("q2"),r=x("fin"),d=x("champ"),E=R.r+(e.l-R.r)/2,O=r.l-14,_=r.l-32,J=B("q1",0),be=B("q1",1),ye=[["w",[[R.r,J],[O,J],[O,B("fin",0)],[r.l,B("fin",0)]],.15],["l",[[R.r,be],[E,be],[E,B("q2",0)],[e.l,B("q2",0)]],.45],["w",[[M.r,B("el",0)],[E,B("el",0)],[E,B("q2",1)],[e.l,B("q2",1)]],.6],["w",[[e.r,e.m],[_,e.m],[_,B("fin",1)],[r.l,B("fin",1)]],1.05],["g",[[r.r,r.m],[d.l,d.m]],1.5]];w.setAttribute("viewBox",`0 0 ${$.width} ${$.height}`),w.setAttribute("width",$.width),w.setAttribute("height",$.height),w.innerHTML=ye.map(([ue,P,ee],qe)=>{const Re=he(P),Pe=P[0],lt=P[P.length-1];return`<path class="po-glow ${ue}" d="${Re}"/><path class="po-p ${ue}${i?" draw":""}" style="--d:${ee}s" pathLength="1" d="${Re}"/><circle class="po-port ${ue}" cx="${Pe[0]}" cy="${Pe[1]}" r="3.4"/><circle class="po-port ${ue}" cx="${lt[0]}" cy="${lt[1]}" r="3.4"/>`+(fe?"":`<circle class="po-dot ${ue}" r="3"><animateMotion dur="${3.2+qe*.3}s" begin="${(ee+1).toFixed(2)}s" repeatCount="indefinite" path="${Re}"/></circle>`)}).join("")}function D(){de&&de.disconnect(),Ae&&Ae.disconnect();const i=f.querySelector(".po-body");if(i){if("ResizeObserver"in window){let o=0;de=new ResizeObserver(()=>{cancelAnimationFrame(o),o=requestAnimationFrame(()=>I(!1))}),de.observe(i)}if("IntersectionObserver"in window){const o=i.querySelector(".po-lines");Ae=new IntersectionObserver(w=>{try{w[0].isIntersecting?o.unpauseAnimations():o.pauseAnimations()}catch{}}),Ae.observe(i)}}}const ce=3,ae=1,re=0,se=28,pe=Object.keys(A).sort((i,o)=>i.localeCompare(o)),Ee=i=>i!=null&&/^\d{1,2}$/.test(String(i).trim()),Se=i=>i>0?"+"+i:i<0?"\u2212"+Math.abs(i):"0",m=(i,o)=>[i,o].sort().join("|"),y=i=>String(i||"").split(/[;,]/).map(o=>o.trim()).filter(Boolean);function T(){const i=window.LFCL;return i?i.matches().map(o=>({n:o.n,round:o.round,home:o.home||"",away:o.away||"",hg:o.played?o.hg:0,ag:o.played?o.ag:0,played:o.played})):[]}function j(){const i=new Map;return T().forEach(o=>{o.home&&o.away&&i.set(o.round+"|"+m(o.home,o.away),o)}),i}function H(i,o){if(!i)return null;const w={played:i.played};if(!i.played)return w;const $=i.home!==o,h=$?i.ag:i.hg,x=$?i.hg:i.ag;return Object.assign(w,{ga:h,gb:x,win:h>x?"a":h<x?"b":"d",margin:Math.abs(h-x)})}function Y(i,o,w){return H(j().get(i+"|"+m(o,w)),o)}function W(){const i=pe.map(($,h)=>({name:$,i:h,mp:0,w:0,d:0,l:0,gf:0,ga:0,gd:0,pts:0})),o={};i.forEach($=>{o[$.name]=$});let w=0;return T().forEach($=>{const h=o[$.home],x=o[$.away];!$.played||!h||!x||h===x||(w++,h.mp++,x.mp++,h.gf+=$.hg,h.ga+=$.ag,x.gf+=$.ag,x.ga+=$.hg,$.hg>$.ag?(h.w++,x.l++,h.pts+=ce,x.pts+=re):$.hg<$.ag?(x.w++,h.l++,x.pts+=ce,h.pts+=re):(h.d++,x.d++,h.pts+=ae,x.pts+=ae))}),i.forEach($=>{$.gd=$.gf-$.ga}),i.sort(($,h)=>h.pts-$.pts||h.gd-$.gd||h.gf-$.gf||h.w-$.w||$.i-h.i),{rows:i,played:Math.min(w,se)}}function oe(){const i=W();return{rows:i.rows.slice(0,4),played:i.played,started:i.played>0}}let le=pe.slice();function xe(){const{rows:i,played:o}=W(),w=Math.round(o/se*100),$=M=>M<2?"q1":M<4?"el":"out",h={q1:"Qualifier 1",el:"Eliminator",out:"Eliminated"},x=M=>{const e=l[M];return e?`<img src="${b(e.logo)}"${e.fallback?` data-fb="${b(e.fallback)}"`:""} alt="${b(M)} logo" loading="lazy" decoding="async">`:'<span aria-hidden="true">\u{1F3C6}</span>'},B=(M,e,r)=>`<span class="pt-n ${e}" role="cell" data-l="${r}" data-to="${M}">${M}</span>`,R=i.map((M,e)=>`<div class="pt-row z-${$(e)}${e===1||e===3?" pt-cut":""}" role="row" data-name="${b(M.name)}" style="--i:${e};--tc:${A[M.name]||"247,199,94"}"><span class="pt-pos" role="cell"><b>${e+1}</b></span><span class="pt-team" role="cell"><i class="pt-crest">${x(M.name)}</i><span class="pt-name"><b>${b(M.name)}</b><small>${p(M.name).replace(/<[^>]+>/g,"")||h[$(e)]}</small></span></span>`+B(M.mp,"pt-mp","MP")+B(M.w,"pt-w","W")+B(M.d,"pt-d","D")+B(M.l,"pt-l","L")+`<span class="pt-n pt-gd ${M.gd>0?"up":M.gd<0?"dn":""}" role="cell" data-l="GD">${Se(M.gd)}</span><span class="pt-pts" role="cell" data-l="PTS"><b data-to="${M.pts}">${M.pts}</b></span></div>`).join("");return`<div class="pt">
+<div class="po-body"><svg class="po-lines" aria-hidden="true"></svg>`
+      + poCard(q1, 'q1', 'STAGE 1', '<i class="up">▲ Winner → Final</i><i class="dn">▼ Loser → Qualifier 2</i>', '', m[29], [q1.a, q1.b], top)
+      + poCard(el, 'el', 'STAGE 1', '<i class="up">▲ Winner → Qualifier 2</i><i class="out">✕ Loser eliminated</i>', '', m[30], [el.a, el.b], top)
+      + poCard(q2, 'q2', 'STAGE 2', '<i class="up">▲ Winner → Final</i><i class="out">✕ Loser eliminated</i>', '', m[31], [q2.a, q2.b], top)
+      + poCard(fin, 'fin', 'THE FINAL', '<i class="up">★ The winner lifts the trophy</i>', ' po-final', m[32], [fin.a, fin.b], top)
+      + champHtml + `</div></div>`;
+  }
+  const rp = (pts, r = 14) => {
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+      const l1 = Math.hypot(x1 - x0, y1 - y0), l2 = Math.hypot(x2 - x1, y2 - y1), k = Math.min(r, l1 / 2, l2 / 2);
+      d += `L${x1 - (x1 - x0) / l1 * k} ${y1 - (y1 - y0) / l1 * k}Q${x1} ${y1} ${x1 + (x2 - x1) / l2 * k} ${y1 + (y2 - y1) / l2 * k}`;
+    }
+    const e = pts[pts.length - 1]; return d + `L${e[0]} ${e[1]}`;
+  };
+  let pbRO = null, pbIO = null;
+  function drawBracket(animate) {
+    const body = list.querySelector('.po-body'), svg = body && body.querySelector('.po-lines'); if (!svg) return;
+    if (innerWidth <= 900) { svg.innerHTML = ''; return; }
+    const R = body.getBoundingClientRect(), n = c => body.querySelector('.po-' + c);
+    const box = c => { const r = n(c).getBoundingClientRect(); return { l: r.left - R.left, r: r.right - R.left, t: r.top - R.top, b: r.bottom - R.top, m: (r.top + r.bottom) / 2 - R.top }; };
+    const sy = (c, i) => { const node = n(c), r = node.getBoundingClientRect(), s = node.querySelectorAll('.po-slot')[i], sr = s.getBoundingClientRect(); return (sr.top + sr.bottom) / 2 - R.top; };
+    const q1 = box('q1'), el = box('el'), q2 = box('q2'), fin = box('fin'), ch = box('champ');
+    const gx = q1.r + (q2.l - q1.r) / 2, fx1 = fin.l - 14, fx2 = fin.l - 32;
+    const y1w = sy('q1', 0), y1l = sy('q1', 1);                       // outputs leave from the two slot rows
+    const lines = [
+      ['w', [[q1.r, y1w], [fx1, y1w], [fx1, sy('fin', 0)], [fin.l, sy('fin', 0)]], 0.15],
+      ['l', [[q1.r, y1l], [gx, y1l], [gx, sy('q2', 0)], [q2.l, sy('q2', 0)]], 0.45],
+      ['w', [[el.r, sy('el', 0)], [gx, sy('el', 0)], [gx, sy('q2', 1)], [q2.l, sy('q2', 1)]], 0.6],
+      ['w', [[q2.r, q2.m], [fx2, q2.m], [fx2, sy('fin', 1)], [fin.l, sy('fin', 1)]], 1.05],
+      ['g', [[fin.r, fin.m], [ch.l, ch.m]], 1.5]
+    ];
+    svg.setAttribute('viewBox', `0 0 ${R.width} ${R.height}`); svg.setAttribute('width', R.width); svg.setAttribute('height', R.height);
+    svg.innerHTML = lines.map(([k, pts, dl], i) => {
+      const d = rp(pts), a = pts[0], z = pts[pts.length - 1];
+      return `<path class="po-glow ${k}" d="${d}"/><path class="po-p ${k}${animate ? ' draw' : ''}" style="--d:${dl}s" pathLength="1" d="${d}"/>`
+        + `<circle class="po-port ${k}" cx="${a[0]}" cy="${a[1]}" r="3.4"/><circle class="po-port ${k}" cx="${z[0]}" cy="${z[1]}" r="3.4"/>`
+        + (reduce ? '' : `<circle class="po-dot ${k}" r="3"><animateMotion dur="${3.2 + i * .3}s" begin="${(dl + 1).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`);
+    }).join('');
+  }
+  function watchBracket() {
+    if (pbRO) pbRO.disconnect(); if (pbIO) pbIO.disconnect();
+    const body = list.querySelector('.po-body'); if (!body) return;
+    if ('ResizeObserver' in window) { let f = 0; pbRO = new ResizeObserver(() => { cancelAnimationFrame(f); f = requestAnimationFrame(() => drawBracket(false)); }); pbRO.observe(body); }
+    if ('IntersectionObserver' in window) { const svg = body.querySelector('.po-lines'); pbIO = new IntersectionObserver(es => { try { es[0].isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations(); } catch (e) {} }); pbIO.observe(body); }
+  }
+  /* ---------- RESULTS -> POINTS TABLE (fully automatic) ----------
+     Scores live in results-data.js (written by results.html).
+     Win = 3 pts, Draw = 1 pt, Loss = 0.  GD = goals scored - goals conceded.
+     Ranking: points, then GD, then goals scored, then wins. */
+  const PTS_WIN = 3, PTS_DRAW = 1, PTS_LOSS = 0, TOTAL_LEAGUE_MATCHES = 28;
+  const teamNames = Object.keys(tint).sort((a, b) => a.localeCompare(b));
+  const isGoal = v => v != null && /^\d{1,2}$/.test(String(v).trim());
+  const fmtGD = n => n > 0 ? '+' + n : n < 0 ? '\u2212' + Math.abs(n) : '0';
+  const pairKey = (a, b) => [a, b].sort().join('|');
+  const splitList = v => String(v || '').split(/[;,]/).map(x => x.trim()).filter(Boolean);
+  function readResults() {                                       // every match, straight from results-data.js
+    const L = window.LFCL; if (!L) return [];
+    return L.matches().map(m => ({ n: m.n, round: m.round, home: m.home || '', away: m.away || '', hg: m.played ? m.hg : 0, ag: m.played ? m.ag : 0, played: m.played }));
+  }
+  /* every league fixture (played or not) keyed by round + the two teams */
+  function resultMap() { const m = new Map(); readResults().forEach(r => { if (r.home && r.away) m.set(r.round + '|' + pairKey(r.home, r.away), r); }); return m; }
+  /* one fixture seen from team `a`'s side:  { played, ga, gb, win:'a'|'b'|'d', margin } */
+  function orient(r, a) {
+    if (!r) return null;
+    const o = { played: r.played };
+    if (!r.played) return o;
+    const flip = r.home !== a, ga = flip ? r.ag : r.hg, gb = flip ? r.hg : r.ag;
+    return Object.assign(o, { ga, gb, win: ga > gb ? 'a' : ga < gb ? 'b' : 'd', margin: Math.abs(ga - gb) });
+  }
+  function resultFor(round, a, b) { return orient(resultMap().get(round + '|' + pairKey(a, b)), a); }
+  function computeTable() {
+    const rows = teamNames.map((name, i) => ({ name, i, mp: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0 })), by = {};
+    rows.forEach(r => { by[r.name] = r; });
+    let played = 0;
+    readResults().forEach(r => {
+      const h = by[r.home], a = by[r.away]; if (!r.played || !h || !a || h === a) return;
+      played++; h.mp++; a.mp++; h.gf += r.hg; h.ga += r.ag; a.gf += r.ag; a.ga += r.hg;
+      if (r.hg > r.ag) { h.w++; a.l++; h.pts += PTS_WIN; a.pts += PTS_LOSS; }
+      else if (r.hg < r.ag) { a.w++; h.l++; a.pts += PTS_WIN; h.pts += PTS_LOSS; }
+      else { h.d++; a.d++; h.pts += PTS_DRAW; a.pts += PTS_DRAW; }
+    });
+    rows.forEach(r => { r.gd = r.gf - r.ga; });
+    rows.sort((x, y) => y.pts - x.pts || y.gd - x.gd || y.gf - x.gf || y.w - x.w || x.i - y.i);
+    return { rows, played: Math.min(played, TOTAL_LEAGUE_MATCHES) };
+  }
+  function topFour() { const t = computeTable(); return { rows: t.rows.slice(0, 4), played: t.played, started: t.played > 0 }; }
+  let lastOrder = teamNames.slice();                              // order last shown on screen (starts as the pre-match order)
+  function pointsTable() {
+    const { rows, played } = computeTable(), pct = Math.round(played / TOTAL_LEAGUE_MATCHES * 100);
+    const zone = k => k < 2 ? 'q1' : k < 4 ? 'el' : 'out';
+    const zoneTxt = { q1: 'Qualifier 1', el: 'Eliminator', out: 'Eliminated' };
+    const crest = n => { const c = clubs[n]; return c ? `<img src="${esc(c.logo)}"${c.fallback ? ` data-fb="${esc(c.fallback)}"` : ''} alt="${esc(n)} logo" loading="lazy" decoding="async">` : '<span aria-hidden="true">🏆</span>'; };
+    const num = (v, cls, label) => `<span class="pt-n ${cls}" role="cell" data-l="${label}" data-to="${v}">${v}</span>`;
+    const body = rows.map((r, k) => `<div class="pt-row z-${zone(k)}${k === 1 || k === 3 ? ' pt-cut' : ''}" role="row" data-name="${esc(r.name)}" style="--i:${k};--tc:${tint[r.name] || '247,199,94'}">`
+      + `<span class="pt-pos" role="cell"><b>${k + 1}</b></span>`
+      + `<span class="pt-team" role="cell"><i class="pt-crest">${crest(r.name)}</i><span class="pt-name"><b>${esc(r.name)}</b><small>${ownerLine(r.name).replace(/<[^>]+>/g, '') || zoneTxt[zone(k)]}</small></span></span>`
+      + num(r.mp, 'pt-mp', 'MP') + num(r.w, 'pt-w', 'W') + num(r.d, 'pt-d', 'D') + num(r.l, 'pt-l', 'L')
+      + `<span class="pt-n pt-gd ${r.gd > 0 ? 'up' : r.gd < 0 ? 'dn' : ''}" role="cell" data-l="GD">${fmtGD(r.gd)}</span>`
+      + `<span class="pt-pts" role="cell" data-l="PTS"><b data-to="${r.pts}">${r.pts}</b></span></div>`).join('');
+    return `<div class="pt">
 <div class="pt-bg" aria-hidden="true"><i class="pt-ring"></i><img src="assets/lfcl-logo.webp" alt="" loading="lazy" decoding="async"></div>
-<div class="pt-banner"><img class="pt-logo" src="assets/lfcl-logo.webp" alt="LFCL logo" loading="lazy" decoding="async"><div class="pt-title"><small>LFCL \xB7 SEASON 01</small><b>LEAGUE <em>TABLE</em></b></div><div class="pt-prog" aria-label="${o} of ${se} league matches played"><span>MATCHES PLAYED <strong>${o}<i>/</i>${se}</strong></span><div class="pt-bar"><i style="--w:${w}%"></i></div></div></div>
+<div class="pt-banner"><img class="pt-logo" src="assets/lfcl-logo.webp" alt="LFCL logo" loading="lazy" decoding="async"><div class="pt-title"><small>LFCL · SEASON 01</small><b>LEAGUE <em>TABLE</em></b></div><div class="pt-prog" aria-label="${played} of ${TOTAL_LEAGUE_MATCHES} league matches played"><span>MATCHES PLAYED <strong>${played}<i>/</i>${TOTAL_LEAGUE_MATCHES}</strong></span><div class="pt-bar"><i style="--w:${pct}%"></i></div></div></div>
 <div class="pt-table" role="table" aria-label="LFCL league points table">
 <div class="pt-head" role="row"><span role="columnheader">#</span><span role="columnheader">TEAM</span><span role="columnheader" title="Matches played">MP</span><span role="columnheader" title="Wins">W</span><span role="columnheader" title="Draws">D</span><span role="columnheader" title="Losses">L</span><span role="columnheader" title="Goal difference (scored minus conceded)">GD</span><span role="columnheader" class="pt-h-pts" title="Points">PTS</span></div>
-${R}</div>
-<div class="pt-legend"><span><i class="q1"></i>1st \u2013 2nd \xB7 Qualifier 1</span><span><i class="el"></i>3rd \u2013 4th \xB7 Eliminator</span><span><i class="out"></i>5th \u2013 8th \xB7 Eliminated</span></div>
-<p class="pt-note">Win ${ce} pts \xB7 Draw ${ae} pt \xB7 Loss ${re} \xB7 Level on points? Goal difference (GD) decides \xB7 Top 4 move into the playoffs.</p>
-</div>`}function Le(){fe||Q(".pt [data-to]").forEach(i=>{const o=+i.dataset.to||0;if(!o)return;const w=performance.now(),$=900+Math.min(o,30)*12,h=x=>{const B=Math.min(1,(x-w)/$);i.textContent=Math.round(o*(1-Math.pow(1-B,3))),B<1&&requestAnimationFrame(h)};i.textContent="0",requestAnimationFrame(h)})}function Me(){Le();const i=W().rows.map(h=>h.name),o=Q(".pt-row",f);if(!o.length)return;const w=o.map(h=>h.offsetTop),$=pe.slice();o.forEach((h,x)=>{const B=$.indexOf(i[x]),R=B-x;if(!R)return;const M=900+x*110,e=1100,r=h.querySelector(".pt-pos b"),d=document.createElement("u");if(d.className="pt-mv "+(R>0?"up":"dn"),d.textContent=(R>0?"\u25B2":"\u25BC")+Math.abs(R),d.setAttribute("aria-hidden","true"),h.querySelector(".pt-pos").appendChild(d),fe||!h.animate)return;h.style.zIndex=R>0?4:3,r&&(r.textContent=B+1),setTimeout(()=>{r&&(r.textContent=x+1)},M+e*.5);const E=h.animate([{transform:`translateY(${w[B]-w[x]}px)`},{transform:"translateY(0)"}],{duration:e,delay:M,easing:"cubic-bezier(.22,.9,.25,1)",fill:"backwards"});E.onfinish=E.oncancel=()=>{h.style.zIndex=""},d.animate([{opacity:0,transform:"scale(.4)"},{opacity:1,transform:"scale(1)"}],{duration:420,delay:M+e-150,easing:"cubic-bezier(.2,.9,.3,1.4)",fill:"backwards"}),R>0&&h.animate([{boxShadow:"0 6px 18px rgba(40,70,140,.09)"},{boxShadow:"0 0 0 3px rgba(255,212,94,.8),0 14px 34px rgba(217,166,58,.45)",offset:.55},{boxShadow:"0 6px 18px rgba(40,70,140,.09)"}],{duration:1500,delay:M+250,easing:"ease-in-out",fill:"backwards"})}),le=i}window.LFCLResults={computeTable:W,resultFor:Y,fmtGD:Se,TOTAL:se};function ge(i){V=i;const o=C[i];Q("button",a).forEach((h,x)=>{h.setAttribute("aria-selected",String(x===i)),h.tabIndex=x===i?0:-1});const w=Q("button",a)[i];if(w&&a.scrollTo({left:Math.max(0,w.offsetLeft-(a.clientWidth-w.offsetWidth)/2),behavior:fe?"auto":"smooth"}),n.dataset.stage=o.playoff?"playoffs":o.table?"points":"group",n.dataset.view="",u.innerHTML=`${o.playoff?"PLAYOFF BRACKET \xB7 ROAD TO THE FINAL":o.table?"POINTS TABLE \xB7 LEAGUE STANDINGS":o.title}<span>${o.playoff?"MATCHES 29\u201332":o.table?"8 TEAMS \xB7 28 MATCHES":"4 MATCHES"}</span>`,f.className=o.playoff?"fixture-list is-bracket":o.table?"fixture-list is-table":"fixture-list",!o.playoff&&de&&(de.disconnect(),de=null),o.table){f.innerHTML=xe(),requestAnimationFrame(Me);return}if(o.playoff){f.innerHTML=U(),requestAnimationFrame(()=>{I(!0),D()});return}const $=j();f.innerHTML=o.matches.map((h,x)=>{const B=H($.get(i+1+"|"+m(h.a,h.b)),h.a)||{},R=B.played?B:null,M=(E,O)=>R?`${O} ${R.win==="d"?"is-draw":R.win===E?"is-win":"is-lose"}`:O,e=R?`<span class="fixture-vs is-score" role="text" aria-label="Full time: ${b(h.a)} ${R.ga}, ${b(h.b)} ${R.gb}"><b><em class="${R.win==="a"?"w":""}">${R.ga}</em><i>\u2013</i><em class="${R.win==="b"?"w":""}">${R.gb}</em></b></span>`:'<span class="fixture-vs"><b>VS</b></span>',r=R?R.win==="d"?"Draw":b(R.win==="a"?h.a:h.b)+" win":"",d=R?`<span class="fm-ft">FULL TIME \xB7 ${r}</span>`:"<span>Result awaited</span>";return`<article class="fixture-match${R?" is-played win-"+R.win:""}" role="button" tabindex="0" aria-label="Match ${h.n}: ${b(h.a)} versus ${b(h.b)}${R?`, full time ${R.ga} ${R.gb}`:""} \u2014 open ${R?"the match report":"both line-ups"}" data-a="${b(h.a)}" data-b="${b(h.b)}" data-n="${h.n}" data-round="${i+1}" style="--i:${x};--ca:${A[h.a]||"247,199,94"};--cb:${A[h.b]||"247,199,94"}">${k(h.a,"home")}${k(h.b,"away")}<div class="fm-top"><span class="fm-no">MATCH ${h.n}</span><span class="fm-meta">Group stage \xB7 Round ${i+1}</span></div>${G(h.a,M("a","home"))}${e}${G(h.b,M("b","away"))}<div class="fm-foot">${d}<span class="fm-cta">${R?"Match report":"See line-ups"} <i>\u2192</i></span></div></article>`}).join("")}C.forEach((i,o)=>{const w=document.createElement("button");w.type="button",w.className="fixture-tab",w.textContent=i.label,w.setAttribute("role","tab"),w.setAttribute("aria-selected",o===0?"true":"false"),w.tabIndex=o===0?0:-1,w.addEventListener("click",()=>ge(o)),a.appendChild(w)}),a.addEventListener("keydown",i=>{if(i.key!=="ArrowRight"&&i.key!=="ArrowLeft")return;i.preventDefault();const o=(V+(i.key==="ArrowRight"?1:-1)+C.length)%C.length;ge(o),Q("button",a)[o].focus()});let ve=!0;t.addEventListener("click",()=>{const i=t.getAttribute("aria-expanded")!=="true";t.setAttribute("aria-expanded",String(i)),n.hidden=!i,i&&ve&&(ge(0),ve=!1),i&&n.scrollIntoView({behavior:fe?"auto":"smooth",block:"nearest"})}),window.addEventListener("lfcl:results",()=>{!n.hidden&&!ve&&ge(V)})})(),(function(){const t=Q("main>section:not(.hero),.footer-sponsors");if(!t.length||!("contentVisibility"in document.documentElement.style))return;function n(){const a=scrollY;t.forEach(u=>{u.style.contentVisibility="visible"});const f=t.map(u=>{const l=getComputedStyle(u),c=parseFloat(l.paddingTop)+parseFloat(l.paddingBottom)+parseFloat(l.borderTopWidth)+parseFloat(l.borderBottomWidth);return Math.max(0,u.getBoundingClientRect().height-c)});t.forEach((u,l)=>{u.style.contentVisibility="",f[l]&&u.style.setProperty("--cis",f[l]+"px")}),scrollY!==a&&scrollTo(0,a)}document.readyState==="complete"?n():addEventListener("load",n,{once:!0}),addEventListener("resize",X(n,500))})(),(function(){const t=document.getElementById("quiz");!t||!("IntersectionObserver"in window)||new IntersectionObserver(n=>n.forEach(a=>t.classList.toggle("is-off",!a.isIntersecting)),{rootMargin:"120px 0px"}).observe(t)})();try{(function(){"use strict";const t=window.LFCL_SQUADS;if(!t)return;const n=window.LFCL_FULL_NAMES||{};Object.keys(t).forEach(e=>(t[e].players||[]).forEach(r=>{const d=(n[r.no]||"").trim();d?r.name=d:/(…|\.\.)\s*$/.test(r.name)&&(r.name=r.name.replace(/\s*(…|\.\.)\s*$/,"").replace(/\s+\S+$/,"").trim())}));const a=(e,r=document)=>r.querySelector(e),f=(e,r=document)=>[...r.querySelectorAll(e)],u=matchMedia("(prefers-reduced-motion:reduce)").matches,l=matchMedia("(hover:hover) and (pointer:fine)").matches&&!u,c=e=>String(e).replace(/[&<>"']/g,r=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[r]),v=e=>String(e).padStart(2,"0"),C=typeof te<"u"?te:{n:0,add(){this.n++===0&&document.body.classList.add("profile-scroll-locked")},remove(){this.n>0&&--this.n===0&&document.body.classList.remove("profile-scroll-locked")}},b={GK:"GOALKEEPER",DEF:"DEFENDER",MID:"MIDFIELDER",FWD:"FORWARD"},A={GK:0,DEF:1,MID:2,FWD:3},g=[["ALL","ALL PLAYERS"],["GK","GOALKEEPERS"],["DEF","DEFENDERS"],["MID","MIDFIELDERS"],["FWD","FORWARDS"]],F=[["a","a",18],["a","a",20],["a","a",24],["a","a",30],["a","a",34],["a","a",45],["a","a",48],["a","a",55],["b","a",26],["bg2","a",55],["bg2","a",65],["bg2","a",92],["bg3","a",92],["glow","a",10],["glow","a",26],["glow","a",30],["glow","a",32],["glow","a",35],["glow","a",45],["glow","a",50],["glow","a",60],["glow","a",65],["glow","a",70],["glow","w",15],["glow","w",25],["glow","w",30],["glow","w",40],["glow","w",45],["bg2","a",85],["bg2","a",40],["bg2","a",75],["bg1","a",92],["bg1","a",85],["bg3","a",90],["glow","a",15],["glow","a",20],["glow","a",55],["glow","a",80]],p=e=>(e=e.replace("#",""),e.length===3&&(e=e.replace(/./g,"$&$&")),[parseInt(e.slice(0,2),16),parseInt(e.slice(2,4),16),parseInt(e.slice(4,6),16)]),G=(e,r)=>{F.forEach(([d,E,O])=>{const _=r[d];if(!_)return;const[J,be,ye]=p(_);let ue;if(E==="a")ue=`rgba(${J},${be},${ye},${(O/100).toFixed(2)})`;else{const P=E==="w"?255:0,ee=O/100,qe=Re=>Math.round(Re*(1-ee)+P*ee);ue=`rgb(${qe(J)},${qe(be)},${qe(ye)})`}e.style.setProperty(`--${d}-${E}${O}`,ue)})},k={milan:["#3a0610","#c8102e","#1a0307","#ff5a6b"],arsenal:["#3d0a10","#d3161f","#1c0508","#ff7a7f"],psg:["#071445","#1f4fd0","#040b2c","#6fa3ff"],united:["#4a0a0c","#d3201a","#210405","#ff6a55"],barca:["#0b1450","#a50044","#060a30","#f2b13c"],juve:["#111114","#4a4c54","#08080a","#ffffff"],dortmund:["#2b2400","#b89600","#161200","#ffe21a"],madrid:["#0a1a5e","#3a64d0","#050c33","#d8eaff"]},V={milan:["#d4122e","#7d0a1c","#ffffff","#ffe1e4","#ffd0d6","rgba(255,255,255,.34)","#ffd9dd","#7d0a1c","rgba(255,255,255,.16)"],arsenal:["#ef2b2d","#a30d12","#ffffff","#ffe6e6","#ffe3a3","rgba(255,255,255,.34)","#ffe9c2","#8c0b10","rgba(255,255,255,.16)"],psg:["#2a63e6","#0a2a86","#ffffff","#dbe6ff","#ff9aa4","rgba(255,255,255,.34)","#dbe6ff","#0a2a86","rgba(255,255,255,.16)"],united:["#e0301e","#a31010","#ffffff","#ffe5e0","#ffe08a","rgba(255,255,255,.34)","#ffe7a8","#8a0d0d","rgba(255,255,255,.16)"],barca:["#b00a4e","#0a479c","#ffffff","#ffe3ef","#ffd24a","rgba(255,255,255,.34)","#ffe08a","#4a0020","rgba(255,255,255,.16)"],juve:["#34353b","#0e0e10","#ffffff","#d9dbe3","#ffffff","rgba(255,255,255,.42)","#ffffff","#111111","rgba(255,255,255,.14)"],dortmund:["#ffe21a","#f2b705","#14110a","#4a3f08","#3b3000","rgba(0,0,0,.22)","#fff3a0","#2a2200","rgba(0,0,0,.09)"],madrid:["#3f6bd8","#1a3a96","#ffffff","#e3ecff","#f6e2a2","rgba(255,255,255,.34)","#e6f0ff","#1a3a96","rgba(255,255,255,.16)"]},ie=e=>{const r=e.toUpperCase();return r.includes("MILAN")?"milan":r.includes("ARSENAL")?"arsenal":r.includes("PARIS")||r.includes("PSG")?"psg":r.includes("MANCHESTER")||r.includes("UNITED")?"united":r.includes("BARCELONA")||r.includes("BARCA")?"barca":r.includes("JUVENTUS")?"juve":r.includes("DORTMUND")||r.includes("BORUSSIA")?"dortmund":r.includes("MADRID")?"madrid":""},z=f(".team-card").map(e=>{const r=e.querySelector("h3")?.textContent.trim()||"";return{card:e,name:r,key:ie(r),imgEl:e.querySelector(".team-emblem img")}}).filter(e=>t[e.key]),S=a("#teamProfileModal"),q=a("#squadOpenBtn");if(!z.length||!S||!q)return;const L=document.createElement("div");L.className="sq",L.id="squadView",L.setAttribute("role","dialog"),L.setAttribute("aria-modal","true"),L.setAttribute("aria-hidden","true"),L.setAttribute("aria-labelledby","sqTitle"),L.innerHTML=`
+${body}</div>
+<div class="pt-legend"><span><i class="q1"></i>1st – 2nd · Qualifier 1</span><span><i class="el"></i>3rd – 4th · Eliminator</span><span><i class="out"></i>5th – 8th · Eliminated</span></div>
+<p class="pt-note">Win ${PTS_WIN} pts · Draw ${PTS_DRAW} pt · Loss ${PTS_LOSS} · Level on points? Goal difference (GD) decides · Top 4 move into the playoffs.</p>
+</div>`;
+  }
+  function countUp() {
+    if (reduce) return;
+    $$('.pt [data-to]').forEach(el => {
+      const to = +el.dataset.to || 0; if (!to) return;
+      const t0 = performance.now(), dur = 900 + Math.min(to, 30) * 12;
+      const step = now => { const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      el.textContent = '0'; requestAnimationFrame(step);
+    });
+  }
+  /* Every time the table opens it re-reads all results, starts with the teams in their pre-match order and
+     glides each one into its true position (rank numbers update on the way, ▲▼ chips show how far it moved). */
+  function settleTable() {
+    countUp();
+    const order = computeTable().rows.map(r => r.name), els = $$('.pt-row', list);
+    if (!els.length) return;
+    const tops = els.map(e => e.offsetTop), base = teamNames.slice();
+    els.forEach((el, newIdx) => {
+      const oldIdx = base.indexOf(order[newIdx]), moved = oldIdx - newIdx;     // moved > 0 = climbed
+      if (!moved) return;
+      const delay = 900 + newIdx * 110, dur = 1100, pos = el.querySelector('.pt-pos b');
+      const chip = document.createElement('u'); chip.className = 'pt-mv ' + (moved > 0 ? 'up' : 'dn'); chip.textContent = (moved > 0 ? '▲' : '▼') + Math.abs(moved); chip.setAttribute('aria-hidden', 'true');
+      el.querySelector('.pt-pos').appendChild(chip);
+      if (reduce || !el.animate) return;
+      el.style.zIndex = moved > 0 ? 4 : 3; if (pos) pos.textContent = oldIdx + 1;
+      setTimeout(() => { if (pos) pos.textContent = newIdx + 1; }, delay + dur * 0.5);
+      const a = el.animate([{ transform: `translateY(${tops[oldIdx] - tops[newIdx]}px)` }, { transform: 'translateY(0)' }], { duration: dur, delay, easing: 'cubic-bezier(.22,.9,.25,1)', fill: 'backwards' });
+      a.onfinish = a.oncancel = () => { el.style.zIndex = ''; };
+      chip.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 420, delay: delay + dur - 150, easing: 'cubic-bezier(.2,.9,.3,1.4)', fill: 'backwards' });
+      if (moved > 0) el.animate([{ boxShadow: '0 6px 18px rgba(40,70,140,.09)' }, { boxShadow: '0 0 0 3px rgba(255,212,94,.8),0 14px 34px rgba(217,166,58,.45)', offset: .55 }, { boxShadow: '0 6px 18px rgba(40,70,140,.09)' }], { duration: 1500, delay: delay + 250, easing: 'ease-in-out', fill: 'backwards' });
+    });
+    lastOrder = order;
+  }
+  window.LFCLResults = { computeTable, resultFor, fmtGD, TOTAL: TOTAL_LEAGUE_MATCHES };      // used by the Match Centre
+  function render(index) {
+    current = index; const group = groups[index];
+    $$('button', tabs).forEach((b, i) => { b.setAttribute('aria-selected', String(i === index)); b.tabIndex = i === index ? 0 : -1; });
+    const at = $$('button', tabs)[index]; if (at) tabs.scrollTo({ left: Math.max(0, at.offsetLeft - (tabs.clientWidth - at.offsetWidth) / 2), behavior: reduce ? 'auto' : 'smooth' });
+    panel.dataset.stage = group.playoff ? 'playoffs' : group.table ? 'points' : 'group'; panel.dataset.view = '';
+    heading.innerHTML = `${group.playoff ? 'PLAYOFF BRACKET · ROAD TO THE FINAL' : group.table ? 'POINTS TABLE · LEAGUE STANDINGS' : group.title}<span>${group.playoff ? 'MATCHES 29–32' : group.table ? '8 TEAMS · 28 MATCHES' : '4 MATCHES'}</span>`;
+    list.className = group.playoff ? 'fixture-list is-bracket' : group.table ? 'fixture-list is-table' : 'fixture-list'; if (!group.playoff && pbRO) { pbRO.disconnect(); pbRO = null; }
+    if (group.table) { list.innerHTML = pointsTable(); requestAnimationFrame(settleTable); return; }
+    if (group.playoff) { list.innerHTML = bracket(); requestAnimationFrame(() => { drawBracket(true); watchBracket(); }); return; }
+    const res = resultMap();
+    list.innerHTML = group.matches.map((m, i) => {
+      const r = orient(res.get((index + 1) + '|' + pairKey(m.a, m.b)), m.a) || {}, sc = r.played ? r : null;
+      const side = (s, base) => sc ? `${base} ${sc.win === 'd' ? 'is-draw' : sc.win === s ? 'is-win' : 'is-lose'}` : base;
+      const vs = sc ? `<span class="fixture-vs is-score" role="text" aria-label="Full time: ${esc(m.a)} ${sc.ga}, ${esc(m.b)} ${sc.gb}"><b><em class="${sc.win === 'a' ? 'w' : ''}">${sc.ga}</em><i>–</i><em class="${sc.win === 'b' ? 'w' : ''}">${sc.gb}</em></b></span>` : '<span class="fixture-vs"><b>VS</b></span>';
+      const verdict = sc ? (sc.win === 'd' ? 'Draw' : esc(sc.win === 'a' ? m.a : m.b) + ' win') : '';
+      const foot = sc ? `<span class="fm-ft">FULL TIME · ${verdict}</span>` : '<span>Result awaited</span>';
+      return `<article class="fixture-match${sc ? ' is-played win-' + sc.win : ''}" role="button" tabindex="0" aria-label="Match ${m.n}: ${esc(m.a)} versus ${esc(m.b)}${sc ? `, full time ${sc.ga} ${sc.gb}` : ''} — open ${sc ? 'the match report' : 'both line-ups'}" data-a="${esc(m.a)}" data-b="${esc(m.b)}" data-n="${m.n}" data-round="${index + 1}" style="--i:${i};--ca:${tint[m.a] || '247,199,94'};--cb:${tint[m.b] || '247,199,94'}">${crestBg(m.a, 'home')}${crestBg(m.b, 'away')}<div class="fm-top"><span class="fm-no">MATCH ${m.n}</span><span class="fm-meta">Group stage · Round ${index + 1}</span></div>${teamMarkup(m.a, side('a', 'home'))}${vs}${teamMarkup(m.b, side('b', 'away'))}<div class="fm-foot">${foot}<span class="fm-cta">${sc ? 'Match report' : 'See line-ups'} <i>→</i></span></div></article>`;
+    }).join('');
+  }
+  groups.forEach((g, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'fixture-tab'; b.textContent = g.label;
+    b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === 0 ? 'true' : 'false'); b.tabIndex = i === 0 ? 0 : -1;
+    b.addEventListener('click', () => render(i)); tabs.appendChild(b);
+  });
+  tabs.addEventListener('keydown', e => {                          // arrow-key navigation between rounds
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault();
+    const n = (current + (e.key === 'ArrowRight' ? 1 : -1) + groups.length) % groups.length; render(n); $$('button', tabs)[n].focus();
+  });
+  let firstRender = true;
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open)); panel.hidden = !open;
+    if (open && firstRender) { render(0); firstRender = false; }
+    if (open) panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+  });
+  window.addEventListener('lfcl:results', () => { if (!panel.hidden && !firstRender) render(current); });      // scores refreshed -> redraw the open tab
+})();
+
+/* ---------- section height calibration for content-visibility (keeps #anchor jumps exact) ---------- */
+(function calibrateSections() {
+  const secs = $$('main>section:not(.hero),.footer-sponsors');
+  if (!secs.length || !('contentVisibility' in document.documentElement.style)) return;
+  function run() {
+    const y = scrollY;
+    secs.forEach(s => { s.style.contentVisibility = 'visible'; });
+    const hs = secs.map(s => {                                      // one layout pass for all sections
+      const cs = getComputedStyle(s);
+      const extra =                                                  // intrinsic size always sizes the content box
+        parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+      return Math.max(0, s.getBoundingClientRect().height - extra);
+    });
+    secs.forEach((s, i) => { s.style.contentVisibility = ''; if (hs[i]) s.style.setProperty('--cis', hs[i] + 'px'); });
+    if (scrollY !== y) scrollTo(0, y);
+  }
+  if (document.readyState === 'complete') run(); else addEventListener('load', run, { once: true });
+  addEventListener('resize', debounce(run, 500));
+})();
+
+
+/* ---------- fan-zone lyrics background: pause the roll while the section is off-screen ---------- */
+(function lyricsBg() {
+  const sec = document.getElementById('quiz'); if (!sec || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(es => es.forEach(e => sec.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '120px 0px' }).observe(sec);
+})();
+
+
+/* ==========================================================================
+   SQUAD DATA — player names, ages, prices, photos  (merged from squad-data.js)
+   Each part runs in its own try-block, so one problem can never stop the others.
+   ========================================================================== */
+/* player list: see PLAYERS section at the top of this file */
+
+
+/* ==========================================================================
+   SQUAD VIEW  (merged from squad.js)
+   Each part runs in its own try-block, so one problem can never stop the others.
+   ========================================================================== */
+try {
+/* ==========================================================================
+   LFCL — SQUAD VIEW
+   Adds a "MEET THE SQUAD" button to the owner/team profile modal. The button
+   opens a full-screen squad page with all 10 players of that franchise
+   (photo, number, position, age, category, auction price), a position filter,
+   team-to-team navigation and a large player spotlight.
+   Data: squad-data.js   ·   Styles: squad.css   ·   Photos: assets/players/
+   ========================================================================== */
+(function LFCLSquads() {
+  'use strict';
+  const DATA = window.LFCL_SQUADS;
+  if (!DATA) return;
+  // full names: use player-names.js when filled in; otherwise show only the complete words (never a dangling "…")
+  const FULL = window.LFCL_FULL_NAMES || {};
+  Object.keys(DATA).forEach(k => (DATA[k].players || []).forEach(p => {
+    const f = (FULL[p.no] || '').trim();
+    if (f) p.name = f;
+    else if (/(…|\.\.)\s*$/.test(p.name)) p.name = p.name.replace(/\s*(…|\.\.)\s*$/, '').replace(/\s+\S+$/, '').trim();
+  }));
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad = n => String(n).padStart(2, '0');
+  // share the page's reference-counted scroll lock when it exists
+  const lock = (typeof scrollLock !== 'undefined') ? scrollLock : {
+    n: 0,
+    add() { if (this.n++ === 0) document.body.classList.add('profile-scroll-locked'); },
+    remove() { if (this.n > 0 && --this.n === 0) document.body.classList.remove('profile-scroll-locked'); }
+  };
+
+  const POS_FULL = { GK: 'GOALKEEPER', DEF: 'DEFENDER', MID: 'MIDFIELDER', FWD: 'FORWARD' };
+  const POS_ORDER = { GK: 0, DEF: 1, MID: 2, FWD: 3 };
+  const FILTERS = [['ALL', 'ALL PLAYERS'], ['GK', 'GOALKEEPERS'], ['DEF', 'DEFENDERS'], ['MID', 'MIDFIELDERS'], ['FWD', 'FORWARDS']];
+
+  // colour maths done here (not in CSS color-mix) so every browser shows the club theme
+  const MIXES = [["a", "a", 18], ["a", "a", 20], ["a", "a", 24], ["a", "a", 30], ["a", "a", 34], ["a", "a", 45], ["a", "a", 48], ["a", "a", 55], ["b", "a", 26], ["bg2", "a", 55], ["bg2", "a", 65], ["bg2", "a", 92], ["bg3", "a", 92], ["glow", "a", 10], ["glow", "a", 26], ["glow", "a", 30], ["glow", "a", 32], ["glow", "a", 35], ["glow", "a", 45], ["glow", "a", 50], ["glow", "a", 60], ["glow", "a", 65], ["glow", "a", 70], ["glow", "w", 15], ["glow", "w", 25], ["glow", "w", 30], ["glow", "w", 40], ["glow", "w", 45], ["bg2", "a", 85], ["bg2", "a", 40], ["bg2", "a", 75], ["bg1", "a", 92], ["bg1", "a", 85], ["bg3", "a", 90], ["glow", "a", 15], ["glow", "a", 20], ["glow", "a", 55], ["glow", "a", 80]];
+  const hexRgb = h => { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; };
+  const paintTheme = (el, cols) => {
+    MIXES.forEach(([n, k, v]) => {
+      const c = cols[n]; if (!c) return; const [r, g, b] = hexRgb(c); let out;
+      if (k === 'a') out = `rgba(${r},${g},${b},${(v / 100).toFixed(2)})`;
+      else { const t = k === 'w' ? 255 : 0, f = v / 100, m = x => Math.round(x * (1 - f) + t * f); out = `rgb(${m(r)},${m(g)},${m(b)})`; }
+      el.style.setProperty(`--${n}-${k}${v}`, out);
+    });
+  };
+
+  // per-club backdrop palette: [deep, rich, shadow, glow] — matches each club's real colours
+  const THEME = {
+    milan:     ['#3a0610', '#c8102e', '#1a0307', '#ff5a6b'],
+    arsenal:   ['#3d0a10', '#d3161f', '#1c0508', '#ff7a7f'],
+    psg:       ['#071445', '#1f4fd0', '#040b2c', '#6fa3ff'],
+    united:    ['#4a0a0c', '#d3201a', '#210405', '#ff6a55'],
+    barca:     ['#0b1450', '#a50044', '#060a30', '#f2b13c'],
+    juve:      ['#111114', '#4a4c54', '#08080a', '#ffffff'],
+    dortmund:  ['#2b2400', '#b89600', '#161200', '#ffe21a'],
+    madrid:    ['#0a1a5e', '#3a64d0', '#050c33', '#d8eaff']
+  };
+  // tile / card palette per club: [start, end, text, muted text, accent, border, light chip, dark chip text, fact-box]
+  const SQT = {
+    milan:     ['#d4122e', '#7d0a1c', '#ffffff', '#ffe1e4', '#ffd0d6', 'rgba(255,255,255,.34)', '#ffd9dd', '#7d0a1c', 'rgba(255,255,255,.16)'],
+    arsenal:   ['#ef2b2d', '#a30d12', '#ffffff', '#ffe6e6', '#ffe3a3', 'rgba(255,255,255,.34)', '#ffe9c2', '#8c0b10', 'rgba(255,255,255,.16)'],
+    psg:       ['#2a63e6', '#0a2a86', '#ffffff', '#dbe6ff', '#ff9aa4', 'rgba(255,255,255,.34)', '#dbe6ff', '#0a2a86', 'rgba(255,255,255,.16)'],
+    united:    ['#e0301e', '#a31010', '#ffffff', '#ffe5e0', '#ffe08a', 'rgba(255,255,255,.34)', '#ffe7a8', '#8a0d0d', 'rgba(255,255,255,.16)'],
+    barca:     ['#b00a4e', '#0a479c', '#ffffff', '#ffe3ef', '#ffd24a', 'rgba(255,255,255,.34)', '#ffe08a', '#4a0020', 'rgba(255,255,255,.16)'],
+    juve:      ['#34353b', '#0e0e10', '#ffffff', '#d9dbe3', '#ffffff', 'rgba(255,255,255,.42)', '#ffffff', '#111111', 'rgba(255,255,255,.14)'],
+    dortmund:  ['#ffe21a', '#f2b705', '#14110a', '#4a3f08', '#3b3000', 'rgba(0,0,0,.22)', '#fff3a0', '#2a2200', 'rgba(0,0,0,.09)'],
+    madrid:    ['#3f6bd8', '#1a3a96', '#ffffff', '#e3ecff', '#f6e2a2', 'rgba(255,255,255,.34)', '#e6f0ff', '#1a3a96', 'rgba(255,255,255,.16)']
+  };
+
+
+  const keyOf = name => {
+    const n = name.toUpperCase();
+    if (n.includes('MILAN')) return 'milan';
+    if (n.includes('ARSENAL')) return 'arsenal';
+    if (n.includes('PARIS') || n.includes('PSG')) return 'psg';
+    if (n.includes('MANCHESTER') || n.includes('UNITED')) return 'united';
+    if (n.includes('BARCELONA') || n.includes('BARCA')) return 'barca';
+    if (n.includes('JUVENTUS')) return 'juve';
+    if (n.includes('DORTMUND') || n.includes('BORUSSIA')) return 'dortmund';
+    if (n.includes('MADRID')) return 'madrid';
+    return '';
+  };
+
+  // team order follows the franchise cards on the page
+  const teams = $$('.team-card').map(card => {
+    const name = card.querySelector('h3')?.textContent.trim() || '';
+    return { card, name, key: keyOf(name), imgEl: card.querySelector('.team-emblem img') };
+  }).filter(t => DATA[t.key]);
+  const teamModal = $('#teamProfileModal'), openBtn = $('#squadOpenBtn');
+  if (!teams.length || !teamModal || !openBtn) return;
+
+  /* ---------------------------------------------------------------- shell */
+  const root = document.createElement('div');
+  root.className = 'sq'; root.id = 'squadView';
+  root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-hidden', 'true'); root.setAttribute('aria-labelledby', 'sqTitle');
+  root.innerHTML = `
     <div class="sq-bg" aria-hidden="true">
       <i class="b1"></i><i class="b2"></i><i class="b3"></i>
       <svg class="sq-pitch" viewBox="0 0 1200 700" fill="none" stroke="currentColor" stroke-width="2">
@@ -49,14 +1350,14 @@ ${R}</div>
     <div class="sq-scroll" data-lenis-prevent>
       <header class="sq-top">
         <div class="sq-top-in">
-          <button type="button" class="sq-btn sq-back" aria-label="Back to team owners"><span aria-hidden="true">\u2039</span><span class="lbl-d">BACK TO OWNERS</span><span class="lbl-m">BACK</span></button>
+          <button type="button" class="sq-btn sq-back" aria-label="Back to team owners"><span aria-hidden="true">‹</span><span class="lbl-d">BACK TO OWNERS</span><span class="lbl-m">BACK</span></button>
           <div class="sq-topname" aria-hidden="true"></div>
           <div class="sq-teamnav">
-            <button type="button" class="sq-btn sq-round sq-tprev" aria-label="Previous team squad">\u2039</button>
+            <button type="button" class="sq-btn sq-round sq-tprev" aria-label="Previous team squad">‹</button>
             <span class="sq-tcount" aria-live="polite"></span>
-            <button type="button" class="sq-btn sq-round sq-tnext" aria-label="Next team squad">\u203A</button>
+            <button type="button" class="sq-btn sq-round sq-tnext" aria-label="Next team squad">›</button>
           </div>
-          <button type="button" class="sq-btn sq-round sq-close" aria-label="Close squad">\xD7</button>
+          <button type="button" class="sq-btn sq-round sq-close" aria-label="Close squad">×</button>
         </div>
       </header>
       <div class="sq-wrap">
@@ -67,7 +1368,7 @@ ${R}</div>
     <div class="sq-spot" data-lenis-prevent aria-hidden="true">
       <div class="sq-spot-card" role="document">
         <img class="sq-spot-crest" alt="" aria-hidden="true"><div class="sq-spot-big" aria-hidden="true"></div>
-        <button type="button" class="sq-btn sq-round sq-spot-x" aria-label="Close player profile">\xD7</button>
+        <button type="button" class="sq-btn sq-round sq-spot-x" aria-label="Close player profile">×</button>
         <div class="sq-spot-photo"><img alt=""></div>
         <div class="sq-spot-body">
           <div class="sq-spot-top" style="--k:0"><span class="sq-spot-no"></span><span class="sq-tier"></span></div>
@@ -80,45 +1381,606 @@ ${R}</div>
             <div class="sq-fact gold"><small>AUCTION PRICE</small><b data-f="price"></b></div>
           </div>
           <div class="sq-spot-nav" style="--k:4">
-            <button type="button" class="sq-btn sq-sp-prev" aria-label="Previous player">\u2039 PREV</button>
+            <button type="button" class="sq-btn sq-sp-prev" aria-label="Previous player">‹ PREV</button>
             <span class="sq-spot-count" aria-live="polite"></span>
-            <button type="button" class="sq-btn sq-sp-next" aria-label="Next player">NEXT \u203A</button>
+            <button type="button" class="sq-btn sq-sp-next" aria-label="Next player">NEXT ›</button>
           </div>
         </div>
       </div>
-    </div>`,document.body.appendChild(L);const K=a(".sq-main",L),Z=a(".sq-scroll",L),U=a(".sq-spot",L),he=a(".sq-dock",L),de=a(".sq-spot-photo",U),Ae=a("img",de),I=a(".sq-spot-body",U);f(".profile-dialog").forEach(e=>e.setAttribute("data-lenis-prevent",""));let D=0,ce="ALL",ae=[],re=0,se=!1,pe=null,Ee=0;const Se=e=>e.imgEl?.getAttribute("src")||"",m=e=>e.imgEl?.dataset.fb||"",y=e=>e.replace(/[^A-Za-z ]/g,"").split(/\s+/).filter(Boolean).slice(0,2).map(r=>r[0]).join("").toUpperCase()||"LF",T=e=>e.players.slice().sort((r,d)=>A[r.pos]-A[d.pos]||r.no-d.no);function j(e,r){e.onerror=()=>{const d=m(r);if(d&&e.getAttribute("src")!==d){e.src=d;return}e.onerror=null,e.hidden=!0;const E=e.parentElement;if(E&&E.classList.contains("sq-crest")&&!a(".sq-initials",E)){const O=document.createElement("span");O.className="sq-initials",O.textContent=y(r.name),E.append(O)}},e.hidden=!1,e.src=Se(r)}function H(e){const r=t[e];if(!r||r._warm)return;r._warm=!0;const d=()=>r.players.forEach(E=>{const O=new Image;O.decoding="async",O.src=E.photo});(window.requestIdleCallback||(E=>setTimeout(E,60)))(d)}z.forEach((e,r)=>{const d=document.createElement("button");d.type="button",d.className="sq-dock-btn",d.dataset.i=r,d.setAttribute("aria-label",`${t[e.key].name} squad`),d.title=t[e.key].name;const E=document.createElement("img");E.alt="",E.decoding="async",d.appendChild(E),he.appendChild(d),j(E,e)});function Y(e){f("[data-to]",e).forEach(r=>{const d=parseFloat(r.dataset.to),E=+(r.dataset.dec||0),O=ye=>E?ye.toFixed(E):String(Math.round(ye));if(u){r.textContent=O(d);return}const _=performance.now()+750,J=1200;r.textContent=O(0);const be=ye=>{if(!se||!r.isConnected)return;const ue=Math.min(1,Math.max(0,(ye-_)/J)),P=1-Math.pow(1-ue,3);r.textContent=O(d*P),ue<1&&requestAnimationFrame(be)};requestAnimationFrame(be)})}function W(){const e=z[D],r=t[e.key],d=T(r);L.style.setProperty("--a",r.a),L.style.setProperty("--b",r.b);const E=k[e.key]||k.milan;{const P=V[e.key]||V.milan;["s1","s2","sx","sm","sa","sb","cs","cd","sf"].forEach((ee,qe)=>L.style.setProperty("--"+ee,P[qe])),L.dataset.team=e.key}L.style.setProperty("--bg1",E[0]),L.style.setProperty("--bg2",E[1]),L.style.setProperty("--bg3",E[2]),L.style.setProperty("--glow",E[3]),G(L,{a:r.a,b:r.b,bg1:E[0],bg2:E[1],bg3:E[2],glow:E[3]});{const P=a(".sq-topname",L);P&&(P.textContent=r.name)}{const P=a(".sq-spot-crest",L);P&&j(P,e)}{const P=r.a.replace("#",""),ee=(parseInt(P.slice(0,2),16)*299+parseInt(P.slice(2,4),16)*587+parseInt(P.slice(4,6),16)*114)/1e3;L.style.setProperty("--on",ee>150?"#10131c":"#fff")}a(".sq-tcount",L).textContent=`${v(D+1)} / ${v(z.length)}`,f(".sq-dock-btn",he).forEach(P=>{const ee=+P.dataset.i===D;P.classList.toggle("is-on",ee),ee?P.setAttribute("aria-current","true"):P.removeAttribute("aria-current")}),j(a(".sq-mark img",L),e);const O=d.reduce((P,ee)=>P+ee.price,0),_=d.reduce((P,ee)=>P+ee.age,0)/d.length,J=d.reduce((P,ee)=>ee.price>P.price?ee:P,d[0]),be=d.map(P=>P.age),ye={ALL:d.length};d.forEach(P=>{ye[P.pos]=(ye[P.pos]||0)+1});const ue=r.name.split(/\s+/).map((P,ee)=>`<span class="w" style="--k:${ee}"><b>${c(P)}</b></span>`).join("");K.innerHTML=`
+    </div>`;
+  document.body.appendChild(root);
+
+  const main = $('.sq-main', root), scroller = $('.sq-scroll', root), spot = $('.sq-spot', root), dock = $('.sq-dock', root);
+  const spotPhoto = $('.sq-spot-photo', spot), spotImg = $('img', spotPhoto), spotBody = $('.sq-spot-body', spot);
+
+  // let the mouse wheel scroll inside the existing profile dialogs when Lenis smooth-scroll is active
+  $$('.profile-dialog').forEach(d => d.setAttribute('data-lenis-prevent', ''));
+
+  /* ---------------------------------------------------------------- state */
+  let idx = 0, filter = 'ALL', visible = [], spotAt = 0, isOpen = false, lastFocus = null, raf = 0;
+
+  const crestSrc = t => t.imgEl?.getAttribute('src') || '';
+  const crestFb = t => t.imgEl?.dataset.fb || '';
+  const initials = name => name.replace(/[^A-Za-z ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'LF';
+  const sortedPlayers = sq => sq.players.slice().sort((a, b) => (POS_ORDER[a.pos] - POS_ORDER[b.pos]) || (a.no - b.no));
+
+  function setCrest(img, t) {
+    img.onerror = () => {
+      const fb = crestFb(t);
+      if (fb && img.getAttribute('src') !== fb) { img.src = fb; return; }
+      img.onerror = null; img.hidden = true;
+      const holder = img.parentElement;
+      if (holder && holder.classList.contains('sq-crest') && !$('.sq-initials', holder)) {
+        const f = document.createElement('span'); f.className = 'sq-initials'; f.textContent = initials(t.name); holder.append(f);
+      }
+    };
+    img.hidden = false; img.src = crestSrc(t);
+  }
+
+  function prefetch(key) {
+    const sq = DATA[key]; if (!sq || sq._warm) return; sq._warm = true;
+    const run = () => sq.players.forEach(p => { const i = new Image(); i.decoding = 'async'; i.src = p.photo; });
+    (window.requestIdleCallback || (f => setTimeout(f, 60)))(run);
+  }
+
+  /* ------------------------------------------------------------ team dock */
+  teams.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'sq-dock-btn'; b.dataset.i = i;
+    b.setAttribute('aria-label', `${DATA[t.key].name} squad`); b.title = DATA[t.key].name;
+    const im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; b.appendChild(im);
+    dock.appendChild(b); setCrest(im, t);
+  });
+
+  /* --------------------------------------------------------------- render */
+  function countUp(scope) {
+    $$('[data-to]', scope).forEach(el => {
+      const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0);
+      const fmt = v => dec ? v.toFixed(dec) : String(Math.round(v));
+      if (reduce) { el.textContent = fmt(to); return; }
+      const t0 = performance.now() + 750, dur = 1200;
+      el.textContent = fmt(0);
+      const tick = now => {
+        if (!isOpen || !el.isConnected) return;
+        const p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(to * e);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function render() {
+    const t = teams[idx], sq = DATA[t.key], players = sortedPlayers(sq);
+    root.style.setProperty('--a', sq.a); root.style.setProperty('--b', sq.b);
+    const th = THEME[t.key] || THEME.milan; { const sp = SQT[t.key] || SQT.milan; ['s1','s2','sx','sm','sa','sb','cs','cd','sf'].forEach((k, n) => root.style.setProperty('--' + k, sp[n])); root.dataset.team = t.key; }
+    root.style.setProperty('--bg1', th[0]); root.style.setProperty('--bg2', th[1]); root.style.setProperty('--bg3', th[2]); root.style.setProperty('--glow', th[3]); paintTheme(root, { a: sq.a, b: sq.b, bg1: th[0], bg2: th[1], bg3: th[2], glow: th[3] }); { const tn = $('.sq-topname', root); if (tn) tn.textContent = sq.name; } { const sc = $('.sq-spot-crest', root); if (sc) setCrest(sc, t); } { const h = sq.a.replace('#',''), L = (parseInt(h.slice(0,2),16)*299 + parseInt(h.slice(2,4),16)*587 + parseInt(h.slice(4,6),16)*114) / 1000; root.style.setProperty('--on', L > 150 ? '#10131c' : '#fff'); }
+    $('.sq-tcount', root).textContent = `${pad(idx + 1)} / ${pad(teams.length)}`;
+    $$('.sq-dock-btn', dock).forEach(b => { const on = +b.dataset.i === idx; b.classList.toggle('is-on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    setCrest($('.sq-mark img', root), t);
+
+    const total = players.reduce((s, p) => s + p.price, 0);
+    const avgAge = players.reduce((s, p) => s + p.age, 0) / players.length;
+    const top = players.reduce((m, p) => (p.price > m.price ? p : m), players[0]);
+    const ages = players.map(p => p.age);
+    const counts = { ALL: players.length };
+    players.forEach(p => { counts[p.pos] = (counts[p.pos] || 0) + 1; });
+    const words = sq.name.split(/\s+/).map((w, k) => `<span class="w" style="--k:${k}"><b>${esc(w)}</b></span>`).join('');
+
+    main.innerHTML = `
       <section class="sq-hero">
-        <div class="sq-crest"><img alt="${c(r.name)} crest" decoding="async"></div>
+        <div class="sq-crest"><img alt="${esc(sq.name)} crest" decoding="async"></div>
         <div class="sq-title">
-          <p class="sq-kicker">LFCL \xB7 SEASON 01 \xB7 OFFICIAL SQUAD</p>
-          <h2 id="sqTitle" aria-label="${c(r.name)} squad">${ue}</h2>
-          <p class="sq-sub">MEET THE PLAYERS \xB7 <b>${d.length}</b> IN THE SQUAD</p>
-          <p class="sq-lede">${c(oe(r.name))} left the auction with ${d.length} players and a bill of ${O} lakh. The biggest bid of the night: ${c(J.name)}, at ${J.price} lakh.</p>
+          <p class="sq-kicker">LFCL · SEASON 01 · OFFICIAL SQUAD</p>
+          <h2 id="sqTitle" aria-label="${esc(sq.name)} squad">${words}</h2>
+          <p class="sq-sub">MEET THE PLAYERS · <b>${players.length}</b> IN THE SQUAD</p>
+          <p class="sq-lede">${esc(nice(sq.name))} left the auction with ${players.length} players and a bill of ${total} lakh. The biggest bid of the night: ${esc(top.name)}, at ${top.price} lakh.</p>
         </div>
       </section>
       <section class="sq-stats" aria-label="Squad statistics">
-        <div class="sq-stat" style="--i:0"><small>SQUAD SIZE</small><b><i data-to="${d.length}">${d.length}</i></b><span>PLAYERS</span></div>
-        <div class="sq-stat" style="--i:1"><small>TOTAL AUCTION SPEND</small><b><i data-to="${O}">${O}</i><em>LAKH</em></b><span>AVG ${(O/d.length).toFixed(1)} LAKH PER PLAYER</span></div>
-        <div class="sq-stat" style="--i:2"><small>AVERAGE AGE</small><b><i data-to="${_.toFixed(1)}" data-dec="1">${_.toFixed(1)}</i><em>YRS</em></b><span>YOUNGEST ${Math.min(...be)} \xB7 OLDEST ${Math.max(...be)}</span></div>
-        <div class="sq-stat" style="--i:3"><small>TOP BUY</small><b class="sm">${c(J.name)}</b><span>${J.price} LAKH \xB7 #${J.no}</span></div>
+        <div class="sq-stat" style="--i:0"><small>SQUAD SIZE</small><b><i data-to="${players.length}">${players.length}</i></b><span>PLAYERS</span></div>
+        <div class="sq-stat" style="--i:1"><small>TOTAL AUCTION SPEND</small><b><i data-to="${total}">${total}</i><em>LAKH</em></b><span>AVG ${(total / players.length).toFixed(1)} LAKH PER PLAYER</span></div>
+        <div class="sq-stat" style="--i:2"><small>AVERAGE AGE</small><b><i data-to="${avgAge.toFixed(1)}" data-dec="1">${avgAge.toFixed(1)}</i><em>YRS</em></b><span>YOUNGEST ${Math.min(...ages)} · OLDEST ${Math.max(...ages)}</span></div>
+        <div class="sq-stat" style="--i:3"><small>TOP BUY</small><b class="sm">${esc(top.name)}</b><span>${top.price} LAKH · #${top.no}</span></div>
       </section>
       <div class="sq-filters" role="tablist" aria-label="Filter players by position">
-        ${g.filter(([P])=>ye[P]).map(([P,ee])=>`<button type="button" class="sq-chip" role="tab" data-f="${P}" aria-selected="${P==="ALL"}">${ee}<i>${ye[P]}</i></button>`).join("")}
+        ${FILTERS.filter(([k]) => counts[k]).map(([k, label]) => `<button type="button" class="sq-chip" role="tab" data-f="${k}" aria-selected="${k === 'ALL'}">${label}<i>${counts[k]}</i></button>`).join('')}
       </div>
       <div class="sq-grid is-anim" role="list">
-        ${d.map((P,ee)=>le(P,ee,r)).join("")}
+        ${players.map((p, i) => card(p, i, sq)).join('')}
       </div>
-      <p class="sq-hint">Tap any player to read their full profile</p>`,j(a(".sq-crest img",K),e),ce="ALL",ae=d,Y(K),H(z[(D+1)%z.length].key)}const oe=e=>String(e).toLowerCase().replace(/(^|[\s-])([a-z])/g,(r,d,E)=>d+E.toUpperCase()).replace(/^Ac /,"AC ").replace(/^Fc /,"FC ");function le(e,r,d){const E=e.role||b[e.pos],O=e.name.split(" "),_=O.length>1?O[0]:"",J=O.length>1?O.slice(1).join(" "):e.name;return`<article class="sq-card" role="listitem" tabindex="0" data-i="${r}" data-pos="${e.pos}" style="--i:${r}" aria-label="${c(e.name)}, ${c(E)}, number ${e.no}. Open profile">
+      <p class="sq-hint">Tap any player to read their full profile</p>`;
+
+    setCrest($('.sq-crest img', main), t);
+    filter = 'ALL'; visible = players;
+    countUp(main);
+    prefetch(teams[(idx + 1) % teams.length].key);
+  }
+
+  const nice = n => String(n).toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/^Ac /, 'AC ').replace(/^Fc /, 'FC ');
+
+  function card(p, i, sq) {
+    const pos = p.role || POS_FULL[p.pos];
+    const parts = p.name.split(' '), first = parts.length > 1 ? parts[0] : '', last = parts.length > 1 ? parts.slice(1).join(' ') : p.name;
+    return `<article class="sq-card" role="listitem" tabindex="0" data-i="${i}" data-pos="${p.pos}" style="--i:${i}" aria-label="${esc(p.name)}, ${esc(pos)}, number ${p.no}. Open profile">
       <div class="sq-photo">
-        <img src="${c(e.photo)}" width="344" height="400" alt="${c(e.name)} \u2014 ${c(d.name)}" decoding="async" data-ini="${c(y(e.name))}">
-        <span class="sq-no">${v(e.no)}</span>${e.tier?`<span class="sq-tier t-${e.tier}">${e.tier}</span>`:""}
+        <img src="${esc(p.photo)}" width="344" height="400" alt="${esc(p.name)} — ${esc(sq.name)}" decoding="async" data-ini="${esc(initials(p.name))}">
+        <span class="sq-no">${pad(p.no)}</span>${p.tier ? `<span class="sq-tier t-${p.tier}">${p.tier}</span>` : ''}
       </div>
       <div class="sq-info">
-        <h3>${_?`<small>${c(_)}</small>`:""}<span>${c(J)}</span></h3>
-        <div class="sq-meta"><span class="sq-pos">${c(E)}</span><span class="sq-age"><b>${e.age}</b> YRS</span></div>
-        <div class="sq-price"><small>SOLD FOR</small><b>${e.price}</b><em>LAKH</em></div>
+        <h3>${first ? `<small>${esc(first)}</small>` : ''}<span>${esc(last)}</span></h3>
+        <div class="sq-meta"><span class="sq-pos">${esc(pos)}</span><span class="sq-age"><b>${p.age}</b> YRS</span></div>
+        <div class="sq-price"><small>SOLD FOR</small><b>${p.price}</b><em>LAKH</em></div>
       </div>
-    </article>`}L.addEventListener("error",e=>{const r=e.target;if(!(r instanceof HTMLImageElement)||!r.dataset.ini)return;const d=document.createElement("div");d.className="sq-initials",d.textContent=r.dataset.ini,r.replaceWith(d)},!0);function xe(e){ce=e,ae=T(t[z[D].key]).filter(O=>e==="ALL"||O.pos===e),f(".sq-chip",K).forEach(O=>O.setAttribute("aria-selected",String(O.dataset.f===e)));const d=a(".sq-grid",K);let E=0;f(".sq-card",d).forEach(O=>{const _=e==="ALL"||O.dataset.pos===e;O.classList.toggle("is-off",!_),_&&O.style.setProperty("--j",E++)}),d.classList.remove("is-anim","is-refilter"),d.offsetWidth,d.classList.add("is-anim","is-refilter")}function Le(e){const r=t[z[D].key],d=ae[re];if(!d)return;const E=d.role||b[d.pos];Ae.src=d.photo,Ae.alt=`${d.name} \u2014 ${r.name}`,a(".sq-spot-big",U).textContent=d.no,a(".sq-spot-no",U).textContent=`#${d.no}`;const O=a(".sq-tier",U);O.className="sq-tier"+(d.tier?" t-"+d.tier:""),O.textContent=d.tier||"LFCL",O.hidden=!d.tier,a("h3",U).textContent=d.name;const _=a(".sq-spot-team img",U);j(_,z[D]),_.alt="",a(".sq-spot-team span",U).textContent=r.name,a('[data-f="pos"]',U).textContent=E,a('[data-f="age"]',U).textContent=`${d.age} YEARS`,a('[data-f="tier"]',U).textContent=d.tier||"\u2014",a('[data-f="price"]',U).innerHTML=`${d.price}<em>LAKH</em>`,a(".sq-spot-count",U).textContent=`${v(re+1)} / ${v(ae.length)}`,f(".sq-sp-prev,.sq-sp-next",U).forEach(J=>{J.disabled=ae.length<2}),e&&!u&&[de,I].forEach(J=>{J.classList.remove("swap"),J.offsetWidth,J.classList.add("swap")})}function Me(e,r){re=e,Le(!0),U.classList.add("is-open"),U.setAttribute("aria-hidden","false"),Z.inert=!0,U.scrollTop=0,U._from=r||document.activeElement,requestAnimationFrame(()=>a(".sq-spot-x",U).focus())}function ge(){if(!U.classList.contains("is-open"))return;U.classList.remove("is-open"),U.setAttribute("aria-hidden","true"),Z.inert=!1;const e=U._from;e&&e.focus&&document.contains(e)&&e.offsetParent!==null&&e.focus({preventScroll:!0})}function ve(e){ae.length<2||(re=(re+e+ae.length)%ae.length,Le(!0))}let i=!1;function o(e,r){i=!r,L.classList.toggle("is-direct",i),D=e,pe=r?z[e].card:document.activeElement,C.add(),W(),se=!0,Z.scrollTop=0,L.classList.add("is-open"),L.setAttribute("aria-hidden","false"),r&&S.querySelector(".profile-close")?.click(),requestAnimationFrame(()=>a(".sq-close",L).focus({preventScroll:!0}))}function w(e={}){if(!se)return;ge(),se=!1,L.classList.remove("is-open"),L.setAttribute("aria-hidden","true");const r=e.back&&!i;r&&z[D].card.click(),C.remove(),!r&&pe&&pe.focus&&pe.focus({preventScroll:!0})}const $=document.getElementById("squadViewBtn");$&&($.addEventListener("click",()=>o(0,!1)),$.addEventListener("pointerenter",()=>H(z[0].key),{passive:!0,once:!0})),window.LFCLSquadView={open:e=>o(e||0,!1),openPlayer(e,r){const d=z.findIndex(E=>E.key===e);d<0||(o(d,!1),setTimeout(()=>{const E=ae.findIndex(O=>O.no===r);E>=0&&Me(E,document.activeElement)},u?40:520))}};function h(e){D=(e+z.length)%z.length,ge(),W(),Z.scrollTo({top:0,behavior:u?"auto":"smooth"})}function x(e){h(D+e)}q.addEventListener("click",()=>{const e=a("#teamModalName")?.textContent.trim(),r=z.findIndex(d=>d.name===e);r>=0&&o(r,!0)});const B=a("#teamModalName");if(B){const e=()=>{const r=z.find(d=>d.name===B.textContent.trim());r&&H(r.key)};new MutationObserver(e).observe(B,{childList:!0,characterData:!0,subtree:!0}),q.addEventListener("pointerenter",e,{passive:!0})}he.addEventListener("click",e=>{const r=e.target.closest(".sq-dock-btn");r&&+r.dataset.i!==D&&h(+r.dataset.i)}),a(".sq-back",L).addEventListener("click",()=>w({back:!0})),a(".sq-close",L).addEventListener("click",()=>w()),a(".sq-tprev",L).addEventListener("click",()=>x(-1)),a(".sq-tnext",L).addEventListener("click",()=>x(1)),a(".sq-spot-x",U).addEventListener("click",ge),a(".sq-sp-prev",U).addEventListener("click",()=>ve(-1)),a(".sq-sp-next",U).addEventListener("click",()=>ve(1)),U.addEventListener("click",e=>{e.target===U&&ge()}),K.addEventListener("click",e=>{const r=e.target.closest(".sq-chip");if(r){xe(r.dataset.f);return}const d=e.target.closest(".sq-card");if(!d)return;const E=T(t[z[D].key])[+d.dataset.i];Me(Math.max(0,ae.indexOf(E)),d)}),K.addEventListener("keydown",e=>{const r=e.target.closest?.(".sq-card");r&&(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),r.click())}),l&&(K.addEventListener("pointermove",e=>{const r=e.target.closest(".sq-card");!r||e.pointerType!=="mouse"||(cancelAnimationFrame(Ee),Ee=requestAnimationFrame(()=>{const d=r.getBoundingClientRect(),E=(e.clientX-d.left)/d.width,O=(e.clientY-d.top)/d.height;r.classList.add("is-tilting"),r.style.setProperty("--ry",((E-.5)*11).toFixed(2)+"deg"),r.style.setProperty("--rx",((.5-O)*11).toFixed(2)+"deg"),r.style.setProperty("--mx",(E*100).toFixed(1)+"%"),r.style.setProperty("--my",(O*100).toFixed(1)+"%")}))}),K.addEventListener("pointerout",e=>{const r=e.target.closest(".sq-card");!r||r.contains(e.relatedTarget)||(r.classList.remove("is-tilting"),r.style.setProperty("--rx","0deg"),r.style.setProperty("--ry","0deg"))}));let R=0,M=0;L.addEventListener("touchstart",e=>{R=e.changedTouches[0].clientX,M=e.changedTouches[0].clientY},{passive:!0}),L.addEventListener("touchend",e=>{if(!se||e.target.closest(".sq-filters"))return;const r=e.changedTouches[0].clientX-R,d=e.changedTouches[0].clientY-M;Math.abs(r)<70||Math.abs(r)<Math.abs(d)*1.5||(U.classList.contains("is-open")?ve(r<0?1:-1):x(r<0?1:-1))},{passive:!0}),document.addEventListener("keydown",e=>{if(!se)return;const r=a("#portraitLightbox");if(r&&r.classList.contains("is-open"))return;const d=U.classList.contains("is-open");if(e.key==="Escape")e.preventDefault(),e.stopImmediatePropagation(),d?ge():w();else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){if(e.target.closest?.(".sq-filters"))return;e.preventDefault();const E=e.key==="ArrowRight"?1:-1;d?ve(E):x(E)}else if(e.key==="Tab"){const E=d?U:L,O=f('button:not([disabled]),[tabindex="0"]',E).filter(be=>be.getClientRects().length&&!be.closest(".is-off"));if(!O.length)return;const _=O[0],J=O[O.length-1];e.shiftKey&&document.activeElement===_?(e.preventDefault(),J.focus()):!e.shiftKey&&document.activeElement===J?(e.preventDefault(),_.focus()):E.contains(document.activeElement)||(e.preventDefault(),_.focus())}},!0)})()}catch(s){console.error("LFCL: squad.js failed",s)}try{(function(){"use strict";const t=matchMedia("(prefers-reduced-motion:reduce)").matches,n=matchMedia("(hover:hover) and (pointer:fine)").matches,a=".schedule-card,.feature,.contact-card,.sponsor-card,.guest-card,.fixture-match,.fixtures-launch,.quiz-panel,.team-directory-footer",f=".btn,.fixtures-toggle,.nav-links .nav-cta,.schedule-location a",u=".btn,.fixtures-toggle,.fixture-tab,.nav-links .nav-cta,.quiz-next,.schedule-location a";if(t||document.addEventListener("pointerdown",A=>{if(A.button>0)return;const g=A.target.closest(u);if(!g||g.disabled)return;g.classList.add("px-rip");const F=g.getBoundingClientRect(),p=Math.max(F.width,F.height)*2,G=document.createElement("span");G.className="px-ripple",G.style.cssText=`width:${p}px;height:${p}px;left:${A.clientX-F.left-p/2}px;top:${A.clientY-F.top-p/2}px`,g.appendChild(G),G.addEventListener("animationend",()=>G.remove(),{once:!0}),setTimeout(()=>G.remove(),900)},{passive:!0}),!n||t)return;let l=0,c=null;document.addEventListener("pointermove",A=>{if(A.pointerType!=="mouse")return;const g=A.target.closest&&A.target.closest(a);if(c&&c!==g&&(c.classList.remove("px-lit"),c=null),!!g){if(!g.classList.contains("px-has-spot")){g.classList.add("px-has-spot");const F=document.createElement("i");F.className="px-spot",F.setAttribute("aria-hidden","true"),g.appendChild(F)}cancelAnimationFrame(l),l=requestAnimationFrame(()=>{const F=g.getBoundingClientRect();g.style.setProperty("--px",A.clientX-F.left+"px"),g.style.setProperty("--py",A.clientY-F.top+"px"),g.classList.add("px-lit"),c=g})}},{passive:!0}),document.addEventListener("pointerleave",()=>{c&&(c.classList.remove("px-lit"),c=null)},!0);let v=null,C=0;const b=A=>{A.classList.add("px-snap"),A.style.translate="",setTimeout(()=>A.classList.remove("px-snap"),480)};document.addEventListener("pointermove",A=>{if(A.pointerType!=="mouse")return;const g=A.target.closest&&A.target.closest(f);v&&v!==g&&(b(v),v=null),g&&(g.classList.contains("px-mag")||g.classList.add("px-mag"),g.classList.remove("px-snap"),cancelAnimationFrame(C),C=requestAnimationFrame(()=>{const F=g.getBoundingClientRect(),p=(A.clientX-(F.left+F.width/2))/F.width,G=(A.clientY-(F.top+F.height/2))/F.height;g.style.translate=`${(p*9).toFixed(1)}px ${(G*7).toFixed(1)}px`,v=g}))},{passive:!0}),document.addEventListener("pointerout",A=>{const g=A.target.closest&&A.target.closest(f);g&&!g.contains(A.relatedTarget)&&(b(g),v===g&&(v=null))},!0)})()}catch(s){console.error("LFCL: enhance.js failed",s)}try{(function(){"use strict";const s=(l,c=document)=>c.querySelector(l),t=(l,c=document)=>[...c.querySelectorAll(l)],n=matchMedia("(prefers-reduced-motion: reduce)").matches,a=matchMedia("(hover:hover) and (pointer:fine)").matches,f=(l,c,v)=>Math.max(c,Math.min(v,l));(function(){const c=s("#heroCrest");if(!c)return;const v=s(".hc-tilt",c);if(!v)return;let C=!1,b=0,A=0;a&&!n&&(c.addEventListener("pointermove",F=>{const p=c.getBoundingClientRect();b=f((F.clientX-p.left)/p.width*2-1,-1.2,1.2),A=f((F.clientY-p.top)/p.height*2-1,-1.2,1.2),!C&&(C=!0,requestAnimationFrame(()=>{C=!1,v.classList.add("is-live"),v.style.setProperty("--ry",(b*8).toFixed(2)+"deg"),v.style.setProperty("--rx",(-A*6).toFixed(2)+"deg")}))},{passive:!0}),c.addEventListener("pointerleave",()=>{v.classList.remove("is-live"),v.style.setProperty("--rx","0deg"),v.style.setProperty("--ry","0deg")}));const g=()=>{c.classList.remove("is-flash"),c.offsetWidth,c.classList.add("is-flash")};c.addEventListener("click",g),c.addEventListener("keydown",F=>{(F.key==="Enter"||F.key===" ")&&(F.preventDefault(),g())})})();const u=l=>window.__lfclBurst&&window.__lfclBurst(l);(function(){const c=t(".teams .team-card");if(!c.length)return;const v=A=>["milan","arsenal","psg","united","barca","juve","dortmund","madrid"].find(g=>A.classList.contains(g)),C=new Set,b=A=>{const g=v(A);if(!g||C.has(g))return;C.add(g);const F=window.LFCL_SQUADS||window.SQUADS||window.SQUAD_DATA,p=F&&F[g];p&&(p.players||[]).forEach(G=>{const k=G.photo||G.img||G.src;if(k){const V=new Image;V.decoding="async",V.src=k}})};c.forEach(A=>{A.addEventListener("pointerenter",()=>b(A),{passive:!0}),A.addEventListener("touchstart",()=>b(A),{passive:!0})})})(),(function(){const c=s(".sq-bg");if(c&&!n&&!s(".sq-dust",c)){const v=document.createElement("div");v.className="sq-dust",v.setAttribute("aria-hidden","true"),v.innerHTML=Array.from({length:matchMedia("(max-width:700px)").matches?10:18},(C,b)=>`<i style="--x:${(b*53+7)%100}%;--s:${4+b*7%9}px;--d:${7+b*3%9}s;--o:${-(b*1.3)%9}s"></i>`).join(""),c.appendChild(v)}a&&document.addEventListener("pointermove",v=>{const C=v.target.closest&&v.target.closest(".sq-card");if(!C)return;const b=C.getBoundingClientRect();C.style.setProperty("--gx",((v.clientX-b.left)/b.width*100).toFixed(1)+"%"),C.style.setProperty("--gy",((v.clientY-b.top)/b.height*100).toFixed(1)+"%")},{passive:!0})})(),(function(){const c=s("#mTabs");if(!c)return;const v=t("a",c),C={};v.forEach(A=>{const g=A.getAttribute("href").slice(1);document.getElementById(g)&&(C[g]=A)});const b=new IntersectionObserver(A=>A.forEach(g=>{g.isIntersecting&&v.forEach(F=>F.classList.toggle("is-on",F===C[g.target.id]))}),{rootMargin:"-45% 0px -50% 0px"});Object.keys(C).forEach(A=>b.observe(document.getElementById(A))),c.addEventListener("click",()=>{const A=s("#navLinks");A&&A.classList.contains("open")&&s("#menuToggle")&&s("#menuToggle").click()})})()})()}catch(s){console.error("LFCL: ux.js failed",s)}try{(function(){"use strict";const s=(m,y=document)=>y.querySelector(m),t=(m,y=document)=>[...y.querySelectorAll(m)],n=matchMedia("(prefers-reduced-motion:reduce)").matches,a=m=>String(m??"").replace(/[&<>"']/g,y=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[y]),f=m=>String(m).padStart(2,"0");(function(){const y=s(".vp");if(!y)return;const T=s(".vp-lines",y);if(n){try{T.pauseAnimations()}catch{}return}"IntersectionObserver"in window&&new IntersectionObserver(j=>{const H=j[0].isIntersecting;y.classList.toggle("is-off",!H);try{H?T.unpauseAnimations():T.pauseAnimations()}catch{}},{rootMargin:"120px"}).observe(y)})();const u=window.LFCL_SQUADS,l=s("#fixtureList");if(!u||!l)return;const c={milan:["#3a0610","#c8102e","#1a0307","#ff5a6b"],arsenal:["#3d0a10","#d3161f","#1c0508","#ff7a7f"],psg:["#071445","#1f4fd0","#040b2c","#6fa3ff"],united:["#4a0a0c","#d3201a","#210405","#ff6a55"],barca:["#0b1450","#a50044","#060a30","#f2b13c"],juve:["#111114","#4a4c54","#08080a","#ffffff"],dortmund:["#2b2400","#b89600","#161200","#ffe21a"],madrid:["#0a1a5e","#3a64d0","#050c33","#d8eaff"]},v={milan:["#d4122e","#7d0a1c","#ffffff","#ffe1e4","#ffd0d6","rgba(255,255,255,.34)","rgba(255,255,255,.16)"],arsenal:["#ef2b2d","#a30d12","#ffffff","#ffe6e6","#ffe3a3","rgba(255,255,255,.34)","rgba(255,255,255,.16)"],psg:["#2a63e6","#0a2a86","#ffffff","#dbe6ff","#ff9aa4","rgba(255,255,255,.34)","rgba(255,255,255,.16)"],united:["#e0301e","#a31010","#ffffff","#ffe5e0","#ffe08a","rgba(255,255,255,.34)","rgba(255,255,255,.16)"],barca:["#b00a4e","#0a479c","#ffffff","#ffe3ef","#ffd24a","rgba(255,255,255,.34)","rgba(255,255,255,.16)"],juve:["#34353b","#0e0e10","#ffffff","#d9dbe3","#ffffff","rgba(255,255,255,.42)","rgba(255,255,255,.14)"],dortmund:["#ffe21a","#f2b705","#14110a","#4a3f08","#3b3000","rgba(0,0,0,.22)","rgba(0,0,0,.09)"],madrid:["#3f6bd8","#1a3a96","#ffffff","#e3ecff","#f6e2a2","rgba(255,255,255,.34)","rgba(255,255,255,.16)"]},C={GK:"GOALKEEPER",DEF:"DEFENDER",MID:"MIDFIELDER",FWD:"FORWARD"},b={GK:0,DEF:1,MID:2,FWD:3},A=m=>{const y=String(m).toUpperCase();return y.includes("MILAN")?"milan":y.includes("ARSENAL")?"arsenal":y.includes("PARIS")||y.includes("PSG")?"psg":y.includes("MANCHESTER")||y.includes("UNITED")?"united":y.includes("BARCELONA")||y.includes("BARCA")?"barca":y.includes("JUVENTUS")?"juve":y.includes("DORTMUND")||y.includes("BORUSSIA")?"dortmund":y.includes("MADRID")?"madrid":""},g={};t(".team-card").forEach(m=>{const y=(s("h3",m)||{}).textContent||"",T=A(y);if(!T)return;const j=s(".team-emblem img",m);g[T]={name:y.trim(),crest:j&&j.getAttribute("src")||"",fb:j&&j.dataset.fb||"",owners:t(".owner-person",m).map(H=>({name:((s("span",H)||{}).textContent||"Team owner").trim(),photo:(s("img",H)||{}).getAttribute?s("img",H).getAttribute("src"):""}))}});const F=typeof te<"u"?te:{n:0,add(){this.n++===0&&document.body.classList.add("profile-scroll-locked")},remove(){this.n>0&&--this.n===0&&document.body.classList.remove("profile-scroll-locked")}},p=m=>(u[m]?u[m].players.slice():[]).sort((y,T)=>b[y.pos]-b[T.pos]||y.no-T.no),G=m=>{const y=u[m].players,T=y.reduce((Y,W)=>Y+W.price,0),j=y.reduce((Y,W)=>Y+W.age,0)/y.length,H=y.reduce((Y,W)=>W.price>Y.price?W:Y,y[0]);return{total:T,age:j,top:H.price,topName:H.name,elite:y.filter(Y=>Y.tier==="ELITE").length,size:y.length}},k=document.createElement("div");k.className="mv",k.id="matchView",k.setAttribute("role","dialog"),k.setAttribute("aria-modal","true"),k.setAttribute("aria-hidden","true"),k.setAttribute("aria-label","Match centre"),k.innerHTML=`
+    </article>`;
+  }
+
+  // broken photo -> initials tile (error events do not bubble, so capture)
+  root.addEventListener('error', e => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.dataset.ini) return;
+    const f = document.createElement('div'); f.className = 'sq-initials'; f.textContent = img.dataset.ini; img.replaceWith(f);
+  }, true);
+
+  /* --------------------------------------------------------------- filter */
+  function applyFilter(f) {
+    filter = f;
+    const players = sortedPlayers(DATA[teams[idx].key]);
+    visible = players.filter(p => f === 'ALL' || p.pos === f);
+    $$('.sq-chip', main).forEach(c => c.setAttribute('aria-selected', String(c.dataset.f === f)));
+    const grid = $('.sq-grid', main);
+    let j = 0;
+    $$('.sq-card', grid).forEach(c => {
+      const on = f === 'ALL' || c.dataset.pos === f;
+      c.classList.toggle('is-off', !on);
+      if (on) c.style.setProperty('--j', j++);
+    });
+    grid.classList.remove('is-anim', 'is-refilter'); void grid.offsetWidth; grid.classList.add('is-anim', 'is-refilter');
+  }
+
+  /* ------------------------------------------------------------ spotlight */
+  function fillSpot(animate) {
+    const sq = DATA[teams[idx].key], p = visible[spotAt]; if (!p) return;
+    const pos = p.role || POS_FULL[p.pos];
+    spotImg.src = p.photo; spotImg.alt = `${p.name} — ${sq.name}`;
+    $('.sq-spot-big', spot).textContent = p.no;
+    $('.sq-spot-no', spot).textContent = `#${p.no}`;
+    const tier = $('.sq-tier', spot); tier.className = 'sq-tier' + (p.tier ? ' t-' + p.tier : ''); tier.textContent = p.tier || 'LFCL'; tier.hidden = !p.tier;
+    $('h3', spot).textContent = p.name;
+    const timg = $('.sq-spot-team img', spot); setCrest(timg, teams[idx]); timg.alt = ''; $('.sq-spot-team span', spot).textContent = sq.name;
+    $('[data-f="pos"]', spot).textContent = pos;
+    $('[data-f="age"]', spot).textContent = `${p.age} YEARS`;
+    $('[data-f="tier"]', spot).textContent = p.tier || '—';
+    $('[data-f="price"]', spot).innerHTML = `${p.price}<em>LAKH</em>`;
+    $('.sq-spot-count', spot).textContent = `${pad(spotAt + 1)} / ${pad(visible.length)}`;
+    $$('.sq-sp-prev,.sq-sp-next', spot).forEach(b => { b.disabled = visible.length < 2; });
+    if (animate && !reduce) {
+      [spotPhoto, spotBody].forEach(el => { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); });
+    }
+  }
+  function openSpot(i, trigger) {
+    spotAt = i; fillSpot(true);
+    spot.classList.add('is-open'); spot.setAttribute('aria-hidden', 'false'); scroller.inert = true;
+    spot.scrollTop = 0;
+    spot._from = trigger || document.activeElement;
+    requestAnimationFrame(() => $('.sq-spot-x', spot).focus());
+  }
+  function closeSpot() {
+    if (!spot.classList.contains('is-open')) return;
+    spot.classList.remove('is-open'); spot.setAttribute('aria-hidden', 'true'); scroller.inert = false;
+    const f = spot._from; if (f && f.focus && document.contains(f) && f.offsetParent !== null) f.focus({ preventScroll: true });
+  }
+  function moveSpot(d) {
+    if (visible.length < 2) return;
+    spotAt = (spotAt + d + visible.length) % visible.length; fillSpot(true);
+  }
+
+  /* --------------------------------------------------------- open / close */
+  let direct = false;                               // true when opened from the "View Squad" button (no owner profile behind it)
+  function open(i, fromModal) {
+    direct = !fromModal; root.classList.toggle('is-direct', direct);
+    idx = i; lastFocus = fromModal ? teams[i].card : document.activeElement;
+    lock.add();                                     // take our lock before the owner modal releases its own
+    render(); isOpen = true; scroller.scrollTop = 0;
+    root.classList.add('is-open'); root.setAttribute('aria-hidden', 'false');
+    if (fromModal) teamModal.querySelector('.profile-close')?.click();
+    requestAnimationFrame(() => $('.sq-close', root).focus({ preventScroll: true }));
+  }
+  function close(opts = {}) {
+    if (!isOpen) return;
+    closeSpot();
+    isOpen = false;
+    root.classList.remove('is-open'); root.setAttribute('aria-hidden', 'true');
+    const back = opts.back && !direct;
+    if (back) teams[idx].card.click();              // re-open that team's owner profile (takes its lock first)
+    lock.remove();
+    if (!back && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  // "View Squad" button beside "Auction Summary": opens the same gold squad view, starting at the first team (the dock switches between all 8)
+  const svBtn = document.getElementById('squadViewBtn');
+  if (svBtn) {
+    svBtn.addEventListener('click', () => open(0, false));
+    svBtn.addEventListener('pointerenter', () => prefetch(teams[0].key), { passive: true, once: true });
+  }
+  // lets other sections open a team's squad straight on one player's profile
+  window.LFCLSquadView = {
+    open: i => open(i || 0, false),
+    openPlayer(key, no) {
+      const i = teams.findIndex(t => t.key === key); if (i < 0) return;
+      open(i, false);
+      setTimeout(() => { const j = visible.findIndex(p => p.no === no); if (j >= 0) openSpot(j, document.activeElement); }, reduce ? 40 : 520);
+    }
+  };
+  function goTo(i) {
+    idx = (i + teams.length) % teams.length;
+    closeSpot(); render(); scroller.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function go(d) { goTo(idx + d); }
+
+  /* --------------------------------------------------------------- events */
+  openBtn.addEventListener('click', () => {
+    const name = $('#teamModalName')?.textContent.trim();
+    const i = teams.findIndex(t => t.name === name);
+    if (i >= 0) open(i, true);
+  });
+  // warm the photo cache for whichever team's owner profile is showing
+  const nameEl = $('#teamModalName');
+  if (nameEl) {
+    const warm = () => { const t = teams.find(x => x.name === nameEl.textContent.trim()); if (t) prefetch(t.key); };
+    new MutationObserver(warm).observe(nameEl, { childList: true, characterData: true, subtree: true });
+    openBtn.addEventListener('pointerenter', warm, { passive: true });
+  }
+
+  dock.addEventListener('click', e => { const b = e.target.closest('.sq-dock-btn'); if (b && +b.dataset.i !== idx) goTo(+b.dataset.i); });
+  $('.sq-back', root).addEventListener('click', () => close({ back: true }));
+  $('.sq-close', root).addEventListener('click', () => close());
+  $('.sq-tprev', root).addEventListener('click', () => go(-1));
+  $('.sq-tnext', root).addEventListener('click', () => go(1));
+  $('.sq-spot-x', spot).addEventListener('click', closeSpot);
+  $('.sq-sp-prev', spot).addEventListener('click', () => moveSpot(-1));
+  $('.sq-sp-next', spot).addEventListener('click', () => moveSpot(1));
+  spot.addEventListener('click', e => { if (e.target === spot) closeSpot(); });
+
+  main.addEventListener('click', e => {
+    const chip = e.target.closest('.sq-chip'); if (chip) { applyFilter(chip.dataset.f); return; }
+    const c = e.target.closest('.sq-card'); if (!c) return;
+    const p = sortedPlayers(DATA[teams[idx].key])[+c.dataset.i];
+    openSpot(Math.max(0, visible.indexOf(p)), c);
+  });
+  main.addEventListener('keydown', e => {
+    const c = e.target.closest?.('.sq-card');
+    if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); }
+  });
+
+  // 3-D tilt that follows the pointer (mouse only)
+  if (fine) {
+    main.addEventListener('pointermove', e => {
+      const c = e.target.closest('.sq-card'); if (!c || e.pointerType !== 'mouse') return;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        c.classList.add('is-tilting');
+        c.style.setProperty('--ry', ((px - .5) * 11).toFixed(2) + 'deg');
+        c.style.setProperty('--rx', ((.5 - py) * 11).toFixed(2) + 'deg');
+        c.style.setProperty('--mx', (px * 100).toFixed(1) + '%'); c.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      });
+    });
+    main.addEventListener('pointerout', e => {
+      const c = e.target.closest('.sq-card'); if (!c || c.contains(e.relatedTarget)) return;
+      c.classList.remove('is-tilting'); c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg');
+    });
+  }
+
+  // swipe: left/right switches player in the spotlight, or team on the squad page
+  let tx = 0, ty = 0;
+  root.addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }, { passive: true });
+  root.addEventListener('touchend', e => {
+    if (!isOpen || e.target.closest('.sq-filters')) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (spot.classList.contains('is-open')) moveSpot(dx < 0 ? 1 : -1); else go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  // keyboard: Esc closes (spotlight first), arrows switch player / team, Tab stays inside
+  document.addEventListener('keydown', e => {
+    if (!isOpen) return;
+    const lb = $('#portraitLightbox'); if (lb && lb.classList.contains('is-open')) return;
+    const spotOpen = spot.classList.contains('is-open');
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); spotOpen ? closeSpot() : close(); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      if (e.target.closest?.('.sq-filters')) return;
+      e.preventDefault(); const d = e.key === 'ArrowRight' ? 1 : -1; spotOpen ? moveSpot(d) : go(d);
+    } else if (e.key === 'Tab') {
+      const scope = spotOpen ? spot : root;
+      const f = $$('button:not([disabled]),[tabindex="0"]', scope).filter(el => el.getClientRects().length && !el.closest('.is-off'));
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!scope.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
+  }, true);
+})();
+} catch (err) { console.error("LFCL: squad.js failed", err); }
+
+
+/* ==========================================================================
+   ENHANCEMENTS  (merged from enhance.js)
+   Each part runs in its own try-block, so one problem can never stop the others.
+   ========================================================================== */
+try {
+/* ==========================================================================
+   LFCL — PREMIUM INTERACTION LAYER (companion to enhance.css)
+   Pointer-only niceties; nothing here changes content, layout or data.
+   ========================================================================== */
+(function LFCLEnhance() {
+  'use strict';
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  const SPOT = '.schedule-card,.feature,.contact-card,.sponsor-card,.guest-card,.fixture-match,.fixtures-launch,.quiz-panel,.team-directory-footer';
+  const MAG = '.btn,.fixtures-toggle,.nav-links .nav-cta,.schedule-location a';
+  const RIPPLE = '.btn,.fixtures-toggle,.fixture-tab,.nav-links .nav-cta,.quiz-next,.schedule-location a';
+
+  /* ---- click ripple (works for mouse, touch and pen) ---- */
+  if (!reduce) {
+    document.addEventListener('pointerdown', e => {
+      if (e.button > 0) return;
+      const el = e.target.closest(RIPPLE);
+      if (!el || el.disabled) return;
+      el.classList.add('px-rip');
+      const r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
+      const s = document.createElement('span');
+      s.className = 'px-ripple';
+      s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+      el.appendChild(s);
+      s.addEventListener('animationend', () => s.remove(), { once: true });
+      setTimeout(() => s.remove(), 900);
+    }, { passive: true });
+  }
+
+  if (!fine || reduce) return;
+
+  /* ---- spotlight glow that follows the cursor (element is created on first hover) ---- */
+  let raf = 0, lit = null;
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const card = e.target.closest && e.target.closest(SPOT);
+    if (lit && lit !== card) { lit.classList.remove('px-lit'); lit = null; }
+    if (!card) return;
+    if (!card.classList.contains('px-has-spot')) {
+      card.classList.add('px-has-spot');
+      const s = document.createElement('i'); s.className = 'px-spot'; s.setAttribute('aria-hidden', 'true');
+      card.appendChild(s);
+    }
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--px', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--py', (e.clientY - r.top) + 'px');
+      card.classList.add('px-lit'); lit = card;
+    });
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { if (lit) { lit.classList.remove('px-lit'); lit = null; } }, true);
+
+  /* ---- magnetic buttons ---- */
+  let mag = null, mraf = 0;
+  const reset = el => { el.classList.add('px-snap'); el.style.translate = ''; setTimeout(() => el.classList.remove('px-snap'), 480); };
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const el = e.target.closest && e.target.closest(MAG);
+    if (mag && mag !== el) { reset(mag); mag = null; }
+    if (!el) return;
+    if (!el.classList.contains('px-mag')) el.classList.add('px-mag');
+    el.classList.remove('px-snap');
+    cancelAnimationFrame(mraf);
+    mraf = requestAnimationFrame(() => {
+      const r = el.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / r.width, dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+      el.style.translate = `${(dx * 9).toFixed(1)}px ${(dy * 7).toFixed(1)}px`;
+      mag = el;
+    });
+  }, { passive: true });
+  document.addEventListener('pointerout', e => {
+    const el = e.target.closest && e.target.closest(MAG);
+    if (el && !el.contains(e.relatedTarget)) { reset(el); if (mag === el) mag = null; }
+  }, true);
+})();
+} catch (err) { console.error("LFCL: enhance.js failed", err); }
+
+
+/* ==========================================================================
+   UX POLISH + HERO LOGO  (merged from ux.js)
+   Each part runs in its own try-block, so one problem can never stop the others.
+   ========================================================================== */
+try {
+/* LFCL UX layer v12 — logo life, card depth, thumb-zone nav. Additive, no dependencies. */
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* =====================================================================
+     LOGO — 3D tilt, lighting, sparks, and the lion that watches you
+     ===================================================================== */
+  (function logo() {
+    const crest = $('#heroCrest'); if (!crest) return;
+    const tilt = $('.hc-tilt', crest); if (!tilt) return;
+    /* clean 3D tilt that follows the pointer + a soft ring flash on click — the logo image itself is never altered */
+    let q = false, cx = 0, cy = 0;
+    if (fine && !reduce) {
+      crest.addEventListener('pointermove', e => {
+        const r = crest.getBoundingClientRect();
+        cx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1.2, 1.2); cy = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1.2, 1.2);
+        if (q) return; q = true;
+        requestAnimationFrame(() => { q = false; tilt.classList.add('is-live'); tilt.style.setProperty('--ry', (cx * 8).toFixed(2) + 'deg'); tilt.style.setProperty('--rx', (-cy * 6).toFixed(2) + 'deg'); });
+      }, { passive: true });
+      crest.addEventListener('pointerleave', () => { tilt.classList.remove('is-live'); tilt.style.setProperty('--rx', '0deg'); tilt.style.setProperty('--ry', '0deg'); });
+    }
+    const flash = () => { crest.classList.remove('is-flash'); void crest.offsetWidth; crest.classList.add('is-flash'); };
+    crest.addEventListener('click', flash);
+    crest.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flash(); } });
+  })();
+  const burst = n => window.__lfclBurst && window.__lfclBurst(n);
+
+  /* =====================================================================
+     TEAM CARDS — layered tilt, meta chips, instant squad (Doherty)
+     ===================================================================== */
+  (function teams() {
+    const cards = $$('.teams .team-card'); if (!cards.length) return;
+    const keyOf = c => ['milan','arsenal','psg','united','barca','juve','dortmund','madrid'].find(k => c.classList.contains(k));
+    // pre-load the squad photos the moment a visitor shows intent → squad opens instantly
+    const warmed = new Set();
+    const warm = c => {
+      const k = keyOf(c); if (!k || warmed.has(k)) return; warmed.add(k);
+      const data = window.LFCL_SQUADS || window.SQUADS || window.SQUAD_DATA; const sq = data && data[k]; if (!sq) return;
+      (sq.players || []).forEach(p => { const u = p.photo || p.img || p.src; if (u) { const im = new Image(); im.decoding = 'async'; im.src = u; } });
+    };
+    cards.forEach(c => { c.addEventListener('pointerenter', () => warm(c), { passive: true }); c.addEventListener('touchstart', () => warm(c), { passive: true }); });
+
+  })();
+
+  /* =====================================================================
+     SQUAD — floating sparks + cursor glow on player cards
+     ===================================================================== */
+  (function squad() {
+    const bg = $('.sq-bg'); if (bg && !reduce && !$('.sq-dust', bg)) {
+      const d = document.createElement('div'); d.className = 'sq-dust'; d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = Array.from({ length: matchMedia('(max-width:700px)').matches ? 10 : 18 }, (_, i) =>
+        `<i style="--x:${(i * 53 + 7) % 100}%;--s:${4 + (i * 7) % 9}px;--d:${7 + (i * 3) % 9}s;--o:${-(i * 1.3) % 9}s"></i>`).join('');
+      bg.appendChild(d);
+    }
+    if (!fine) return;
+    document.addEventListener('pointermove', e => {
+      const c = e.target.closest && e.target.closest('.sq-card'); if (!c) return;
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      c.style.setProperty('--gy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    }, { passive: true });
+  })();
+
+  /* =====================================================================
+     MOBILE TAB BAR — highlight where you are; close the menu after a tap
+     ===================================================================== */
+  (function tabs() {
+    const bar = $('#mTabs'); if (!bar) return;
+    const links = $$('a', bar), map = {};
+    links.forEach(a => { const id = a.getAttribute('href').slice(1); const sec = document.getElementById(id); if (sec) map[id] = a; });
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a === map[e.target.id]));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(map).forEach(id => io.observe(document.getElementById(id)));
+    bar.addEventListener('click', () => { const m = $('#navLinks'); if (m && m.classList.contains('open')) $('#menuToggle') && $('#menuToggle').click(); });
+  })();
+})();
+} catch (err) { console.error("LFCL: ux.js failed", err); }
+
+
+/* ==========================================================================
+   VENUE PITCH + MATCH CENTRE  (merged from v17.js)
+   Each part runs in its own try-block, so one problem can never stop the others.
+   ========================================================================== */
+try {
+/* ==========================================================================
+   LFCL v17
+   1) Venue pitch: animations pause while the section is off-screen.
+   2) MATCH CENTRE: click any group-stage match → full-screen view with both
+      owners at the top, a head-to-head strip and both 10-man squads, all in
+      the two clubs' own colours.
+   Data: squad-data.js (players) + the Teams section (crest, owner names/photos).
+   ========================================================================== */
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad = n => String(n).padStart(2, '0');
+
+  /* ------------------------------------------------ 1) venue pitch: pause off-screen */
+  (function venue() {
+    const vp = $('.vp'); if (!vp) return;
+    const svg = $('.vp-lines', vp);
+    if (reduce) { try { svg.pauseAnimations(); } catch (e) {} return; }
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(es => {
+      const on = es[0].isIntersecting;
+      vp.classList.toggle('is-off', !on);
+      try { on ? svg.unpauseAnimations() : svg.pauseAnimations(); } catch (e) {}
+    }, { rootMargin: '120px' }).observe(vp);
+  })();
+
+  /* ------------------------------------------------ 2) match centre */
+  const DATA = window.LFCL_SQUADS;
+  const list = $('#fixtureList');
+  if (!DATA || !list) return;
+
+  // [deep, rich, shadow, glow]  — stage colours; matches the squad view
+  const STAGE = {
+    milan: ['#3a0610', '#c8102e', '#1a0307', '#ff5a6b'], arsenal: ['#3d0a10', '#d3161f', '#1c0508', '#ff7a7f'],
+    psg: ['#071445', '#1f4fd0', '#040b2c', '#6fa3ff'], united: ['#4a0a0c', '#d3201a', '#210405', '#ff6a55'],
+    barca: ['#0b1450', '#a50044', '#060a30', '#f2b13c'], juve: ['#111114', '#4a4c54', '#08080a', '#ffffff'],
+    dortmund: ['#2b2400', '#b89600', '#161200', '#ffe21a'], madrid: ['#0a1a5e', '#3a64d0', '#050c33', '#d8eaff']
+  };
+  // [start, end, text, muted, accent, border, fact box]
+  const TILE = {
+    milan: ['#d4122e', '#7d0a1c', '#ffffff', '#ffe1e4', '#ffd0d6', 'rgba(255,255,255,.34)', 'rgba(255,255,255,.16)'],
+    arsenal: ['#ef2b2d', '#a30d12', '#ffffff', '#ffe6e6', '#ffe3a3', 'rgba(255,255,255,.34)', 'rgba(255,255,255,.16)'],
+    psg: ['#2a63e6', '#0a2a86', '#ffffff', '#dbe6ff', '#ff9aa4', 'rgba(255,255,255,.34)', 'rgba(255,255,255,.16)'],
+    united: ['#e0301e', '#a31010', '#ffffff', '#ffe5e0', '#ffe08a', 'rgba(255,255,255,.34)', 'rgba(255,255,255,.16)'],
+    barca: ['#b00a4e', '#0a479c', '#ffffff', '#ffe3ef', '#ffd24a', 'rgba(255,255,255,.34)', 'rgba(255,255,255,.16)'],
+    juve: ['#34353b', '#0e0e10', '#ffffff', '#d9dbe3', '#ffffff', 'rgba(255,255,255,.42)', 'rgba(255,255,255,.14)'],
+    dortmund: ['#ffe21a', '#f2b705', '#14110a', '#4a3f08', '#3b3000', 'rgba(0,0,0,.22)', 'rgba(0,0,0,.09)'],
+    madrid: ['#3f6bd8', '#1a3a96', '#ffffff', '#e3ecff', '#f6e2a2', 'rgba(255,255,255,.34)', 'rgba(255,255,255,.16)']
+  };
+  const POS_FULL = { GK: 'GOALKEEPER', DEF: 'DEFENDER', MID: 'MIDFIELDER', FWD: 'FORWARD' };
+  const POS_ORDER = { GK: 0, DEF: 1, MID: 2, FWD: 3 };
+
+  const keyOf = name => {
+    const n = String(name).toUpperCase();
+    if (n.includes('MILAN')) return 'milan';
+    if (n.includes('ARSENAL')) return 'arsenal';
+    if (n.includes('PARIS') || n.includes('PSG')) return 'psg';
+    if (n.includes('MANCHESTER') || n.includes('UNITED')) return 'united';
+    if (n.includes('BARCELONA') || n.includes('BARCA')) return 'barca';
+    if (n.includes('JUVENTUS')) return 'juve';
+    if (n.includes('DORTMUND') || n.includes('BORUSSIA')) return 'dortmund';
+    if (n.includes('MADRID')) return 'madrid';
+    return '';
+  };
+
+  // crest + owners come straight from the Teams section so they always match the site
+  const info = {};
+  $$('.team-card').forEach(card => {
+    const name = ($('h3', card) || {}).textContent || ''; const k = keyOf(name); if (!k) return;
+    const img = $('.team-emblem img', card);
+    info[k] = {
+      name: name.trim(),
+      crest: img ? (img.getAttribute('src') || '') : '', fb: img ? (img.dataset.fb || '') : '',
+      owners: $$('.owner-person', card).map(p => ({ name: (($('span', p) || {}).textContent || 'Team owner').trim(), photo: ($('img', p) || {}).getAttribute ? $('img', p).getAttribute('src') : '' }))
+    };
+  });
+
+  const lock = (typeof scrollLock !== 'undefined') ? scrollLock : {
+    n: 0,
+    add() { if (this.n++ === 0) document.body.classList.add('profile-scroll-locked'); },
+    remove() { if (this.n > 0 && --this.n === 0) document.body.classList.remove('profile-scroll-locked'); }
+  };
+
+  const sorted = k => (DATA[k] ? DATA[k].players.slice() : []).sort((a, b) => (POS_ORDER[a.pos] - POS_ORDER[b.pos]) || (a.no - b.no));
+  const stats = k => {
+    const p = DATA[k].players, total = p.reduce((s, x) => s + x.price, 0), age = p.reduce((s, x) => s + x.age, 0) / p.length;
+    const top = p.reduce((m, x) => (x.price > m.price ? x : m), p[0]);
+    return { total, age, top: top.price, topName: top.name, elite: p.filter(x => x.tier === 'ELITE').length, size: p.length };
+  };
+
+  /* ---------- shell ---------- */
+  const root = document.createElement('div');
+  root.className = 'mv'; root.id = 'matchView';
+  root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-hidden', 'true'); root.setAttribute('aria-label', 'Match centre');
+  root.innerHTML = `
     <div class="mv-bg" aria-hidden="true">
       <i class="mv-half a"></i><i class="mv-half b"></i><i class="mv-cut"></i>
       <svg class="mv-pitch" viewBox="0 0 1200 700" fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="20" width="1160" height="660" rx="6"/><path d="M600 20V680"/><circle cx="600" cy="350" r="92"/><circle cx="600" cy="350" r="4" fill="currentColor"/><rect x="20" y="190" width="190" height="320"/><rect x="990" y="190" width="190" height="320"/></svg>
@@ -126,42 +1988,344 @@ ${R}</div>
     </div>
     <div class="mv-scroll" data-lenis-prevent>
       <header class="mv-top"><div class="mv-top-in">
-        <button type="button" class="mv-btn mv-close" aria-label="Close match view">\xD7</button>
+        <button type="button" class="mv-btn mv-close" aria-label="Close match view">×</button>
         <div class="mv-title" aria-live="polite"></div>
-        <div class="mv-nav"><button type="button" class="mv-btn mv-prev" aria-label="Previous match">\u2039</button><button type="button" class="mv-btn mv-next" aria-label="Next match">\u203A</button></div>
+        <div class="mv-nav"><button type="button" class="mv-btn mv-prev" aria-label="Previous match">‹</button><button type="button" class="mv-btn mv-next" aria-label="Next match">›</button></div>
       </div></header>
       <div class="mv-wrap"></div>
-    </div>`,document.body.appendChild(k);const V=s(".mv-wrap",k),ie=s(".mv-scroll",k),z=s(".mv-title",k);let S=[],q=0,L=!1,K=null,Z=0;const U=(m,y,T,j)=>m?`<img${j?` class="${j}"`:""} src="${a(m)}"${y?` data-fb="${a(y)}"`:""} alt="${a(T)}" decoding="async">`:"",he=(m,y)=>{const T=g[m],j=T&&T.owners.length?T.owners:[],H=j.length>1,Y=j.map(W=>`<figure class="mv-own"><span class="mv-own-ph">${W.photo?`<img src="${a(W.photo)}" alt="${a(W.name)}" decoding="async">`:`<b>${a(W.name.slice(0,1))}</b>`}</span><figcaption>${a(W.name)}</figcaption></figure>`).join("");return`<div class="mv-owners${H?" duo":""}">${Y}</div><p class="mv-own-lbl">${H?"TEAM OWNERS":"TEAM OWNER"}</p>`},de=(m,y)=>{const T=m.name.trim().split(/\s+/),j=T[0],H=T.slice(1).join(" ");return`<li class="mv-p" style="--i:${y}"><div class="mv-ph">${m.photo?`<img src="${a(m.photo)}" alt="${a(m.name)}" loading="lazy" decoding="async">`:""}<b class="mv-no">${m.no}</b></div><div class="mv-pi"><h4>${H?`<small>${a(j)}</small>${a(H)}`:a(j)}</h4><div class="mv-pm"><em>${C[m.pos]||m.pos}</em><i>${m.age} YRS</i></div></div><div class="mv-pr"><small>SOLD FOR</small><b>${m.price}</b><em>LAKH</em></div></li>`},Ae=(m,y,T,j,H)=>{const Y=Math.max(y,T)||1,W=y/Y*100,oe=T/Y*100,le=H?y<=T:y>=T,xe=H?T<=y:T>=y;return`<div class="mv-st"><div class="mv-sv a${le?" win":""}"><b>${j(y)}</b><span class="mv-bar"><i style="--w:${W.toFixed(1)}%"></i></span></div><div class="mv-sl">${m}</div><div class="mv-sv b${xe?" win":""}"><span class="mv-bar"><i style="--w:${oe.toFixed(1)}%"></i></span><b>${j(T)}</b></div></div>`};function I(m,y){[["a",m],["b",y]].forEach(([T,j])=>{const H=c[j],Y=v[j],W=(oe,le)=>k.style.setProperty(`--${T}${oe}`,le);W("1",H[0]),W("2",H[1]),W("3",H[2]),W("g",H[3]),W("s1",Y[0]),W("s2",Y[1]),W("sx",Y[2]),W("sm",Y[3]),W("sa",Y[4]),W("sb",Y[5]),W("sf",Y[6])})}function D(m,y,T,j,H,Y,W,oe){const le=window.LFCLResults,xe=le.computeTable(),Le=h=>xe.rows.findIndex(x=>x.name===h)+1,Me=m.win==="a"?3:m.win==="d"?1:0,ge=m.win==="b"?3:m.win==="d"?1:0,ve=m.win==="a"?y:T,i=m.win==="a"?T:y,o=m.win==="d"?`<small>FULL TIME \xB7 HONOURS EVEN</small><h3>THE POINTS ARE <em>SHARED</em></h3><p>${a(y)} ${m.ga} \u2013 ${m.gb} ${a(T)}</p>`:`<small>FULL TIME \xB7 MATCH ${a(oe)}</small><h3>${a(ve)} <em>WIN</em></h3><p>${a(ve)} beat ${a(i)} ${Math.max(m.ga,m.gb)}\u2013${Math.min(m.ga,m.gb)}${m.margin>=3?" in a commanding display":m.margin===1?" in a tight contest":""}</p>`,w=(h,x,B,R,M)=>`<div class="mv-rs-c"><small>${h}</small><div><b class="${R?"w":""}">${x}</b><i>vs</i><b class="${M?"w":""}">${B}</b></div></div>`,$=w("POINTS EARNED","+"+Me,"+"+ge,Me>ge,ge>Me)+w("GOAL MARGIN",le.fmtGD(m.ga-m.gb),le.fmtGD(m.gb-m.ga),m.ga>m.gb,m.gb>m.ga)+w("LEAGUE POSITION","#"+Le(y),"#"+Le(T),Le(y)<Le(T),Le(T)<Le(y));return`<section class="mv-result" data-win="${m.win}" aria-label="Match report"><div class="mv-res-head">${o}</div><div class="mv-rs">${$}</div></section>`}const ce=m=>'<section class="mv-wait" aria-label="Result awaited"><span class="mv-wait-i" aria-hidden="true">\u23F3</span><span><b>RESULT AWAITED</b><small>The final score and match report appear here once the match is played</small></span></section>';function ae(m){n||t(".mv-n[data-to]",m).forEach(y=>{const T=+y.dataset.to;if(!T)return;const j=performance.now(),H=650+T*110;y.textContent="0",(function Y(W){const oe=Math.min(1,(W-j)/H);y.textContent=Math.round(T*(1-Math.pow(1-oe,3))),oe<1&&requestAnimationFrame(Y)})(j)})}function re(m,y){q=(m+S.length)%S.length;const T=S[q],j=T.dataset.a,H=T.dataset.b,Y=A(j),W=A(H);if(!Y||!W||!u[Y]||!u[W])return;const oe=g[Y]||{name:j,owners:[]},le=g[W]||{name:H,owners:[]},xe=G(Y),Le=G(W);I(Y,W),k.dataset.ta=Y,k.dataset.tb=W,z.innerHTML=`<b>MATCH ${a(T.dataset.n)}</b><span>GROUP STAGE \xB7 ROUND ${a(T.dataset.round)}${window.LFCLResults&&(M=>M&&M.played)(window.LFCLResults.resultFor(+T.dataset.round,j,H))?" \xB7 FULL TIME":""}</span>`,[["a",oe],["b",le]].forEach(([M,e])=>{const r=s(`.mv-mark.${M} img`,k),d=e.crest||"";r.src=d,e.fb&&(r.dataset.fb=e.fb),delete r.dataset.fbTried});const Me=M=>String(M),ge=M=>M.toFixed(1),ve=window.LFCLResults,i=ve?ve.resultFor(+T.dataset.round,j,H):null,o=!!(i&&i.played),w=o?i.win:"",$=M=>o?w==="d"?" draw":w===M?" win":" lose":"",h=M=>o?w===M?'<span class="mv-crown" aria-hidden="true">\u{1F451}</span><span class="mv-winlbl">WINNER</span><i class="mv-sp s1"></i><i class="mv-sp s2"></i><i class="mv-sp s3"></i><i class="mv-sp s4"></i><i class="mv-sp s5"></i>':w==="d"?'<span class="mv-winlbl draw">DRAW</span>':'<span class="mv-winlbl ghost" aria-hidden="true">WINNER</span>':"",x=M=>`<span class="mv-arr ${M}" aria-hidden="true"><i></i><i></i><i></i></span>`,B=o?`<div class="mv-vs mv-score" data-win="${w}"><span class="mv-vs-ring"></span><span class="mv-ft">FULL TIME</span><div class="mv-sc">${x("l")}<span class="mv-n a${w==="a"?" w":""}" data-to="${i.ga}">${i.ga}</span><span class="mv-dash">\u2013</span><span class="mv-n b${w==="b"?" w":""}" data-to="${i.gb}">${i.gb}</span>${x("r")}</div><small>MATCH ${a(T.dataset.n)}</small></div>`:`<div class="mv-vs"><span class="mv-vs-ring"></span><b>VS</b><small>MATCH ${a(T.dataset.n)}</small></div>`,R=o?D(i,j,H,Y,W,oe,le,T.dataset.n):ce(i);V.className="mv-wrap"+(y?" swap":""),V.innerHTML=`
-      <section class="mv-hero${o?" is-done":""}" aria-label="${o?"Final score and team owners":"Team owners"}">
-        <div class="mv-side a${$("a")}">${h("a")}<div class="mv-crest">${U(oe.crest,oe.fb,oe.name+" crest")}</div><h2>${a(oe.name)}</h2>${he(Y)}</div>
-        ${B}
-        <div class="mv-side b${$("b")}">${h("b")}<div class="mv-crest">${U(le.crest,le.fb,le.name+" crest")}</div><h2>${a(le.name)}</h2>${he(W)}</div>
+    </div>`;
+  document.body.appendChild(root);
+  const wrap = $('.mv-wrap', root), scroller = $('.mv-scroll', root), titleEl = $('.mv-title', root);
+
+  let matches = [], idx = 0, isOpen = false, lastFocus = null, closeT = 0;
+
+  const imgTag = (src, fb, alt, cls) => src ? `<img${cls ? ` class="${cls}"` : ''} src="${esc(src)}"${fb ? ` data-fb="${esc(fb)}"` : ''} alt="${esc(alt)}" decoding="async">` : '';
+
+  const ownerBlock = (k, side) => {
+    const t = info[k]; const o = (t && t.owners.length) ? t.owners : [];
+    const duo = o.length > 1;
+    const faces = o.map(p => `<figure class="mv-own"><span class="mv-own-ph">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" decoding="async">` : `<b>${esc(p.name.slice(0, 1))}</b>`}</span><figcaption>${esc(p.name)}</figcaption></figure>`).join('');
+    return `<div class="mv-owners${duo ? ' duo' : ''}">${faces}</div><p class="mv-own-lbl">${duo ? 'TEAM OWNERS' : 'TEAM OWNER'}</p>`;
+  };
+
+  const rowHtml = (p, i) => {
+    const w = p.name.trim().split(/\s+/); const first = w[0], rest = w.slice(1).join(' ');
+    return `<li class="mv-p" style="--i:${i}"><div class="mv-ph">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : ''}<b class="mv-no">${p.no}</b></div><div class="mv-pi"><h4>${rest ? `<small>${esc(first)}</small>${esc(rest)}` : esc(first)}</h4><div class="mv-pm"><em>${POS_FULL[p.pos] || p.pos}</em><i>${p.age} YRS</i></div></div><div class="mv-pr"><small>SOLD FOR</small><b>${p.price}</b><em>LAKH</em></div></li>`;
+  };
+
+  const bar = (label, av, bv, fmt, invert) => {
+    const m = Math.max(av, bv) || 1; const pa = (av / m) * 100, pb = (bv / m) * 100;
+    const wa = invert ? (av <= bv) : (av >= bv), wb = invert ? (bv <= av) : (bv >= av);
+    return `<div class="mv-st"><div class="mv-sv a${wa ? ' win' : ''}"><b>${fmt(av)}</b><span class="mv-bar"><i style="--w:${pa.toFixed(1)}%"></i></span></div><div class="mv-sl">${label}</div><div class="mv-sv b${wb ? ' win' : ''}"><span class="mv-bar"><i style="--w:${pb.toFixed(1)}%"></i></span><b>${fmt(bv)}</b></div></div>`;
+  };
+
+  function paint(ka, kb) {
+    [['a', ka], ['b', kb]].forEach(([s, k]) => {
+      const st = STAGE[k], tl = TILE[k];
+      const set = (n, v) => root.style.setProperty(`--${s}${n}`, v);
+      set('1', st[0]); set('2', st[1]); set('3', st[2]); set('g', st[3]);
+      set('s1', tl[0]); set('s2', tl[1]); set('sx', tl[2]); set('sm', tl[3]); set('sa', tl[4]); set('sb', tl[5]); set('sf', tl[6]);
+    });
+  }
+
+  /* ---------- match report (replaces head-to-head): only appears when a result has been entered ---------- */
+  function reportHtml(R, na, nb, ka, kb, A, B, n) {
+    const API = window.LFCLResults, T = API.computeTable(), pos = nm => T.rows.findIndex(r => r.name === nm) + 1;
+    const pa = R.win === 'a' ? 3 : R.win === 'd' ? 1 : 0, pb = R.win === 'b' ? 3 : R.win === 'd' ? 1 : 0;
+    const w = R.win === 'a' ? na : nb, l = R.win === 'a' ? nb : na;
+    const head = R.win === 'd'
+      ? `<small>FULL TIME · HONOURS EVEN</small><h3>THE POINTS ARE <em>SHARED</em></h3><p>${esc(na)} ${R.ga} – ${R.gb} ${esc(nb)}</p>`
+      : `<small>FULL TIME · MATCH ${esc(n)}</small><h3>${esc(w)} <em>WIN</em></h3><p>${esc(w)} beat ${esc(l)} ${Math.max(R.ga, R.gb)}–${Math.min(R.ga, R.gb)}${R.margin >= 3 ? ' in a commanding display' : R.margin === 1 ? ' in a tight contest' : ''}</p>`;
+    const cell = (label, va, vb, wa, wb) => `<div class="mv-rs-c"><small>${label}</small><div><b class="${wa ? 'w' : ''}">${va}</b><i>vs</i><b class="${wb ? 'w' : ''}">${vb}</b></div></div>`;
+    const cells = cell('POINTS EARNED', '+' + pa, '+' + pb, pa > pb, pb > pa) + cell('GOAL MARGIN', API.fmtGD(R.ga - R.gb), API.fmtGD(R.gb - R.ga), R.ga > R.gb, R.gb > R.ga) + cell('LEAGUE POSITION', '#' + pos(na), '#' + pos(nb), pos(na) < pos(nb), pos(nb) < pos(na));
+    return `<section class="mv-result" data-win="${R.win}" aria-label="Match report"><div class="mv-res-head">${head}</div><div class="mv-rs">${cells}</div></section>`;
+  }
+  const waitHtml = R => `<section class="mv-wait" aria-label="Result awaited"><span class="mv-wait-i" aria-hidden="true">⏳</span><span><b>RESULT AWAITED</b><small>The final score and match report appear here once the match is played</small></span></section>`;
+  function countScores(root) {
+    if (reduce) return;
+    $$('.mv-n[data-to]', root).forEach(el => {
+      const to = +el.dataset.to; if (!to) return;
+      const t0 = performance.now(), d = 650 + to * 110; el.textContent = '0';
+      (function f(now) { const k = Math.min(1, (now - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
+    });
+  }
+
+  function render(i, dir) {
+    idx = (i + matches.length) % matches.length;
+    const el = matches[idx];
+    const na = el.dataset.a, nb = el.dataset.b, ka = keyOf(na), kb = keyOf(nb);
+    if (!ka || !kb || !DATA[ka] || !DATA[kb]) return;
+    const A = info[ka] || { name: na, owners: [] }, B = info[kb] || { name: nb, owners: [] };
+    const sa = stats(ka), sb = stats(kb);
+    paint(ka, kb);
+    root.dataset.ta = ka; root.dataset.tb = kb;
+    titleEl.innerHTML = `<b>MATCH ${esc(el.dataset.n)}</b><span>GROUP STAGE · ROUND ${esc(el.dataset.round)}${(window.LFCLResults && (r0 => r0 && r0.played)(window.LFCLResults.resultFor(+el.dataset.round, na, nb))) ? ' · FULL TIME' : ''}</span>`;
+    [['a', A], ['b', B]].forEach(([s, t]) => { const im = $(`.mv-mark.${s} img`, root); const src = t.crest || ''; im.src = src; if (t.fb) im.dataset.fb = t.fb; delete im.dataset.fbTried; });
+    const fmtI = v => String(v), fmtA = v => v.toFixed(1);
+    const API = window.LFCLResults, R = API ? API.resultFor(+el.dataset.round, na, nb) : null, done = !!(R && R.played), win = done ? R.win : '';
+    const sideCls = x => done ? (win === 'd' ? ' draw' : win === x ? ' win' : ' lose') : '';
+    const crown = x => !done ? '' : win === x ? '<span class="mv-crown" aria-hidden="true">👑</span><span class="mv-winlbl">WINNER</span><i class="mv-sp s1"></i><i class="mv-sp s2"></i><i class="mv-sp s3"></i><i class="mv-sp s4"></i><i class="mv-sp s5"></i>'
+      : win === 'd' ? '<span class="mv-winlbl draw">DRAW</span>' : '<span class="mv-winlbl ghost" aria-hidden="true">WINNER</span>';
+    const arr = c => `<span class="mv-arr ${c}" aria-hidden="true"><i></i><i></i><i></i></span>`;
+    const vsHtml = done
+      ? `<div class="mv-vs mv-score" data-win="${win}"><span class="mv-vs-ring"></span><span class="mv-ft">FULL TIME</span><div class="mv-sc">${arr('l')}<span class="mv-n a${win === 'a' ? ' w' : ''}" data-to="${R.ga}">${R.ga}</span><span class="mv-dash">–</span><span class="mv-n b${win === 'b' ? ' w' : ''}" data-to="${R.gb}">${R.gb}</span>${arr('r')}</div><small>MATCH ${esc(el.dataset.n)}</small></div>`
+      : `<div class="mv-vs"><span class="mv-vs-ring"></span><b>VS</b><small>MATCH ${esc(el.dataset.n)}</small></div>`;
+    const reportOrWait = done ? reportHtml(R, na, nb, ka, kb, A, B, el.dataset.n) : waitHtml(R);
+    wrap.className = 'mv-wrap' + (dir ? ' swap' : '');
+    wrap.innerHTML = `
+      <section class="mv-hero${done ? ' is-done' : ''}" aria-label="${done ? 'Final score and team owners' : 'Team owners'}">
+        <div class="mv-side a${sideCls('a')}">${crown('a')}<div class="mv-crest">${imgTag(A.crest, A.fb, A.name + ' crest')}</div><h2>${esc(A.name)}</h2>${ownerBlock(ka)}</div>
+        ${vsHtml}
+        <div class="mv-side b${sideCls('b')}">${crown('b')}<div class="mv-crest">${imgTag(B.crest, B.fb, B.name + ' crest')}</div><h2>${esc(B.name)}</h2>${ownerBlock(kb)}</div>
       </section>
-      ${R}
+      ${reportOrWait}
       <div class="mv-tabs" role="tablist" aria-label="Choose squad">
-        <button type="button" role="tab" class="mv-tab a" data-t="a" aria-selected="true">${U(oe.crest,oe.fb,"")}<span>${a(oe.name)}</span></button>
-        <button type="button" role="tab" class="mv-tab b" data-t="b" aria-selected="false">${U(le.crest,le.fb,"")}<span>${a(le.name)}</span></button>
+        <button type="button" role="tab" class="mv-tab a" data-t="a" aria-selected="true">${imgTag(A.crest, A.fb, '')}<span>${esc(A.name)}</span></button>
+        <button type="button" role="tab" class="mv-tab b" data-t="b" aria-selected="false">${imgTag(B.crest, B.fb, '')}<span>${esc(B.name)}</span></button>
       </div>
       <section class="mv-squads">
-        <div class="mv-col a"><div class="mv-ch"><h3>${a(oe.name)} <em>SQUAD</em></h3><span>${xe.size} PLAYERS</span></div><ul>${p(Y).map(de).join("")}</ul></div>
-        <div class="mv-col b"><div class="mv-ch"><h3>${a(le.name)} <em>SQUAD</em></h3><span>${Le.size} PLAYERS</span></div><ul>${p(W).map(de).join("")}</ul></div>
+        <div class="mv-col a"><div class="mv-ch"><h3>${esc(A.name)} <em>SQUAD</em></h3><span>${sa.size} PLAYERS</span></div><ul>${sorted(ka).map(rowHtml).join('')}</ul></div>
+        <div class="mv-col b"><div class="mv-ch"><h3>${esc(B.name)} <em>SQUAD</em></h3><span>${sb.size} PLAYERS</span></div><ul>${sorted(kb).map(rowHtml).join('')}</ul></div>
       </section>
-      <p class="mv-foot">LFCL \xB7 SEASON 01 \xB7 OFFICIAL SQUADS</p>`,k.dataset.tab="a",ie.scrollTop=0,o&&ae(V)}function se(m){S=t(".fixture-match[data-a]",l);const y=S.indexOf(m);if(y<0)return;clearTimeout(Z),K=document.activeElement;const T=m.getBoundingClientRect();k.style.setProperty("--ox",T.left+T.width/2+"px"),k.style.setProperty("--oy",T.top+T.height/2+"px"),re(y,!1),k.setAttribute("aria-hidden","false"),L||(L=!0,F.add()),k.classList.remove("is-closing"),k.offsetWidth,k.classList.add("is-open"),setTimeout(()=>{const j=s(".mv-close",k);j&&j.focus({preventScroll:!0})},350)}function pe(){if(L&&(L=!1,k.classList.remove("is-open"),k.classList.add("is-closing"),k.setAttribute("aria-hidden","true"),Z=setTimeout(()=>{k.classList.remove("is-closing"),F.remove()},n?50:650),K&&K.focus))try{K.focus({preventScroll:!0})}catch{}}const Ee=m=>{L&&re(q+m,!0)};l.addEventListener("click",m=>{const y=m.target.closest(".fixture-match[data-a]");y&&se(y)}),l.addEventListener("keydown",m=>{if(m.key!=="Enter"&&m.key!==" ")return;const y=m.target.closest(".fixture-match[data-a]");y&&(m.preventDefault(),se(y))});const Se=new Set;l.addEventListener("pointerover",m=>{const y=m.target.closest(".fixture-match[data-a]");!y||Se.has(y.dataset.n)||(Se.add(y.dataset.n),[y.dataset.a,y.dataset.b].forEach(T=>{const j=A(T);(u[j]?u[j].players:[]).forEach(H=>{if(H.photo){const Y=new Image;Y.decoding="async",Y.src=H.photo}})}))},{passive:!0}),k.addEventListener("click",m=>{if(m.target.closest(".mv-close")){pe();return}if(m.target.closest(".mv-prev")){Ee(-1);return}if(m.target.closest(".mv-next")){Ee(1);return}const y=m.target.closest(".mv-tab");y&&(k.dataset.tab=y.dataset.t,t(".mv-tab",k).forEach(T=>T.setAttribute("aria-selected",String(T===y))))}),document.addEventListener("keydown",m=>{if(L){if(m.key==="Escape")m.preventDefault(),m.stopImmediatePropagation(),pe();else if(m.key==="ArrowRight")Ee(1);else if(m.key==="ArrowLeft")Ee(-1);else if(m.key==="Tab"){const y=t("button",k).filter(H=>H.offsetParent!==null);if(!y.length)return;const T=y[0],j=y[y.length-1];m.shiftKey&&document.activeElement===T?(m.preventDefault(),j.focus()):!m.shiftKey&&document.activeElement===j&&(m.preventDefault(),T.focus())}}},!0)})()}catch(s){console.error("LFCL: v17.js failed",s)}try{(function(){"use strict";const s=(I,D=document)=>D.querySelector(I),t=(I,D=document)=>[...D.querySelectorAll(I)],n=matchMedia("(prefers-reduced-motion:reduce)").matches,a=I=>String(I??"").replace(/[&<>"']/g,D=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[D]),f=window.LFCL_SQUADS,u=s("#auctionSumBtn"),l=s("#auctionSumPanel"),c=s("#auctionSumBody");if(!f||!u||!l||!c)return;const v={milan:["#d4122e","#7d0a1c","#ffffff","#ffe1e4","#ffd0d6","rgba(255,255,255,.4)"],arsenal:["#ef2b2d","#a30d12","#ffffff","#ffe6e6","#ffe3a3","rgba(255,255,255,.4)"],psg:["#2a63e6","#0a2a86","#ffffff","#dbe6ff","#ff9aa4","rgba(255,255,255,.4)"],united:["#e0301e","#a31010","#ffffff","#ffe5e0","#ffe08a","rgba(255,255,255,.4)"],barca:["#b00a4e","#0a479c","#ffffff","#ffe3ef","#ffd24a","rgba(255,255,255,.4)"],juve:["#34353b","#0e0e10","#ffffff","#d9dbe3","#ffffff","rgba(255,255,255,.5)"],dortmund:["#ffe21a","#f2b705","#14110a","#4a3f08","#3b3000","rgba(0,0,0,.25)"],madrid:["#3f6bd8","#1a3a96","#ffffff","#e3ecff","#f6e2a2","rgba(255,255,255,.4)"]},C={GK:"GOALKEEPER",DEF:"DEFENDER",MID:"MIDFIELDER",FWD:"FORWARD"},b=I=>{const D=String(I).toUpperCase();return D.includes("MILAN")?"milan":D.includes("ARSENAL")?"arsenal":D.includes("PARIS")||D.includes("PSG")?"psg":D.includes("MANCHESTER")||D.includes("UNITED")?"united":D.includes("BARCELONA")||D.includes("BARCA")?"barca":D.includes("JUVENTUS")?"juve":D.includes("DORTMUND")||D.includes("BORUSSIA")?"dortmund":D.includes("MADRID")?"madrid":""},A={};t(".team-card").forEach(I=>{const D=b((s("h3",I)||{}).textContent||""),ce=s(".team-emblem img",I);D&&ce&&(A[D]={src:ce.getAttribute("src")||"",fb:ce.dataset.fb||""})});const g=[];if(Object.keys(f).forEach(I=>(f[I].players||[]).forEach(D=>g.push(Object.assign({k:I},D)))),!g.length)return;const F=g.slice().sort((I,D)=>D.price-I.price||I.no-D.no).slice(0,10),p=F[0].price,G=g.reduce((I,D)=>I+D.price,0),k=G/g.length,V=(I,D)=>{const ce=v[I.k]||v.arsenal,ae=A[I.k]||{},re=I.name.trim().split(/\s+/),se=re[0],pe=re.slice(1).join(" ");return`<li class="as-row${D===0?" gold":D===1?" silver":D===2?" bronze":""}" style="--i:${D};--s1:${ce[0]};--s2:${ce[1]};--sx:${ce[2]};--sm:${ce[3]};--sa:${ce[4]};--sb:${ce[5]};--w:${(I.price/p*100).toFixed(1)}%" data-team="${I.k}">
-      <span class="as-rank"><b>${String(D+1).padStart(2,"0")}</b>${D===0?'<u aria-hidden="true">\u{1F451}</u>':""}</span>
-      <span class="as-ph">${I.photo?`<img src="${a(I.photo)}" alt="${a(I.name)}" loading="lazy" decoding="async">`:""}<em>#${I.no}</em></span>
-      <span class="as-who"><h4>${pe?`<small>${a(se)}</small>${a(pe)}`:a(se)}</h4><span class="as-meta"><i>${C[I.pos]||I.pos}</i><i>${I.age} YRS</i></span></span>
-      <span class="as-team">${ae.src?`<img src="${a(ae.src)}"${ae.fb?` data-fb="${a(ae.fb)}"`:""} alt="" decoding="async">`:""}<span>${a(f[I.k].name)}</span></span>
-      <span class="as-amt"><b data-v="${I.price}">${I.price}</b><small>LAKH</small><span class="as-bar"><i></i></span></span>
-    </li>`};c.innerHTML=`
+      <p class="mv-foot">LFCL · SEASON 01 · OFFICIAL SQUADS</p>`;
+    root.dataset.tab = 'a';
+    scroller.scrollTop = 0;
+    if (done) countScores(wrap);
+  }
+
+  function open(card) {
+    matches = $$('.fixture-match[data-a]', list);
+    const i = matches.indexOf(card); if (i < 0) return;
+    clearTimeout(closeT);
+    lastFocus = document.activeElement;
+    const r = card.getBoundingClientRect();
+    root.style.setProperty('--ox', (r.left + r.width / 2) + 'px'); root.style.setProperty('--oy', (r.top + r.height / 2) + 'px');
+    render(i, false);
+    root.setAttribute('aria-hidden', 'false');
+    if (!isOpen) { isOpen = true; lock.add(); }
+    root.classList.remove('is-closing');
+    void root.offsetWidth;
+    root.classList.add('is-open');
+    setTimeout(() => { const c = $('.mv-close', root); if (c) c.focus({ preventScroll: true }); }, 350);
+  }
+  function close() {
+    if (!isOpen) return; isOpen = false;
+    root.classList.remove('is-open'); root.classList.add('is-closing'); root.setAttribute('aria-hidden', 'true');
+    closeT = setTimeout(() => { root.classList.remove('is-closing'); lock.remove(); }, reduce ? 50 : 650);
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  const go = d => { if (!isOpen) return; render(idx + d, true); };
+
+  // open from the fixtures list (event delegation: the list is re-rendered per round)
+  list.addEventListener('click', e => { const c = e.target.closest('.fixture-match[data-a]'); if (c) open(c); });
+  list.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const c = e.target.closest('.fixture-match[data-a]'); if (c) { e.preventDefault(); open(c); }
+  });
+  // warm the squad photos the moment someone shows interest
+  const warmed = new Set();
+  list.addEventListener('pointerover', e => {
+    const c = e.target.closest('.fixture-match[data-a]'); if (!c || warmed.has(c.dataset.n)) return; warmed.add(c.dataset.n);
+    [c.dataset.a, c.dataset.b].forEach(n => { const k = keyOf(n); (DATA[k] ? DATA[k].players : []).forEach(p => { if (p.photo) { const im = new Image(); im.decoding = 'async'; im.src = p.photo; } }); });
+  }, { passive: true });
+
+  root.addEventListener('click', e => {
+    if (e.target.closest('.mv-close')) { close(); return; }
+    if (e.target.closest('.mv-prev')) { go(-1); return; }
+    if (e.target.closest('.mv-next')) { go(1); return; }
+    const t = e.target.closest('.mv-tab');
+    if (t) { root.dataset.tab = t.dataset.t; $$('.mv-tab', root).forEach(b => b.setAttribute('aria-selected', String(b === t))); }
+  });
+  document.addEventListener('keydown', e => {
+    if (!isOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); }
+    else if (e.key === 'ArrowRight') go(1);
+    else if (e.key === 'ArrowLeft') go(-1);
+    else if (e.key === 'Tab') {                                   // keep focus inside the dialog
+      const f = $$('button', root).filter(b => b.offsetParent !== null); if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }, true);
+})();
+} catch (err) { console.error("LFCL: v17.js failed", err); }
+
+
+/* ==========================================================================
+   AUCTION SUMMARY  (merged from auction.js)
+   Each part runs in its own try-block, so one problem can never stop the others.
+   ========================================================================== */
+try {
+/* ==========================================================================
+   LFCL — AUCTION SUMMARY
+   The small "AUCTION SUMMARY" button in the tournament section opens a panel
+   (downwards) with the 10 most expensive players of the Season 01 auction:
+   rank, photo, name, club crest, price — each row in its club's colours.
+   Data: squad-data.js · crests from the Teams section.
+   ========================================================================== */
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const DATA = window.LFCL_SQUADS, btn = $('#auctionSumBtn'), panel = $('#auctionSumPanel'), body = $('#auctionSumBody');
+  if (!DATA || !btn || !panel || !body) return;
+
+  // [start, end, text, muted, accent, border]
+  const TILE = {
+    milan: ['#d4122e', '#7d0a1c', '#ffffff', '#ffe1e4', '#ffd0d6', 'rgba(255,255,255,.4)'],
+    arsenal: ['#ef2b2d', '#a30d12', '#ffffff', '#ffe6e6', '#ffe3a3', 'rgba(255,255,255,.4)'],
+    psg: ['#2a63e6', '#0a2a86', '#ffffff', '#dbe6ff', '#ff9aa4', 'rgba(255,255,255,.4)'],
+    united: ['#e0301e', '#a31010', '#ffffff', '#ffe5e0', '#ffe08a', 'rgba(255,255,255,.4)'],
+    barca: ['#b00a4e', '#0a479c', '#ffffff', '#ffe3ef', '#ffd24a', 'rgba(255,255,255,.4)'],
+    juve: ['#34353b', '#0e0e10', '#ffffff', '#d9dbe3', '#ffffff', 'rgba(255,255,255,.5)'],
+    dortmund: ['#ffe21a', '#f2b705', '#14110a', '#4a3f08', '#3b3000', 'rgba(0,0,0,.25)'],
+    madrid: ['#3f6bd8', '#1a3a96', '#ffffff', '#e3ecff', '#f6e2a2', 'rgba(255,255,255,.4)']
+  };
+  const POS = { GK: 'GOALKEEPER', DEF: 'DEFENDER', MID: 'MIDFIELDER', FWD: 'FORWARD' };
+  const keyOf = name => {
+    const n = String(name).toUpperCase();
+    if (n.includes('MILAN')) return 'milan'; if (n.includes('ARSENAL')) return 'arsenal';
+    if (n.includes('PARIS') || n.includes('PSG')) return 'psg'; if (n.includes('MANCHESTER') || n.includes('UNITED')) return 'united';
+    if (n.includes('BARCELONA') || n.includes('BARCA')) return 'barca'; if (n.includes('JUVENTUS')) return 'juve';
+    if (n.includes('DORTMUND') || n.includes('BORUSSIA')) return 'dortmund'; if (n.includes('MADRID')) return 'madrid';
+    return '';
+  };
+
+  // club crests come from the Teams section so they always match the site
+  const crest = {};
+  $$('.team-card').forEach(c => {
+    const k = keyOf((($('h3', c) || {}).textContent) || ''); const im = $('.team-emblem img', c);
+    if (k && im) crest[k] = { src: im.getAttribute('src') || '', fb: im.dataset.fb || '' };
+  });
+
+  const all = [];
+  Object.keys(DATA).forEach(k => (DATA[k].players || []).forEach(p => all.push(Object.assign({ k }, p))));
+  if (!all.length) return;
+  const top = all.slice().sort((a, b) => (b.price - a.price) || (a.no - b.no)).slice(0, 10);
+  const max = top[0].price;
+  const total = all.reduce((s, p) => s + p.price, 0), avg = total / all.length;
+
+  const row = (p, i) => {
+    const t = TILE[p.k] || TILE.arsenal, c = crest[p.k] || {};
+    const w = p.name.trim().split(/\s+/), first = w[0], rest = w.slice(1).join(' ');
+    const medal = i === 0 ? ' gold' : i === 1 ? ' silver' : i === 2 ? ' bronze' : '';
+    return `<li class="as-row${medal}" style="--i:${i};--s1:${t[0]};--s2:${t[1]};--sx:${t[2]};--sm:${t[3]};--sa:${t[4]};--sb:${t[5]};--w:${((p.price / max) * 100).toFixed(1)}%" data-team="${p.k}">
+      <span class="as-rank"><b>${String(i + 1).padStart(2, '0')}</b>${i === 0 ? '<u aria-hidden="true">👑</u>' : ''}</span>
+      <span class="as-ph">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : ''}<em>#${p.no}</em></span>
+      <span class="as-who"><h4>${rest ? `<small>${esc(first)}</small>${esc(rest)}` : esc(first)}</h4><span class="as-meta"><i>${POS[p.pos] || p.pos}</i><i>${p.age} YRS</i></span></span>
+      <span class="as-team">${c.src ? `<img src="${esc(c.src)}"${c.fb ? ` data-fb="${esc(c.fb)}"` : ''} alt="" decoding="async">` : ''}<span>${esc(DATA[p.k].name)}</span></span>
+      <span class="as-amt"><b data-v="${p.price}">${p.price}</b><small>LAKH</small><span class="as-bar"><i></i></span></span>
+    </li>`;
+  };
+
+  body.innerHTML = `
     <div class="as-head">
-      <div><p class="as-kick">LFCL \xB7 SEASON 01 \xB7 AUCTION NIGHT</p><h3>AUCTION <em>SUMMARY</em></h3><p class="as-sub">The 10 most expensive players \u2014 highest bid first.</p></div>
+      <div><p class="as-kick">LFCL · SEASON 01 · AUCTION NIGHT</p><h3>AUCTION <em>SUMMARY</em></h3><p class="as-sub">The 10 most expensive players — highest bid first.</p></div>
       <div class="as-stats">
-        <div><b data-v="${g.length}">${g.length}</b><i>PLAYERS SOLD</i></div>
-        <div><b data-v="${G}">${G}</b><i>TOTAL LAKH</i></div>
-        <div><b data-v="${p}">${p}</b><i>HIGHEST BID</i></div>
-        <div><b data-v="${Math.round(k)}">${Math.round(k)}</b><i>AVG LAKH</i></div>
+        <div><b data-v="${all.length}">${all.length}</b><i>PLAYERS SOLD</i></div>
+        <div><b data-v="${total}">${total}</b><i>TOTAL LAKH</i></div>
+        <div><b data-v="${max}">${max}</b><i>HIGHEST BID</i></div>
+        <div><b data-v="${Math.round(avg)}">${Math.round(avg)}</b><i>AVG LAKH</i></div>
       </div>
     </div>
     <p class="as-list-t">TOP 10 MOST EXPENSIVE PLAYERS</p>
-    <ol class="as-list">${F.map(V).join("")}</ol>
-    <p class="as-foot">Prices in lakh \xB7 rows are coloured by each player's club</p>`;const ie=I=>1-Math.pow(1-I,3),z=()=>{const I=t("[data-v]",c);if(n){I.forEach(re=>{re.textContent=re.dataset.v});return}const D=performance.now(),ce=1300;I.forEach(re=>{re.textContent="0"});const ae=re=>{const se=Math.min(1,(re-D-250)/ce);I.forEach(pe=>{pe.textContent=String(Math.round(+pe.dataset.v*ie(Math.max(0,se))))}),se<1?requestAnimationFrame(ae):I.forEach(pe=>{pe.textContent=pe.dataset.v})};requestAnimationFrame(ae)};document.body.appendChild(l);const S=typeof te<"u"?te:{n:0,add(){this.n++===0&&document.body.classList.add("profile-scroll-locked")},remove(){this.n>0&&--this.n===0&&document.body.classList.remove("profile-scroll-locked")}},q=s(".as-x",l),L=s(".as-clip",l);let K=!1,Z=0;const U=()=>{K||(K=!0,clearTimeout(Z),u.setAttribute("aria-expanded","true"),l.setAttribute("aria-hidden","false"),S.add(),L.scrollTop=0,l.classList.remove("is-open"),l.offsetWidth,l.classList.add("is-open"),z(),setTimeout(()=>q&&q.focus({preventScroll:!0}),120))},he=()=>{if(K){K=!1,u.setAttribute("aria-expanded","false"),l.setAttribute("aria-hidden","true"),l.classList.remove("is-open"),l.classList.add("is-closing"),Z=setTimeout(()=>{l.classList.remove("is-closing"),S.remove()},n?30:420);try{u.focus({preventScroll:!0})}catch{}}};u.addEventListener("click",I=>{I.preventDefault(),I.stopPropagation(),U()}),q.addEventListener("click",he),l.addEventListener("click",I=>{I.target===l&&he()}),document.addEventListener("keydown",I=>{K&&(I.key==="Escape"?(I.preventDefault(),I.stopImmediatePropagation(),he()):I.key==="Tab"&&(I.preventDefault(),q.focus()))},!0);let de=!1;const Ae=()=>{de||(de=!0,F.forEach(I=>{if(I.photo){const D=new Image;D.decoding="async",D.src=I.photo}}))};u.addEventListener("pointerenter",Ae,{passive:!0}),u.addEventListener("touchstart",Ae,{passive:!0})})()}catch(s){console.error("LFCL: auction.js failed",s)}try{document.querySelectorAll("link[data-font-swap]").forEach(t=>{const n=()=>{t.media="all"};t.sheet?n():t.addEventListener("load",n,{once:!0})});const s=()=>{if(!(!window.Lenis||window.lenis)&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)try{window.lenis=new Lenis({autoRaf:!0,lerp:.1,smoothWheel:!0,syncTouch:!1,anchors:!0}),document.body.classList.contains("profile-scroll-locked")&&window.lenis.stop()}catch{}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",s):s(),addEventListener("load",s)}catch(s){console.error("LFCL: startup helpers failed",s)}(function(){const t=document.getElementById("schedule"),n=document.getElementById("schShowcase");if(!t||!n)return;const a=n.querySelector(".sch-trophy"),f=window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!f){const u=document.createDocumentFragment();for(let l=0;l<20;l++){const c=document.createElement("i");c.className="sch-sp",c.style.cssText=`--x:${(50+(l%2?1:-1)*(6+Math.random()*24)).toFixed(1)}%;--y:${(8+Math.random()*58).toFixed(1)}%;--s:${(3+Math.random()*5).toFixed(1)}px;--d:${(-Math.random()*10).toFixed(2)}s;--t:${(5+Math.random()*6).toFixed(1)}s`,u.appendChild(c)}n.appendChild(u)}if("IntersectionObserver"in window?new IntersectionObserver(u=>u.forEach(l=>{n.classList.toggle("live",l.isIntersecting),l.isIntersecting&&n.classList.add("in")}),{threshold:.12}).observe(n):n.classList.add("live","in"),!f&&window.matchMedia("(hover: hover) and (pointer: fine)").matches){let u=0,l=0,c=0;t.addEventListener("pointermove",v=>{l=(v.clientX/innerWidth-.5)*2,c=(v.clientY/innerHeight-.5)*2,u||(u=requestAnimationFrame(()=>{u=0,a.style.setProperty("--px",l.toFixed(3)),a.style.setProperty("--py",c.toFixed(3))}))},{passive:!0})}})(),(function(){if(!window.requestAnimationFrame||!document.getAnimations)return;const t=document.documentElement;let n=0,a=[],f=0,u=!1,l=0,c=!1;addEventListener("scroll",()=>{u=!0,clearTimeout(l),l=setTimeout(()=>{u=!1,n=0},200)},{passive:!0});const v=()=>{try{document.getAnimations().forEach(b=>{try{b.effect&&b.effect.getComputedTiming().iterations===1/0&&b.playState==="running"&&b.pause()}catch{}})}catch{}},C=()=>{c=!0,t.classList.add("perf-lite"),v(),setInterval(v,1500)};(function b(A){if(!c){if(u&&!document.hidden&&n){const g=A-n;if(g<400&&a.push(g),a.length>=60&&(a.sort((F,p)=>F-p),f=a[30]>40?f+1:0,a=[],f>=2)){C();return}}n=A,requestAnimationFrame(b)}})(0)})()})();
+    <ol class="as-list">${top.map(row).join('')}</ol>
+    <p class="as-foot">Prices in lakh · rows are coloured by each player's club</p>`;
+
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const countUp = () => {
+    const els = $$('[data-v]', body);
+    if (reduce) { els.forEach(e => { e.textContent = e.dataset.v; }); return; }
+    const t0 = performance.now(), dur = 1300;
+    els.forEach(e => { e.textContent = '0'; });
+    const step = now => {
+      const k = Math.min(1, (now - t0 - 250) / dur);
+      els.forEach(e => { e.textContent = String(Math.round(+e.dataset.v * ease(Math.max(0, k)))); });
+      if (k < 1) requestAnimationFrame(step); else els.forEach(e => { e.textContent = e.dataset.v; });
+    };
+    requestAnimationFrame(step);
+  };
+
+  // the dialog must live on <body>: a transformed / contained ancestor would break position:fixed
+  document.body.appendChild(panel);
+  const lock = (typeof scrollLock !== 'undefined') ? scrollLock : {
+    n: 0, add() { if (this.n++ === 0) document.body.classList.add('profile-scroll-locked'); },
+    remove() { if (this.n > 0 && --this.n === 0) document.body.classList.remove('profile-scroll-locked'); }
+  };
+  const xbtn = $('.as-x', panel), clip = $('.as-clip', panel);
+  let open = false, closeT = 0;
+  const openIt = () => {
+    if (open) return; open = true; clearTimeout(closeT);
+    btn.setAttribute('aria-expanded', 'true'); panel.setAttribute('aria-hidden', 'false');
+    lock.add(); clip.scrollTop = 0;
+    panel.classList.remove('is-open'); void panel.offsetWidth; panel.classList.add('is-open'); countUp();
+    setTimeout(() => xbtn && xbtn.focus({ preventScroll: true }), 120);
+  };
+  const closeIt = () => {
+    if (!open) return; open = false;
+    btn.setAttribute('aria-expanded', 'false'); panel.setAttribute('aria-hidden', 'true');
+    panel.classList.remove('is-open'); panel.classList.add('is-closing');
+    closeT = setTimeout(() => { panel.classList.remove('is-closing'); lock.remove(); }, reduce ? 30 : 420);
+    try { btn.focus({ preventScroll: true }); } catch (e) {}
+  };
+  btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openIt(); });
+  xbtn.addEventListener('click', closeIt);
+  panel.addEventListener('click', e => { if (e.target === panel) closeIt(); });
+  document.addEventListener('keydown', e => {
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeIt(); }
+    else if (e.key === 'Tab') { e.preventDefault(); xbtn.focus(); }      // single control: keep focus inside the dialog
+  }, true);
+  // warm the 10 photos on first interest so the panel opens without pop-in
+  let warm = false;
+  const preload = () => { if (warm) return; warm = true; top.forEach(p => { if (p.photo) { const im = new Image(); im.decoding = 'async'; im.src = p.photo; } }); };
+  btn.addEventListener('pointerenter', preload, { passive: true }); btn.addEventListener('touchstart', preload, { passive: true });
+})();
+} catch (err) { console.error("LFCL: auction.js failed", err); }
+
+/* ==========================================================================
+   SECURITY-SAFE STARTUP (replaces the old inline onload= and inline <script>)
+   ========================================================================== */
+try {
+  // Google Fonts stylesheet loads non-blocking (media=print) and is switched on once it has arrived
+  document.querySelectorAll('link[data-font-swap]').forEach(l => {
+    const on = () => { l.media = 'all'; };
+    if (l.sheet) on(); else l.addEventListener('load', on, { once: true });
+  });
+  // Lenis smooth scroll — deferred CDN script; starts when the page is ready, and the site works normally without it
+  const startLenis = () => {
+    if (!window.Lenis || window.lenis) return;
+    try { window.lenis = new Lenis({ autoRaf: true, lerp: 0.1, smoothWheel: true, syncTouch: false, anchors: true }); } catch (e) { /* smooth scroll is optional */ }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startLenis); else startLenis();
+} catch (err) { console.error('LFCL: startup helpers failed', err); }
+
+/* ---------- Tournament Fixtures: animated trophy showcase ---------- */
+(function scheduleTrophy() {
+  const sec = document.getElementById('schedule'), box = document.getElementById('schShowcase'); if (!sec || !box) return;
+  const troph = box.querySelector('.sch-trophy');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {                                                   // drifting gold sparkles around the trophy
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 20; i++) {
+      const s = document.createElement('i'); s.className = 'sch-sp';
+      s.style.cssText = `--x:${(50 + (i % 2 ? 1 : -1) * (6 + Math.random() * 24)).toFixed(1)}%;--y:${(8 + Math.random() * 58).toFixed(1)}%;--s:${(3 + Math.random() * 5).toFixed(1)}px;--d:${(-Math.random() * 10).toFixed(2)}s;--t:${(5 + Math.random() * 6).toFixed(1)}s`;
+      frag.appendChild(s);
+    }
+    box.appendChild(frag);
+  }
+  if ('IntersectionObserver' in window) {                         // animate only while it is on screen; fade in the first time
+    new IntersectionObserver(es => es.forEach(e => { box.classList.toggle('live', e.isIntersecting); if (e.isIntersecting) box.classList.add('in'); }), { threshold: 0.12 }).observe(box);
+  } else box.classList.add('live', 'in');
+  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {   // soft mouse parallax (desktop)
+    let raf = 0, px = 0, py = 0;
+    sec.addEventListener('pointermove', e => {
+      px = (e.clientX / innerWidth - 0.5) * 2; py = (e.clientY / innerHeight - 0.5) * 2;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; troph.style.setProperty('--px', px.toFixed(3)); troph.style.setProperty('--py', py.toFixed(3)); });
+    }, { passive: true });
+  }
+})();
+})();
