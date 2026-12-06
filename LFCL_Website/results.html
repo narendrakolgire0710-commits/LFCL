@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050a22">
+<!-- This page is self-contained (its own CSS + JS inline), so it carries its own security policy. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LFCL · Results</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/webp" href="assets/lfcl-logo.webp">
+<style>
+:root{--navy:#050a22;--card:#0b1640;--card2:#0e1d52;--gold:#f7c75e;--gold2:#ffe08a;--ink:#eaf0ff;--mut:#9fb0e0;--line:rgba(247,199,94,.3);--ok:#3ddc97;--bad:#ff6b7a;--blue:#6fa3ff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:radial-gradient(900px 480px at 85% -8%,rgba(247,199,94,.14),transparent 60%),radial-gradient(800px 500px at 5% 0,rgba(63,107,216,.24),transparent 60%),var(--navy)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 90px}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+header.top img{width:50px;height:auto;filter:drop-shadow(0 4px 10px rgba(247,199,94,.4))}
+header.top h1{margin:0;font-size:clamp(1.1rem,3.4vw,1.6rem);letter-spacing:.07em;text-transform:uppercase;font-weight:900;line-height:1.1}
+header.top h1 em{font-style:normal;color:var(--gold)}
+header.top p{margin:3px 0 0;color:var(--mut);font-size:.82rem}
+header.top a{margin-left:auto;color:var(--gold2);font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);padding:9px 14px;border-radius:30px}
+header.top a:hover{background:rgba(247,199,94,.14)}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:920px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:linear-gradient(160deg,rgba(18,32,90,.92),rgba(8,16,48,.95));border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card+.card{margin-top:16px}
+h2{margin:0 0 12px;font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2 small{color:var(--mut);font-weight:700;letter-spacing:.05em;text-transform:none}
+.tip{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:rgba(111,163,255,.1);border:1px solid rgba(111,163,255,.28);color:#cfe0ff;font-size:.84rem}
+.tip b{color:#fff}
+.rnd{margin:16px 0 8px;font-size:.7rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.rnd:first-of-type{margin-top:0}
+.m{display:grid;grid-template-columns:34px minmax(0,1fr) 96px minmax(0,1fr) 30px;align-items:center;gap:8px;padding:8px 8px;border-radius:14px;border:1px solid transparent;transition:background .15s,border-color .15s}
+.m:hover{background:rgba(255,255,255,.04)}
+.m.has{background:rgba(61,220,151,.07);border-color:rgba(61,220,151,.25)}
+.m.po{background:rgba(247,199,94,.06)}
+.m .no{font-size:.68rem;font-weight:900;letter-spacing:.08em;color:var(--gold)}
+.m .t{display:flex;align-items:center;gap:8px;min-width:0;font-weight:800;font-size:.86rem}
+.m .t.away{justify-content:flex-end;text-align:right}
+.m .t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.m .t.ph span{color:var(--mut);font-weight:700;font-style:italic}
+.m .t.w span{color:var(--gold2)}
+.m .t img{width:26px;height:26px;object-fit:contain;flex:none}
+.m .t i.dot{width:26px;height:26px;flex:none;border-radius:50%;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.25)}
+.sc{display:flex;flex-direction:column;align-items:center;gap:4px}
+input.s,input.p{width:100%;height:42px;text-align:center;border-radius:12px;border:1px solid rgba(159,176,224,.4);background:rgba(4,9,32,.8);color:#fff;font:900 1.1rem system-ui,sans-serif;letter-spacing:.06em;outline:none;transition:border-color .15s,box-shadow .15s}
+input.p{height:32px;font-size:.85rem;display:none;border-style:dashed}
+input.s::placeholder,input.p::placeholder{color:#5f70a8;font-weight:700}
+input.s:focus,input.p:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(247,199,94,.22)}
+input.s.ok,input.p.ok{border-color:var(--ok)}
+input.s.bad,input.p.bad{border-color:var(--bad);box-shadow:0 0 0 3px rgba(255,107,122,.18)}
+.m.lvl input.p{display:block}
+.m button.x{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--mut);font-size:1rem;line-height:1;cursor:pointer;visibility:hidden}
+.m.has button.x{visibility:visible}
+.m button.x:hover{color:#fff;border-color:var(--bad);background:rgba(255,107,122,.15)}
+.m .note{grid-column:2/5;margin:-2px 0 0;font-size:.7rem;font-weight:700;color:var(--mut);text-align:center;min-height:0}
+.m .note:empty{display:none}
+.m .note.warn{color:var(--gold2)}
+@media(max-width:520px){
+  .m{grid-template-columns:30px minmax(0,1fr) 84px minmax(0,1fr) 26px;gap:6px;padding:8px 4px}
+  .m .t{font-size:.76rem;gap:5px}.m .t img,.m .t i.dot{width:20px;height:20px}
+}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th{font-size:.62rem;letter-spacing:.12em;color:var(--mut);font-weight:800;text-align:center;padding:4px 3px}
+th:nth-child(2),td:nth-child(2){text-align:left}
+td{padding:7px 3px;text-align:center;border-top:1px solid rgba(255,255,255,.07);font-variant-numeric:tabular-nums}
+td.n{font-weight:900;color:var(--gold);width:22px}
+td.tm{display:flex;align-items:center;gap:8px;font-weight:800;min-width:0;border-top:0}
+tr.row td.tm{border-top:1px solid rgba(255,255,255,.07)}
+td.tm img{width:22px;height:22px;object-fit:contain;flex:none}
+td.tm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td.pts{font-weight:900;color:#fff;font-size:.95rem}
+tr.q1 td.n{color:var(--ok)}tr.el td.n{color:var(--blue)}
+tr.cut td{border-bottom:2px dashed rgba(247,199,94,.45)}
+.leg{margin:10px 0 0;font-size:.7rem;color:var(--mut)}
+/* playoffs */
+.po{display:grid;gap:8px}
+.pm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.pm h3{grid-column:1/-1;margin:0 0 4px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:900}
+.pm .tn{font-weight:800;font-size:.85rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm .tn.ph{color:var(--mut);font-style:italic;font-weight:700}
+.pm .tn.w{color:var(--gold2)}
+.pm .g{font-weight:900;font-variant-numeric:tabular-nums;text-align:right;color:#fff}
+.champ{margin-top:2px;padding:12px;border-radius:14px;text-align:center;background:linear-gradient(120deg,rgba(247,199,94,.2),rgba(247,199,94,.06));border:1px solid var(--line);font-weight:900;letter-spacing:.06em}
+.champ small{display:block;color:var(--mut);font-size:.62rem;letter-spacing:.18em;margin-bottom:2px}
+/* publish */
+.stat{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:9px 12px;border-radius:12px;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.05)}
+.stat::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mut);flex:none}
+.stat.dirty{background:rgba(247,199,94,.12);color:var(--gold2)}.stat.dirty::before{background:var(--gold)}
+.stat.clean{background:rgba(61,220,151,.1);color:#aef0d3}.stat.clean::before{background:var(--ok)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+button.b{appearance:none;border:0;cursor:pointer;height:44px;padding:0 18px;border-radius:30px;font:900 .74rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#10173f;background:linear-gradient(110deg,#ffd45e,#fff0b0);box-shadow:0 8px 20px rgba(217,166,58,.28)}
+button.b:hover{filter:brightness(1.06)}
+button.b.g{background:transparent;color:var(--gold2);border:1px solid var(--line);box-shadow:none}
+button.b.g:hover{background:rgba(247,199,94,.12)}
+button.b.d{background:transparent;color:#ffb3bb;border:1px solid rgba(255,107,122,.5);box-shadow:none}
+button.b.d:hover{background:rgba(255,107,122,.14)}
+ol.how{margin:0 0 6px;padding-left:20px;color:#cdd8f8;font-size:.85rem}
+ol.how li{margin:4px 0}ol.how b{color:#fff}
+code{font:700 .82em ui-monospace,Consolas,monospace;background:rgba(255,255,255,.09);padding:1px 6px;border-radius:6px;color:var(--gold2)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--mut);font-weight:800;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+textarea{width:100%;min-height:150px;margin-top:8px;padding:10px;border-radius:12px;border:1px solid rgba(159,176,224,.3);background:rgba(4,9,32,.8);color:#cdd8f8;font:600 .78rem/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+#msg{min-height:1.2em;margin:8px 0 0;font-size:.8rem;font-weight:700;color:var(--ok)}
+#msg.err{color:var(--bad)}
+.side{position:sticky;top:12px}
+@media(max-width:920px){.side{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="assets/lfcl-logo.webp" alt="LFCL" width="50" height="51">
+    <div>
+      <h1>LFCL <em>Results</em></h1>
+      <p>Type only the final score, like <b>2-1</b>. The points table and playoffs update by themselves.</p>
+    </div>
+    <a href="/#schedule">Open website ↗</a>
+  </header>
+
+  <div class="grid">
+    <!-- ============ LEFT: type the scores ============ -->
+    <section class="card" aria-labelledby="h1">
+      <h2 id="h1">1 · Match scores <small id="count"></small></h2>
+      <p class="tip">Home team is on the <b>left</b>. Type <b>2-1</b> (or <b>2 1</b>, or <b>2:1</b>). Playoff match level? A small <b>penalties</b> box appears — type e.g. <b>4-3</b>. Empty box = match not played yet.</p>
+      <div id="list"></div>
+    </section>
+
+    <!-- ============ RIGHT: live table + publish ============ -->
+    <div class="side">
+      <section class="card" aria-labelledby="h2">
+        <h2 id="h2">2 · Points table <small id="played"></small></h2>
+        <table id="tbl" aria-label="Points table"><thead><tr><th>#</th><th>TEAM</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>PTS</th></tr></thead><tbody></tbody></table>
+        <p class="leg">Win 3 · Draw 1 · Loss 0 · level on points: goal difference, then goals scored, then wins. Top 4 go to the playoffs.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h3">
+        <h2 id="h3">3 · Playoffs <small>(matches 29–32, filled automatically)</small></h2>
+        <div class="po" id="po"></div>
+      </section>
+
+      <section class="card" aria-labelledby="h4">
+        <h2 id="h4">4 · Put it on the website</h2>
+        <div class="stat" id="stat">Checking…</div>
+        <div class="btns">
+          <button type="button" class="b" id="dl">Download results-data.js</button>
+          <button type="button" class="b g" id="cp">Copy file text</button>
+        </div>
+        <ol class="how">
+          <li>Press <b>Download results-data.js</b>.</li>
+          <li>Replace the old <code>results-data.js</code> in your GitHub repository with it and commit.</li>
+          <li>Cloudflare redeploys in about a minute. The fixtures, Match Centre, points table and playoffs update on the live site.</li>
+        </ol>
+        <div id="msg" role="status" aria-live="polite"></div>
+        <details><summary>See the file text</summary><textarea id="out" readonly spellcheck="false" aria-label="Text of results-data.js"></textarea></details>
+        <div class="btns" style="margin:14px 0 0">
+          <button type="button" class="b g" id="reset">Undo my changes</button>
+          <button type="button" class="b d" id="clearAll">Clear all scores</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- the scores that are live on the website right now -->
+<script src="results-data.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* official fixture sheet (same as script.js): [match, round, home, away] */
+  var F = [
+    [1,1,'Borussia Dortmund','Juventus'],[2,1,'Arsenal','Real Madrid'],[3,1,'Man United','FC Barcelona'],[4,1,'AC Milan','Paris Saint-Germain'],
+    [5,2,'FC Barcelona','Juventus'],[6,2,'Borussia Dortmund','Real Madrid'],[7,2,'Paris Saint-Germain','Arsenal'],[8,2,'AC Milan','Man United'],
+    [9,3,'Borussia Dortmund','Man United'],[10,3,'Arsenal','AC Milan'],[11,3,'Juventus','FC Barcelona'],[12,3,'Real Madrid','Paris Saint-Germain'],
+    [13,4,'Borussia Dortmund','AC Milan'],[14,4,'Man United','Paris Saint-Germain'],[15,4,'Arsenal','FC Barcelona'],[16,4,'Juventus','Real Madrid'],
+    [17,5,'Borussia Dortmund','Paris Saint-Germain'],[18,5,'AC Milan','FC Barcelona'],[19,5,'Man United','Real Madrid'],[20,5,'Juventus','Arsenal'],
+    [21,6,'Borussia Dortmund','FC Barcelona'],[22,6,'Paris Saint-Germain','Juventus'],[23,6,'AC Milan','Real Madrid'],[24,6,'Man United','Arsenal'],
+    [25,7,'Real Madrid','AC Milan'],[26,7,'Juventus','Man United'],[27,7,'Borussia Dortmund','Arsenal'],[28,7,'FC Barcelona','Paris Saint-Germain']
+  ];
+  var PO = [[29,'Qualifier 1'],[30,'Eliminator'],[31,'Qualifier 2'],[32,'Grand Final']];
+  var CREST = {'Borussia Dortmund':'assets/crest-dortmund.webp','Juventus':'assets/crest-juventus.webp','Arsenal':'assets/crest-arsenal.svg','Real Madrid':'assets/crest-madrid.svg',
+    'Man United':'assets/crest-united.svg','FC Barcelona':'assets/crest-barcelona.svg','AC Milan':'assets/crest-milan.svg','Paris Saint-Germain':'assets/crest-psg.svg'};
+  var NAMES = Object.keys(CREST).sort(function (a, b) { return a.localeCompare(b); });
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var DRAFT = 'lfcl-results-draft-v1';
+
+  /* ---------- score parsing ---------- */
+  var RX = /^(\d{1,2})-(\d{1,2})$/;
+  function pair(v) { var m = RX.exec(String(v || '').trim()); return m ? [+m[1], +m[2]] : null; }
+  function fromFile(v) {            // "2-1"  or  "1-1 (4-3)"  from results-data.js
+    var m = /^\s*(\d{1,2})\s*[-:–—]\s*(\d{1,2})\s*(?:\(\s*(\d{1,2})\s*[-:–—]\s*(\d{1,2})\s*\))?\s*$/.exec(String(v == null ? '' : v));
+    return m ? { s: m[1] + '-' + m[2], p: m[3] != null ? m[3] + '-' + m[4] : '' } : null;
+  }
+  var published = {};               // what the live site has now
+  (function () { var raw = window.LFCL_RESULTS || {}; Object.keys(raw).forEach(function (k) { var n = +k, r = fromFile(raw[k]); if (n >= 1 && n <= 32 && r) published[n] = r; }); })();
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  var S = clone(published);         // current working scores: { n: {s:'2-1', p:'4-3'} }
+
+  /* ---------- the generated file ---------- */
+  function fileText(map) {
+    var lines = Object.keys(map).map(Number).sort(function (a, b) { return a - b; }).filter(function (n) { return pair(map[n].s); }).map(function (n) {
+      var r = map[n], t = r.s; if (n >= 29 && pair(r.p)) { var a = pair(r.s); if (a[0] === a[1]) t += ' (' + r.p + ')'; }
+      return '  ' + n + ': "' + t + '",';
+    });
+    return '/* LFCL match results — written by results.html.  Only the final score is stored.\n'
+      + '   Format:  match number: "home-away"   (playoff level after extra time:  "1-1 (4-3)" = penalties).\n'
+      + '   You can also edit this file by hand.  A match that is not listed has not been played yet. */\n'
+      + 'window.LFCL_RESULTS = {\n' + lines.join('\n') + (lines.length ? '\n' : '') + '};\n';
+  }
+
+  /* ---------- table + playoffs (same rules as the website) ---------- */
+  function table() {
+    var rows = NAMES.map(function (n, i) { return { name: n, i: i, mp: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0 }; }), by = {}, played = 0;
+    rows.forEach(function (r) { by[r.name] = r; });
+    F.forEach(function (f) {
+      var p = S[f[0]] && pair(S[f[0]].s); if (!p) return;
+      var h = by[f[2]], a = by[f[3]]; played++; h.mp++; a.mp++; h.gf += p[0]; h.ga += p[1]; a.gf += p[1]; a.ga += p[0];
+      if (p[0] > p[1]) { h.w++; a.l++; h.pts += 3; } else if (p[0] < p[1]) { a.w++; h.l++; a.pts += 3; } else { h.d++; a.d++; h.pts++; a.pts++; }
+    });
+    rows.forEach(function (r) { r.gd = r.gf - r.ga; });
+    rows.sort(function (x, y) { return y.pts - x.pts || y.gd - x.gd || y.gf - x.gf || y.w - x.w || x.i - y.i; });
+    return { rows: rows, played: played };
+  }
+  function outcome(n, A, B) {       // -> {ga, gb, pa, pb, win, lose} for a playoff match
+    var o = { a: A, b: B, win: null, lose: null, ga: null, gb: null, pa: null, pb: null, level: false };
+    var r = S[n], p = A && B && r && pair(r.s); if (!p) return o;
+    o.ga = p[0]; o.gb = p[1];
+    if (p[0] !== p[1]) o.win = p[0] > p[1] ? A : B;
+    else { o.level = true; var q = pair(r.p); if (q && q[0] !== q[1]) { o.pa = q[0]; o.pb = q[1]; o.win = q[0] > q[1] ? A : B; } }
+    o.lose = o.win ? (o.win === A ? B : A) : null; return o;
+  }
+  function playoffs() {
+    var t = table(), top = t.played ? t.rows.slice(0, 4).map(function (r) { return r.name; }) : [];
+    var m29 = outcome(29, top[0], top[1]), m30 = outcome(30, top[2], top[3]);
+    var m31 = outcome(31, m29.lose, m30.win), m32 = outcome(32, m29.win, m31.win);
+    return { 29: m29, 30: m30, 31: m31, 32: m32, champion: m32.win };
+  }
+
+  /* ---------- build the match list once ---------- */
+  var list = $('#list'), ui = {};
+  function crest(name) {
+    if (!name) { var d = document.createElement('i'); d.className = 'dot'; return d; }
+    var im = document.createElement('img'); im.src = CREST[name] || ''; im.alt = ''; im.width = 26; im.height = 26; im.loading = 'lazy';
+    im.addEventListener('error', function () { im.style.visibility = 'hidden'; }); return im;
+  }
+  function teamEl(side) { var s = document.createElement('div'); s.className = 't ' + side; return s; }
+  function fillTeam(el, side, name, ph) {
+    el.textContent = ''; el.classList.toggle('ph', !name);
+    var sp = document.createElement('span'); sp.textContent = name || ph;
+    if (side === 'home') { el.appendChild(crest(name)); el.appendChild(sp); } else { el.appendChild(sp); el.appendChild(crest(name)); }
+  }
+  function sanitize(v) {            // digits + one dash while typing: "2 1" -> "2-1"
+    v = String(v).replace(/[\s:–—.,/\\_]+/g, '-').replace(/[^0-9-]/g, '');
+    var i = v.indexOf('-'); if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/-/g, '');
+    if (i === 0) v = v.slice(1);
+    return v.slice(0, 5);
+  }
+  function addRow(n, home, away, po) {
+    var row = document.createElement('div'); row.className = 'm' + (po ? ' po' : ''); row.dataset.n = n;
+    var no = document.createElement('span'); no.className = 'no'; no.textContent = 'M' + n;
+    var th = teamEl('home'), ta = teamEl('away');
+    var sc = document.createElement('div'); sc.className = 'sc';
+    var s = document.createElement('input'); s.className = 's'; s.type = 'text'; s.inputMode = 'text'; s.placeholder = '2-1'; s.maxLength = 5; s.autocomplete = 'off'; s.setAttribute('aria-label', 'Match ' + n + ' score, home then away');
+    var p = document.createElement('input'); p.className = 'p'; p.type = 'text'; p.placeholder = 'pens 4-3'; p.maxLength = 5; p.autocomplete = 'off'; p.setAttribute('aria-label', 'Match ' + n + ' penalties');
+    sc.appendChild(s); sc.appendChild(p);
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '×'; x.title = 'Clear this match'; x.setAttribute('aria-label', 'Clear match ' + n);
+    var note = document.createElement('div'); note.className = 'note';
+    row.appendChild(no); row.appendChild(th); row.appendChild(sc); row.appendChild(ta); row.appendChild(x); row.appendChild(note);
+    ui[n] = { row: row, th: th, ta: ta, s: s, p: p, note: note, home: home, away: away, po: po };
+    if (!po) { fillTeam(th, 'home', home); fillTeam(ta, 'away', away); }
+    s.addEventListener('input', function () { var v = sanitize(s.value); if (v !== s.value) s.value = v; commit(n, 's'); });
+    p.addEventListener('input', function () { var v = sanitize(p.value); if (v !== p.value) p.value = v; commit(n, 'p'); });
+    s.addEventListener('blur', function () { var q = pair(s.value); if (q) s.value = q[0] + '-' + q[1]; });
+    p.addEventListener('blur', function () { var q = pair(p.value); if (q) p.value = q[0] + '-' + q[1]; });
+    s.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var nx = ui[n + 1]; if (nx) nx.s.focus(); else s.blur(); } });
+    x.addEventListener('click', function () { delete S[n]; s.value = ''; p.value = ''; update(); });
+    return row;
+  }
+  var round = 0;
+  F.forEach(function (f) {
+    if (f[1] !== round) { round = f[1]; var h = document.createElement('div'); h.className = 'rnd'; h.textContent = 'Group stage · Round ' + round; list.appendChild(h); }
+    list.appendChild(addRow(f[0], f[2], f[3], false));
+  });
+  var ph = document.createElement('div'); ph.className = 'rnd'; ph.textContent = 'Playoffs · teams fill in from the table'; list.appendChild(ph);
+  PO.forEach(function (q) { list.appendChild(addRow(q[0], '', '', true)); ui[q[0]].stage = q[1]; });
+
+  function commit(n, which) {
+    var u = ui[n], sv = u.s.value.trim(), pv = u.p.value.trim();
+    if (!sv) { delete S[n]; u.p.value = ''; update(); return; }
+    var rec = S[n] || (S[n] = { s: '', p: '' });
+    rec.s = pair(sv) ? sv : ''; rec.p = pair(pv) ? pv : '';
+    if (!rec.s) { delete S[n]; }
+    update();
+  }
+
+  /* ---------- paint everything ---------- */
+  var msg = $('#msg');
+  function say(t, err) { msg.textContent = t; msg.className = err ? 'err' : ''; if (t) { clearTimeout(say.t); say.t = setTimeout(function () { msg.textContent = ''; }, 4500); } }
+  function paintTable(t) {
+    var tb = $('#tbl tbody'); tb.textContent = '';
+    t.rows.forEach(function (r, k) {
+      var tr = document.createElement('tr'); tr.className = 'row ' + (k < 2 ? 'q1' : k < 4 ? 'el' : '') + (k === 3 ? ' cut' : '');
+      function td(txt, cls) { var c = document.createElement('td'); if (cls) c.className = cls; c.textContent = txt; return c; }
+      tr.appendChild(td(k + 1, 'n'));
+      var c = document.createElement('td'); c.className = 'tm'; c.appendChild(crest(r.name)); c.lastChild.width = c.lastChild.height = 22; var sp = document.createElement('span'); sp.textContent = r.name; c.appendChild(sp); tr.appendChild(c);
+      tr.appendChild(td(r.mp)); tr.appendChild(td(r.w)); tr.appendChild(td(r.d)); tr.appendChild(td(r.l));
+      tr.appendChild(td(r.gd > 0 ? '+' + r.gd : r.gd < 0 ? '−' + Math.abs(r.gd) : '0')); tr.appendChild(td(r.pts, 'pts'));
+      tb.appendChild(tr);
+    });
+    $('#played').textContent = t.played + ' / 28 played';
+  }
+  function paintPlayoffs(P) {
+    var box = $('#po'); box.textContent = '';
+    PO.forEach(function (q) {
+      var o = P[q[0]], card = document.createElement('div'); card.className = 'pm';
+      var h = document.createElement('h3'); h.textContent = 'M' + q[0] + ' · ' + q[1]; card.appendChild(h);
+      var labels = { 29: ['1st place', '2nd place'], 30: ['3rd place', '4th place'], 31: ['Loser of M29', 'Winner of M30'], 32: ['Winner of M29', 'Winner of M31'] }[q[0]];
+      [['a', 0, 'ga', 'pa'], ['b', 1, 'gb', 'pb']].forEach(function (z) {
+        var nm = document.createElement('div'); nm.className = 'tn' + (o[z[0]] ? '' : ' ph') + (o.win && o.win === o[z[0]] ? ' w' : ''); nm.textContent = o[z[0]] || labels[z[1]]; card.appendChild(nm);
+        var g = document.createElement('div'); g.className = 'g'; g.textContent = o[z[2]] != null ? o[z[2]] + (o[z[3]] != null ? ' (' + o[z[3]] + ')' : '') : '–'; card.appendChild(g);
+      });
+      box.appendChild(card);
+    });
+    var ch = document.createElement('div'); ch.className = 'champ'; var sm = document.createElement('small'); sm.textContent = 'LFCL CHAMPION'; ch.appendChild(sm);
+    ch.appendChild(document.createTextNode(P.champion || 'To be decided')); box.appendChild(ch);
+  }
+  function paintRows(P) {
+    PO.forEach(function (q) {                       // playoff team names follow the table
+      var u = ui[q[0]], o = P[q[0]], lab = { 29: ['1st place', '2nd place'], 30: ['3rd place', '4th place'], 31: ['Loser of M29', 'Winner of M30'], 32: ['Winner of M29', 'Winner of M31'] }[q[0]];
+      var key = (o.a || '') + '|' + (o.b || '');
+      if (u.key !== key) { u.key = key; fillTeam(u.th, 'home', o.a, lab[0]); fillTeam(u.ta, 'away', o.b, lab[1]); }
+      u.th.classList.toggle('w', !!o.win && o.win === o.a); u.ta.classList.toggle('w', !!o.win && o.win === o.b);
+      var ready = !!(o.a && o.b); u.s.disabled = !ready && !S[q[0]]; u.s.placeholder = ready ? '2-1' : '–';
+    });
+    F.concat(PO).forEach(function (f) {
+      var n = f[0], u = ui[n], r = S[n], pr = r && pair(r.s), sv = u.s.value.trim(), pv = u.p.value.trim();
+      u.row.classList.toggle('has', !!pr);
+      u.s.classList.toggle('ok', !!pr); u.s.classList.toggle('bad', !!sv && !pr && /^\d{1,2}-\d{1,2}$/.test(sv) === false && /-$/.test(sv) === false && sv.indexOf('-') > -1);
+      var level = !!pr && pr[0] === pr[1] && n >= 29; u.row.classList.toggle('lvl', level);
+      var pp = pair(pv); u.p.classList.toggle('ok', level && !!pp && pp[0] !== pp[1]); u.p.classList.toggle('bad', level && !!pp && pp[0] === pp[1]);
+      var note = '', warn = false;
+      if (pr && n < 29) { note = pr[0] > pr[1] ? u.home + ' win' : pr[0] < pr[1] ? u.away + ' win' : 'Draw'; }
+      if (pr && n >= 29) {
+        var o = P[n];
+        if (level && !(pp && pp[0] !== pp[1])) { note = 'Level — add the penalties to decide the winner'; warn = true; }
+        else if (o.win) note = o.win + ' advance' + (n === 32 ? ' · CHAMPIONS' : '');
+      }
+      u.note.textContent = note; u.note.classList.toggle('warn', warn);
+    });
+  }
+  function update() {
+    var t = table(), P = playoffs();
+    paintTable(t); paintPlayoffs(P); paintRows(P);
+    var n = Object.keys(S).filter(function (k) { return pair(S[k].s); }).length;
+    $('#count').textContent = n + ' of 32 entered';
+    var txt = fileText(S); $('#out').value = txt;
+    var dirty = txt !== fileText(published), st = $('#stat');
+    st.className = 'stat ' + (dirty ? 'dirty' : 'clean');
+    st.textContent = dirty ? 'Changed — not on the website yet. Download the file and upload it.' : 'Same as the website — nothing to upload.';
+    try { localStorage.setItem(DRAFT, JSON.stringify({ base: fileText(published), data: S })); } catch (e) { }
+  }
+
+  /* ---------- put the saved draft back (only if the website file has not changed since) ---------- */
+  try {
+    var d = JSON.parse(localStorage.getItem(DRAFT) || 'null');
+    if (d && d.base === fileText(published) && d.data && typeof d.data === 'object') {
+      var clean = {}; Object.keys(d.data).forEach(function (k) { var n = +k, r = d.data[k]; if (n >= 1 && n <= 32 && r && pair(r.s)) clean[n] = { s: String(r.s), p: pair(r.p) ? String(r.p) : '' }; });
+      S = clean;
+    }
+  } catch (e) { }
+  Object.keys(S).forEach(function (k) { if (ui[k]) { ui[k].s.value = S[k].s; ui[k].p.value = S[k].p || ''; } });
+  update();
+
+  /* ---------- buttons ---------- */
+  $('#dl').addEventListener('click', function () {
+    var blob = new Blob([fileText(S)], { type: 'text/javascript' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'results-data.js'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    say('Downloaded results-data.js — now replace the old file in GitHub.');
+  });
+  $('#cp').addEventListener('click', function () {
+    var t = fileText(S), ta = $('#out');
+    function fallback() { ta.parentNode.open = true; ta.focus(); ta.select(); try { document.execCommand('copy') ? say('Copied. Paste it into results-data.js.') : say('Press Ctrl+C to copy the selected text.'); } catch (e) { say('Press Ctrl+C to copy the selected text.'); } }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { say('Copied. Paste it into results-data.js.'); }, fallback); else fallback();
+  });
+  function setAll(map) { S = map; Object.keys(ui).forEach(function (k) { var r = S[k]; ui[k].s.value = r ? r.s : ''; ui[k].p.value = r && r.p ? r.p : ''; }); update(); }
+  $('#reset').addEventListener('click', function () { if (confirm('Undo all changes and go back to what is on the website now?')) { setAll(clone(published)); say('Back to the website version.'); } });
+  $('#clearAll').addEventListener('click', function () { if (confirm('Clear ALL scores? (Nothing changes on the website until you upload the new file.)')) { setAll({}); say('All scores cleared. Download the file to publish this.'); } });
+})();
+</script>
+</body>
+</html>
