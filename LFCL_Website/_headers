@@ -1,0 +1,56 @@
+# Cloudflare Pages headers  (edited in place - see README.md)
+# - html / js / css always revalidate (304 = instant), so a new results-data.js shows up for everyone within a minute
+# - images are cached for 30 days: if you REPLACE an image, save it under a NEW file name
+# - the Link lines let Cloudflare send Early Hints so the browser starts fetching the key files before the HTML arrives
+# The site pages get the strict policy. results.html has its own (inline script/style, no network).
+/
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-qxSqxy9ysyM3vT6yVvTftOt4NKTlqYJLTpKQbkNmTU0='; style-src 'self' https://fonts.googleapis.com https://cdn.jsdelivr.net 'sha256-uNWH9FyIbdqkLxJRApTUMzlA3vMPtjo/6t9olmcNyY0='; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org; media-src 'self'; connect-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests; frame-ancestors 'none'
+  Link: </style.css>; rel=preload; as=style
+  Link: </script.js>; rel=preload; as=script
+  Link: </results-data.js>; rel=preload; as=script
+  Link: </assets/hero-stadium.jpg>; rel=preload; as=image
+  Link: </assets/lfcl-logo.webp>; rel=preload; as=image
+/index.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-qxSqxy9ysyM3vT6yVvTftOt4NKTlqYJLTpKQbkNmTU0='; style-src 'self' https://fonts.googleapis.com https://cdn.jsdelivr.net 'sha256-uNWH9FyIbdqkLxJRApTUMzlA3vMPtjo/6t9olmcNyY0='; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org; media-src 'self'; connect-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests; frame-ancestors 'none'
+  Link: </style.css>; rel=preload; as=style
+  Link: </script.js>; rel=preload; as=script
+  Link: </results-data.js>; rel=preload; as=script
+  Link: </assets/hero-stadium.jpg>; rel=preload; as=image
+  Link: </assets/lfcl-logo.webp>; rel=preload; as=image
+/404.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-qxSqxy9ysyM3vT6yVvTftOt4NKTlqYJLTpKQbkNmTU0='; style-src 'self' https://fonts.googleapis.com https://cdn.jsdelivr.net 'sha256-uNWH9FyIbdqkLxJRApTUMzlA3vMPtjo/6t9olmcNyY0='; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org; media-src 'self'; connect-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests; frame-ancestors 'none'
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(self), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+/assets/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/results.html
+  X-Robots-Tag: noindex, nofollow
+
+/results
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=0, must-revalidate
+
+/tools/*
+  X-Robots-Tag: noindex, nofollow
+
+/README.md
+  X-Robots-Tag: noindex, nofollow
